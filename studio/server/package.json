@@ -1,0 +1,22 @@
+{
+  "name": "viral-studio-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Viral Studio backend orchestrator for Remotion, Whisper, ElevenLabs, Earshot, yt-dlp, FFmpeg",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.544",
+    "@remotion/renderer": "^4.0.544",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.544"
+  }
+}

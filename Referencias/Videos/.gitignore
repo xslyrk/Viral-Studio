@@ -1,0 +1,14 @@
+# Ignorar videos pesados y audios descargados temporalmente
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.mp3
+*.wav
+*.flac
+*.m4a
+
+# Conservar documentación
+!.gitignore
+!README.md

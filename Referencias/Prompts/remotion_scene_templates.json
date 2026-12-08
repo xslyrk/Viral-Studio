@@ -1,0 +1,222 @@
+{
+  "custom-data-grid-renova": {
+    "slug": "custom-data-grid-renova",
+    "title": "Data Grid Matrix & Kinetic Subtitles",
+    "category": "explainer",
+    "layoutVariant": "data-grid",
+    "motionPreset": "precision-curves",
+    "palette": [
+      "#080B10",
+      "#131924",
+      "#FFFFFF",
+      "#FBBF24",
+      "#FF5A4E"
+    ],
+    "defaultElements": [
+      "el-segmented-progress",
+      "el-tiktok-captions",
+      "el-data-grid"
+    ],
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T14:30:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"Data Grid Matrix & Kinetic Subtitles\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `custom-data-grid-renova`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** explainer\n- **Layout Remotion:** `data-grid`\n- **Preset de Movimiento:** `precision-curves`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #080B10 | #131924 | #FFFFFF | #FBBF24 | #FF5A4E\n- **Situación Visual:** Escena modular adaptable al mensaje de marca.\n- **Tipografía:** Inter / Geist + JetBrains Mono\n- **Coreografía de Movimiento:** Curvas deterministas spring/interpolate.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-segmented-progress`\n- `el-tiktok-captions`\n- `el-data-grid`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/custom-data-grid-renova.jsx"
+  },
+  "twoclipping-402193": {
+    "slug": "twoclipping-402193",
+    "title": "Liquid Glass UI Morph",
+    "category": "motion",
+    "layoutVariant": "ui-morph",
+    "motionPreset": "spring-liquid",
+    "palette": [
+      "#EAE8E3",
+      "#141416",
+      "#FFFFFF",
+      "#FF6B35",
+      "#7C3AED"
+    ],
+    "defaultElements": [
+      "el-segmented-progress",
+      "el-top-badge",
+      "el-spring-pop-text",
+      "el-tiktok-captions"
+    ],
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T14:30:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"Liquid Glass UI Morph\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `twoclipping-402193`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** motion\n- **Layout Remotion:** `ui-morph`\n- **Preset de Movimiento:** `spring-liquid`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #EAE8E3 | #141416 | #FFFFFF | #FF6B35 | #7C3AED\n- **Situación Visual:** 1. Situación Visual en Escena:\n- Un único módulo o tarjeta de interfaz central que muta de forma continua sin cortes, pasando por 6 a 8 micro-estados interactivos guiados por un cursor real.\n\n2. Variables que Conecta del Proyecto:\n- {{ESTADOS_PRODUCTO}}: Cada transición del módulo representa un beneficio, paso del guion o prueba del mensaje central de la marca.\n- {{DATO_GRAFICA}}: Indicadores numéricos o barras de resultado dentro del estado de gráfica.\n\n3. Adaptabilidad por Escena:\n- Funciona perfecto para demos digitales, recorridos de producto o desglose de beneficios en un solo flujo continuo. Se puede combinar con otras escenas en contextos distintos conservando el estilo de tarjetas y físicas de resorte.\n- **Tipografía:** 1. Titular Principal / Display: Una sola familia UI geométrica limpia (Geist / SF Pro Display, peso 600–700, tracking -0.02em) en blanco puro sobre tarjetas oscuras (#141416) o tinta negra sobre botones claros.\n2. Subtítulos y Cifras Destacadas: Números tabulares (`font-variant-numeric: tabular-nums`) para contadores de tiempo, volumen y ejes de gráficas.\n3. Etiquetas Técnicas / Micro-copy: Etiquetas compactas 11–13px con opacidad 60–70% para estados de interfaz, atajos (⌘K) y tooltips.\n4. Alineación y Contraste: Alineación estricta a grilla UI dentro de un único módulo que se transforma; sin glows ni sombras borrosas sobre texto.\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Cámara dinámica virtual que hace zoom continuo (scale/translate) para que cada estado metamórfico llene exactamente el encuadre sin cortes duros.\n- Loop perfecto: la posición, escala y velocidad de la cámara en el último fotograma coinciden exactamente con el primero.\n\n2. Movimiento de Elementos Internos y Física (SVG/GSAP):\n- Todo calculado mediante función pura de tiempo seek(t) usando respuestas al escalón de resortes amortiguados (closed-form springs) con mínimo overshoot.\n- Un único contenedor cambia ancho, alto, border-radius y color de fondo mientras el texto interno hace cross-blur de entrada y salida sin superponerse.\n- Cursor vectorial real guiando cada interacción: los indicadores de pestañas y toggles estiran su borde delantero con un resorte más rápido que el borde trasero (efecto líquido).\n\n## 4. Plantillas de Elementos Asignadas\n- `el-segmented-progress`\n- `el-top-badge`\n- `el-spring-pop-text`\n- `el-tiktok-captions`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/twoclipping-402193.jsx"
+  },
+  "ror-fly-880547": {
+    "slug": "ror-fly-880547",
+    "title": "Editorial Step Formula",
+    "category": "explainer",
+    "layoutVariant": "step-container",
+    "motionPreset": "editorial-smooth",
+    "palette": [
+      "#FAF6F0",
+      "#FFFFFF",
+      "#1E1E1E",
+      "#D6453A",
+      "#8C857B"
+    ],
+    "defaultElements": [
+      "el-rorfly-ink-title",
+      "el-rorfly-pouring-bottle-vessel",
+      "el-rorfly-step-card",
+      "el-rorfly-timeline-stepper",
+      "el-tiktok-captions"
+    ],
+    "pilotRev": 3,
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T18:55:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"Editorial Step Formula\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `ror-fly-880547`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** explainer\n- **Layout Remotion:** `step-container`\n- **Preset de Movimiento:** `editorial-smooth`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #FAF6F0 | #FFFFFF | #1E1E1E | #D6453A | #8C857B\n- **Situación Visual:** 1. Situación Visual en Escena (Actor → Acción → Receptor):\n- Construcción causal paso a paso de una fórmula o mezcla: un envase emisor ({{ENVASE_EMISOR}} — botella/gotero/dispensador, reemplazable por la foto del producto del usuario) entra por la esquina superior izquierda, se inclina ~55°, vierte un chorro líquido curvo hacia un recipiente receptor central con hielos ({{RECIPIENTE_RECEPTOR}}), vaciando progresivamente el emisor mientras sube el nivel medido en el vaso, y luego se endereza a su posición vertical de reposo.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{ENVASE_EMISOR}} (replaceableWithProduct: true): Botella o envase protagonista que el usuario puede sustituir por la foto real de su producto conservando la rotación y el vertido animado.\n- {{RECIPIENTE_RECEPTOR}}: Vaso o contenedor medido que recibe cada ingrediente/beneficio por capas.\n- {{PASOS_GUIÓN}}: Cada etapa del guion actualiza el paso numerado (STEP X OF N) en la tarjeta derecha y avanza el nodo correspondiente de la línea de tiempo inferior.\n- {{MÉTRICAS}}: Dosis, mililitros o porcentajes junto a las cotas laterales de medición (- 1 dose / 30 ml).\n\n3. Adaptabilidad por Escena:\n- Ideal para demostrar dosificación, preparación o absorción real de un producto en 1 o varios pasos consecutivos manteniendo la estética editorial de papel crema (#FAF6F0) y contorno de tinta (#1E1E1E).\n- **Tipografía:** 1. Titular Principal / Display: Letras redondeadas tipo cómic técnico / retro editorial (estilo Fredoka / Varela Round / Nunito Black) en color coral #D6453A con contorno de tinta negra 2px (#1E1E1E) y ligera sombra desplazada; usado en título superior y cifras clave ({{CIFRA_PASO}}).\n2. Subtítulos y Cifras Destacadas: Sans geométrica bold en negro tinta (#1E1E1E) para el concepto de la tarjeta (\"{{CONCEPTO}}\") y subtítulo editorial fino centrado debajo del título con separadores de punto medio (·).\n3. Etiquetas Técnicas / Micro-copy: Tipografía compacta mayúscula de bajo peso (#8C857B) para encabezados de paso (\"STEP X OF 6\"), cotas numéricas junto a líneas guía y etiquetas debajo de cada nodo de la línea de tiempo.\n4. Alineación y Contraste: Título centrado arriba; cifras y cuerpo alineados a la izquierda dentro de tarjeta blanca bordeada (#FFFFFF con borde 1.5px #1E1E1E); alto contraste tinta sobre papel cálido (#FAF6F0).\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Cámara 100% fija en plano general editorial, manteniendo título superior y línea de pasos inferior como marco anclado constante.\n\n2. Coreografía Causal y Física de Actores (Canvas/Remotion):\n- Fase Entrada (0–16%): Botella emisora y vaso receptor entran con amortiguación limpia.\n- Fase Vertido e Interacción (16–72%): El envase emisor se traslada sobre la boca del vaso e inclina -55°, dibujando un chorro Bézier continuo hacia el líquido interior; el nivel del líquido dentro de la botella desciende mientras el nivel dentro del recipiente sube con onda sinusoidal.\n- Fase Asentamiento (72–88%): El chorro se corta limpiamente de arriba hacia abajo, la botella se endereza a 0° en la esquina izquierda y brota la cota lateral (- 30 ml).\n- Tarjeta derecha y nodos inferiores avanzan sincronizados con barra de progreso y checkmarks en #D6453A.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-rorfly-ink-title`\n- `el-rorfly-pouring-bottle-vessel`\n- `el-rorfly-step-card`\n- `el-rorfly-timeline-stepper`\n- `el-tiktok-captions`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/ror-fly-880547.jsx"
+  },
+  "anabology-491441": {
+    "slug": "anabology-491441",
+    "title": "Manifesto Collage & Kinetic Beat",
+    "category": "motion",
+    "layoutVariant": "collage-manifesto",
+    "motionPreset": "kinetic-beat",
+    "palette": [
+      "#E6EAE4",
+      "#18181B",
+      "#111111",
+      "#F59E0B",
+      "#D946EF"
+    ],
+    "defaultElements": [
+      "el-top-badge",
+      "el-highlight-headline",
+      "el-tiktok-captions"
+    ],
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T14:30:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"Manifesto Collage & Kinetic Beat\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `anabology-491441`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** motion\n- **Layout Remotion:** `collage-manifesto`\n- **Preset de Movimiento:** `kinetic-beat`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #E6EAE4 | #18181B | #111111 | #F59E0B | #D946EF\n- **Situación Visual:** 1. Situación Visual en Escena:\n- Narrativa tipo manifiesto audiovisual en collage rápido: recortes visuales expresivos acompañan frases rítmicas gigantes que golpean al ritmo del audio.\n\n2. Variables que Conecta del Proyecto:\n- {{POR_QUE_MARCA}}: La tesis provocadora y el propósito de la marca aparecen como titulares recortados protagonistas.\n- {{DOLORES_Y_PRUEBAS}}: Escenas intercaladas de contraste rápido mostrando frustraciones y revelación de la solución.\n\n3. Adaptabilidad por Escena:\n- Ideal para ganchos emocionales o manifiestos de marca. Cada escena puede cambiar de situación visual (primer plano de personaje, tablero de notas, tipografía gigante) manteniendo la textura papelera y los colores de acento.\n- **Tipografía:** 1. Titular Principal / Display: Tipografía editorial brutalista de alto peso (sans condensada ultra-bold / grotesca pesada) en negro #111111 con bloques recortados tipo collage e inclinación ligera.\n2. Subtítulos y Cifras Destacadas: Frases rítmicas de alto tamaño ocupando el tercio despejado del encuadre para lectura inmediata al ritmo del audio.\n3. Etiquetas Técnicas / Micro-copy: Rótulos tipo sticker o recorte de periódico con fondos amarillos (#F59E0B) y magenta (#D946EF) de alto contraste.\n4. Alineación y Contraste: Asimetría intencional entre personaje/gráfico a un lado y bloques de texto masivos en el opuesto sobre textura papelera (#E6EAE4).\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Cortes rápidos sincronizados al beat cada 0.8–1.5 segundos, alternando planos cerrados con texto gigante y escenas multipanel en collage.\n- Micro-sacudidas de cámara sutiles en golpes rítmicos fuertes y desplazamientos tipo transición de papel.\n\n2. Movimiento de Elementos Internos y Física (Canvas/GSAP):\n- Animación tipo stop-motion / papery feel (24fps o escalonado) con rotación leve (2°–4°) en recortes y tarjetas.\n- Texto cinético que entra palabra por palabra o por bloques al beat con cambio brusco de escala y opacidad sin suavizados blandos.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-top-badge`\n- `el-highlight-headline`\n- `el-tiktok-captions`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/anabology-491441.jsx"
+  },
+  "moritzkremb-466494": {
+    "slug": "moritzkremb-466494",
+    "title": "Light Floating Value Cards",
+    "category": "motion",
+    "layoutVariant": "editorial-cards",
+    "motionPreset": "editorial-smooth",
+    "palette": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#0F172A",
+      "#3B82F6",
+      "#64748B"
+    ],
+    "defaultElements": [
+      "el-highlight-headline",
+      "el-product-showcase",
+      "el-benefits-checklist"
+    ],
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T14:30:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"Light Floating Value Cards\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `moritzkremb-466494`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** motion\n- **Layout Remotion:** `editorial-cards`\n- **Preset de Movimiento:** `editorial-smooth`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #F8FAFC | #FFFFFF | #0F172A | #3B82F6 | #64748B\n- **Situación Visual:** 1. Situación Visual en Escena:\n- Presentación limpia de propuesta de valor: una promesa central aparece en pantalla seguida de tarjetas flotantes que muestran el \"cómo funciona\" y sus beneficios tangibles.\n\n2. Variables que Conecta del Proyecto:\n- {{MENSAJE_CENTRAL}}: Titular principal en contraste sans + itálica serif respondiendo al Por Qué de la empresa.\n- {{BENEFICIOS_GUION}}: Tarjetas UI modulares alimentadas por las escenas de desarrollo y prueba del guion.\n\n3. Adaptabilidad por Escena:\n- Excelente para lanzamientos, anuncios de conversión y explicaciones de valor. Otras escenas pueden introducir contexto de cliente real o demostración física conservando el lienzo claro y tarjetas limpias.\n- **Tipografía:** 1. Titular Principal / Display: Combinación editorial moderna: sans-serif geométrica semi-bold (#0F172A, tracking -0.03em) mezclada con una palabra clave en serif itálica elegante (estilo Instrument Serif / Playfair Italic) para crear énfasis visual.\n2. Subtítulos y Cifras Destacadas: Texto secundario limpio en gris pizarra (#64748B) con jerarquía de tarjetas UI claras.\n3. Etiquetas Técnicas / Micro-copy: Badges redondeados tipo píldora en azul suave (#3B82F6) dentro de maquetas de producto.\n4. Alineación y Contraste: Titulares centrados en la cabecera seguidos de tarjetas alineadas en retícula limpia sobre fondo luminoso #F8FAFC.\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Cámara fluida con zooms suaves hacia la tarjeta o función protagonista mientras el fondo luminoso mantiene aire negativo alrededor.\n- Transición ordenada por capítulos (Gancho → Problema → Maqueta de solución → CTA) sin saturación visual.\n\n2. Movimiento de Elementos Internos y Física (SVG/GSAP):\n- Entrada del titular con GSAP power3.out (desplazamiento vertical corto de 24px + opacidad) y resaltado secuencial de la palabra en itálica.\n- Aparición en cascada (stagger 0.08s) de tarjetas UI elevadas (#FFFFFF) con sombras suaves y enfoque dinámico sobre indicadores activos.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-highlight-headline`\n- `el-product-showcase`\n- `el-benefits-checklist`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/moritzkremb-466494.jsx"
+  },
+  "deedydas-252537": {
+    "slug": "deedydas-252537",
+    "title": "High-Contrast Split Comparison",
+    "category": "explainer",
+    "layoutVariant": "split-contrast",
+    "motionPreset": "snappy-contrast",
+    "palette": [
+      "#FFFFFF",
+      "#F4F4F5",
+      "#09090B",
+      "#2563EB",
+      "#10B981"
+    ],
+    "defaultElements": [
+      "el-split-comparison",
+      "el-animated-bars",
+      "el-tiktok-captions"
+    ],
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T14:30:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"High-Contrast Split Comparison\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `deedydas-252537`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** explainer\n- **Layout Remotion:** `split-contrast`\n- **Preset de Movimiento:** `snappy-contrast`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #FFFFFF | #F4F4F5 | #09090B | #2563EB | #10B981\n- **Situación Visual:** 1. Situación Visual en Escena:\n- Comparativa visual de alto contraste (\"Antes con fricción vs. Después optimizado\") donde elementos lentos o redundantes desaparecen dejando el mecanismo ganador.\n\n2. Variables que Conecta del Proyecto:\n- {{DOLOR_ACTUAL}}: Bloque o diagrama inicial mostrando el desperdicio o frustración de la audiencia.\n- {{MECANISMO_UNICO}}: Transformación visual hacia la solución de la marca y su Por Qué central.\n\n3. Adaptabilidad por Escena:\n- Perfecta para ganchos disruptivos y argumentos lógicos en menos de 20s. Puedes combinar esta situación comparativa en la escena 2 con otro contexto (ej. testimonio o fórmula) en la escena 3.\n- **Tipografía:** 1. Titular Principal / Display: Sans-serif geométrica ultra-nítida en negro puro (#09090B, peso 800, tracking -0.035em) con frases cortas de 3 a 6 palabras centradas sobre lienzo blanco puro.\n2. Subtítulos y Cifras Destacadas: Contadores numéricos y porcentajes comparativos en peso bold azul (#2563EB) o verde éxito (#10B981).\n3. Etiquetas Técnicas / Micro-copy: Rótulos vectoriales mínimos en gris neutro (#71717A) conectados a nodos SVG.\n4. Alineación y Contraste: Máximo contraste blanco/negro con abundante espacio negativo para lectura instantánea en menos de 1 segundo.\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Cortes directos y quirúrgicos entre escenas cada 1.5–2 segundos con transiciones de escala centrada o barrido limpio.\n- Cámara estable con énfasis en claridad esquemática tipo keynote.\n\n2. Movimiento de Elementos Internos y Física (SVG/GSAP):\n- Aparición veloz de frases con GSAP back.out(1.4) y compresión/eliminación animada de bloques redundantes.\n- Dibujo dinámico de conectores SVG entre nodos y barras de rendimiento que crecen hacia su meta final con easing expo.out.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-split-comparison`\n- `el-animated-bars`\n- `el-tiktok-captions`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/deedydas-252537.jsx"
+  },
+  "melvynx-638493": {
+    "slug": "melvynx-638493",
+    "title": "Dark Flow Nodes & Stats",
+    "category": "motion",
+    "layoutVariant": "flow-nodes",
+    "motionPreset": "spring-liquid",
+    "palette": [
+      "#09090B",
+      "#18181B",
+      "#F4F4F5",
+      "#F97316",
+      "#38BDF8"
+    ],
+    "defaultElements": [
+      "el-top-badge",
+      "el-stat-counter",
+      "el-tiktok-captions"
+    ],
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T14:30:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"Dark Flow Nodes & Stats\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `melvynx-638493`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** motion\n- **Layout Remotion:** `flow-nodes`\n- **Preset de Movimiento:** `spring-liquid`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #09090B | #18181B | #F4F4F5 | #F97316 | #38BDF8\n- **Situación Visual:** 1. Situación Visual en Escena:\n- Mapa de flujo o sistema conectado en tiempo real: un problema entra por la izquierda, atraviesa nodos de transformación animados y entrega el resultado medible a la derecha.\n\n2. Variables que Conecta del Proyecto:\n- {{PROBLEMA_ENTRADA}} → {{SOLUCION_PROCESO}} → {{RESULTADO_SALIDA}} extraídos directamente del guion.\n- {{ALERTAS_DOLOR}}: Píldoras naranjas resaltando qué ocurre si no se resuelve.\n\n3. Adaptabilidad por Escena:\n- Ideal para explicar mecanismos complejos de forma rápida (15s). Cada escena puede enfocar un nodo distinto o pasar a otro contexto visual manteniendo el tema oscuro y conectores luminosos.\n- **Tipografía:** 1. Titular Principal / Display: UI sans moderna (Inter / Geist, peso 700) en blanco roto (#F4F4F5) para afirmaciones cortas de impacto sobre fondo oscuro.\n2. Subtítulos y Cifras Destacadas: Tipografía monoespaciada (JetBrains Mono / SF Mono) dentro de paneles modulares técnicos y tarjetas de flujo.\n3. Etiquetas Técnicas / Micro-copy: Píldoras de estado destacadas en naranja eléctrico (#F97316) y azul cian (#38BDF8) con texto en negrita.\n4. Alineación y Contraste: Paneles oscuros (#18181B) con bordes finos 1px sobre lienzo #09090B y alto contraste en acentos cálidos.\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Cámara enérgica tipo showreel de 15 segundos: paneos suaves y acercamientos rápidos (zoom-in) siguiendo el flujo de izquierda a derecha entre nodos.\n- Atenuación sutil de módulos inactivos para dirigir la mirada exactamente al bloque protagonista.\n\n2. Movimiento de Elementos Internos y Física (Canvas/SVG/GSAP):\n- Trazado animado en tiempo real de flechas curvas Bezier SVG (stroke-dashoffset) conectando entradas y salidas.\n- Aparición escalonada (stagger rápido) de tarjetas y píldoras de alerta (#F97316) usando curvas GSAP power4.out sin tiempos muertos.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-top-badge`\n- `el-stat-counter`\n- `el-tiktok-captions`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/melvynx-638493.jsx"
+  },
+  "ajith-io-208546": {
+    "slug": "ajith-io-208546",
+    "title": "Live Editorial Document",
+    "category": "motion",
+    "layoutVariant": "editorial-doc",
+    "motionPreset": "editorial-smooth",
+    "palette": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#111827",
+      "#3B82F6",
+      "#6B7280"
+    ],
+    "defaultElements": [
+      "el-question-box",
+      "el-highlight-headline",
+      "el-tiktok-captions"
+    ],
+    "isRemotionReady": true,
+    "source": "pilot_remotion",
+    "compiledAt": "2026-11-17T14:30:00.000Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"Live Editorial Document\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `ajith-io-208546`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** motion\n- **Layout Remotion:** `editorial-doc`\n- **Preset de Movimiento:** `editorial-smooth`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #F9FAFB | #FFFFFF | #111827 | #3B82F6 | #6B7280\n- **Situación Visual:** 1. Situación Visual en Escena:\n- Metáfora de \"edición y corrección en vivo\": un documento o lista muestra mitos/errores comunes que un cursor selecciona, tacha y reemplaza con la verdad de la marca.\n\n2. Variables que Conecta del Proyecto:\n- {{MITO_O_ERROR}}: Frases derivadas de los dolores de la audiencia que se tachan en pantalla.\n- {{VERDAD_MARCA}}: Reemplazo con el Mensaje Central y Por Qué de la marca.\n\n3. Adaptabilidad por Escena:\n- Excelente para videos de \"Deja de hacer esto / Haz esto en su lugar\" o desmentir objeciones. Puede combinarse con otras escenas de demostración o CTA manteniendo la estética de documento editorial claro.\n- **Tipografía:** 1. Titular Principal / Display: Tipografía editorial nítida en negro carbón (#111827, peso 700–800) simulando un documento vivo de alta legibilidad.\n2. Subtítulos y Cifras Destacadas: Líneas de texto editables con selección azul translúcida (#3B82F6) y tachado/reemplazo animado.\n3. Etiquetas Técnicas / Micro-copy: Indicadores de cursor, botones de acción y anotaciones en gris medio (#6B7280).\n4. Alineación y Contraste: Alineación izquierda estilo editor de texto limpio dentro de tarjetas blancas elevadas sobre lienzo claro #F9FAFB.\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Entrada cinematográfica con plano ligeramente inclinado/en perspectiva 3D CSS que se endereza frontalmente hacia el lector mediante GSAP power3.out.\n- Zoom progresivo sobre la línea de texto que está siendo editada o destacada.\n\n2. Movimiento de Elementos Internos y Física (Canvas/SVG/GSAP):\n- Escritura rápida tipo typewriter limpio, barrido de marcador azul (#3B82F6) sobre frases clave y tachado o sustitución instantánea de texto.\n- Aparición escalonada de tarjetas de cierre y micro-rebotes sutiles al confirmar cambios.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-question-box`\n- `el-highlight-headline`\n- `el-tiktok-captions`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/ajith-io-208546.jsx"
+  },
+  "heyiammallik-293397": {
+    "slug": "heyiammallik-293397",
+    "title": "heyiammallik-293397",
+    "category": "motion",
+    "layoutVariant": "split-contrast",
+    "motionPreset": "snappy-contrast",
+    "palette": [
+      "#050814",
+      "#0F172A",
+      "#F8FAFC",
+      "#38BDF8",
+      "#A855F7"
+    ],
+    "defaultElements": [
+      "el-segmented-progress",
+      "el-split-comparison",
+      "el-tiktok-captions"
+    ],
+    "isRemotionReady": true,
+    "source": "rea-video:deterministic_sanitized",
+    "compiledAt": "2026-11-17T17:58:36.798Z",
+    "videoMd": "# VIDEO.md — Descomposición rea-video para \"heyiammallik-293397\"\n\n## 1. Metadatos Técnicos\n- **Slug:** `heyiammallik-293397`\n- **Resolución / FPS:** 1080x1920 @ 30fps\n- **Categoría:** motion\n- **Layout Remotion:** `split-contrast`\n- **Preset de Movimiento:** `snappy-contrast`\n\n## 2. Clasificación de Plano (Shot-by-Shot)\n- `code_motion`: Composición React/Remotion determinista (`spring`, `interpolate`).\n- `captions_track`: Subtítulos palabra por palabra sincronizados al progreso de la escena.\n- `product_overlay`: Slots preparados para recibir fotos de Producto/Servicio del catálogo.\n\n## 3. Tokens Visuales Libres de Nicho\n- **Paleta HEX:** #050814 | #0F172A | #F8FAFC | #38BDF8 | #A855F7\n- **Situación Visual:** 1. Situación Visual en Escena:\n- Escenario inmersivo 3D/WebGL que ilustra el mecanismo interno o magnitud de la propuesta con capas HUD informativas.\n\n2. Variables que Conecta del Proyecto:\n- {{OBJETO_3D}}: Metáfora visual del producto o beneficio.\n- {{POR_QUE_MARCA}}: Frases de propósito y datos clave superpuestos.\n\n3. Adaptabilidad por Escena:\n- Ideal para ganchos visuales de alto impacto; otras escenas pueden cambiar a planos informativos o comparativos con la misma paleta oscura.\n- **Tipografía:** 1. Titular Principal / Display: Display futurista geométrica limpia en blanco frío (#F8FAFC) con peso 700–800.\n2. Subtítulos y Cifras Destacadas: Números tabulares y datos espaciales en cian luminoso (#38BDF8).\n3. Etiquetas Técnicas / Micro-copy: Monoespaciada HUD en overlays translúcidos sobre la escena WebGL.\n4. Alineación y Contraste: Capas HUD ligeras flotando en los tercios exteriores sin tapar la geometría 3D central.\n- **Coreografía de Movimiento:** 1. Movimiento de Cámara y Escena:\n- Órbita de cámara suave y continua en Three.js/WebGL con cambios sutiles de profundidad focal.\n\n2. Movimiento de Elementos Internos y Física (Three.js/GLSL):\n- Rotación constante de mallas, partículas o shaders reactivos combinados con entradas GSAP limpias en la capa UI.\n\n## 4. Plantillas de Elementos Asignadas\n- `el-segmented-progress`\n- `el-split-comparison`\n- `el-tiktok-captions`\n",
+    "jsxPath": "Referencias/Prompts/remotion_scenes/heyiammallik-293397.jsx"
+  }
+}

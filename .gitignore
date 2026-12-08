@@ -1,0 +1,33 @@
+# Environment variables and API keys
+.env*
+!.env.example
+/.env.local
+
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs, caches & generated indexes
+dist/
+build/
+.cache/
+.remotion/
+graphify-out/
+*.log
+npm-debug.log*
+
+# User projects, client assets, media & working temp folders
+projects/
+studio/projects/
+.agents/skills/real-sfx/work/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

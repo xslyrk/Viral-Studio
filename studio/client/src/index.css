@@ -1,0 +1,588 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  body {
+    background-color: #000000;
+    color: #f5f5f7;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Custom Apple Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Apple Liquid Glass Utility Classes */
+.glass-panel {
+  background: rgba(18, 18, 22, 0.7);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+  background: rgba(24, 24, 28, 0.6);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(28, 28, 34, 0.75);
+  transform: translateY(-1px);
+}
+
+.glass-button-primary {
+  background: linear-gradient(180deg, #0A84FF 0%, #0066CC 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px 0 rgba(10, 132, 255, 0.39);
+  transition: all 0.15s ease-out;
+}
+
+.glass-button-primary:hover {
+  background: linear-gradient(180deg, #2490FF 0%, #0A84FF 100%);
+  box-shadow: 0 6px 20px rgba(10, 132, 255, 0.5);
+}
+
+.glass-button-primary:active {
+  transform: scale(0.98);
+}
+
+.glass-button-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f5f5f7;
+  backdrop-filter: blur(16px);
+  transition: all 0.15s ease-out;
+}
+
+.glass-button-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.glass-button-secondary:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   THEME: MIDNIGHT (Deep Ocean Blue)
+   ========================================================= */
+html.theme-midnight body,
+html.theme-midnight .studio-shell {
+  background-color: #050814 !important;
+  color: #f0f6ff;
+}
+
+html.theme-midnight .glass-panel {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 12px 44px -10px rgba(2, 6, 23, 0.75);
+}
+
+html.theme-midnight .glass-panel-subtle {
+  background: rgba(30, 41, 59, 0.42);
+  border-color: rgba(56, 189, 248, 0.12);
+}
+
+html.theme-midnight .glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(56, 189, 248, 0.14);
+}
+
+html.theme-midnight .glass-card:hover {
+  background: rgba(22, 33, 58, 0.85);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+html.theme-midnight .studio-sidebar,
+html.theme-midnight .studio-header {
+  background: rgba(7, 12, 28, 0.85);
+  border-color: rgba(56, 189, 248, 0.14);
+}
+
+/* =========================================================
+   THEME: LIGHT (Apple Light)
+   ========================================================= */
+html.theme-light * {
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
+html.theme-light body,
+html.theme-light .studio-shell {
+  background-color: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+
+html.theme-light ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+}
+html.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.36);
+}
+
+html.theme-light .studio-sidebar,
+html.theme-light .studio-header {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html.theme-light .studio-sidebar .bg-black\/90 {
+  background-color: #ffffff;
+}
+
+html.theme-light .studio-sidebar .bg-white\/\[0\.04\] {
+  background-color: rgba(15, 23, 42, 0.065);
+}
+
+html.theme-light .studio-sidebar .bg-white\/\[0\.09\] {
+  background-color: rgba(10, 132, 255, 0.11);
+}
+
+html.theme-light .studio-sidebar .border-white\/15 {
+  border-color: rgba(10, 132, 255, 0.3);
+}
+
+html.theme-light .studio-sidebar button:disabled {
+  opacity: 0.5;
+}
+
+html.theme-light .glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: 0 10px 35px -10px rgba(15, 23, 42, 0.1);
+  color: #1d1d1f;
+}
+
+html.theme-light .glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #1d1d1f;
+}
+
+html.theme-light .glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  color: #1d1d1f;
+}
+
+html.theme-light .glass-card:hover {
+  background: #ffffff;
+  border-color: rgba(10, 132, 255, 0.35);
+}
+
+html.theme-light .glass-button-secondary {
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: #1d1d1f;
+}
+
+html.theme-light .glass-button-secondary:hover {
+  background: rgba(15, 23, 42, 0.11);
+}
+
+/* Adaptive contrast overrides for dark-first utility classes in Light theme */
+html.theme-light .studio-shell .text-white,
+html.theme-light .studio-shell .text-white\/95,
+html.theme-light .studio-shell .text-white\/90 {
+  color: #1d1d1f;
+}
+html.theme-light .studio-shell .text-white\/85,
+html.theme-light .studio-shell .text-white\/80 {
+  color: rgba(29, 29, 31, 0.9);
+}
+html.theme-light .studio-shell .text-white\/75,
+html.theme-light .studio-shell .text-white\/70 {
+  color: rgba(29, 29, 31, 0.84);
+}
+html.theme-light .studio-shell .text-white\/65,
+html.theme-light .studio-shell .text-white\/60 {
+  color: rgba(29, 29, 31, 0.78);
+}
+html.theme-light .studio-shell .text-white\/55,
+html.theme-light .studio-shell .text-white\/50 {
+  color: rgba(29, 29, 31, 0.72);
+}
+html.theme-light .studio-shell .text-white\/45,
+html.theme-light .studio-shell .text-white\/40 {
+  color: rgba(29, 29, 31, 0.66);
+}
+html.theme-light .studio-shell .text-white\/35,
+html.theme-light .studio-shell .text-white\/30,
+html.theme-light .studio-shell .text-white\/25,
+html.theme-light .studio-shell .text-white\/20 {
+  color: rgba(29, 29, 31, 0.56);
+}
+
+html.theme-light .studio-shell .hover\:text-white:hover,
+html.theme-light .studio-shell .group:hover .group-hover\:text-white {
+  color: #1d1d1f;
+}
+html.theme-light .studio-shell .hover\:text-white\/80:hover,
+html.theme-light .studio-shell .group:hover .group-hover\:text-white\/90,
+html.theme-light .studio-shell .group:hover .group-hover\:text-white\/80,
+html.theme-light .studio-shell .group:hover .group-hover\:text-white\/70 {
+  color: rgba(29, 29, 31, 0.92);
+}
+
+html.theme-light .studio-shell .placeholder-white\/30::placeholder,
+html.theme-light .studio-shell .placeholder-white\/35::placeholder {
+  color: rgba(29, 29, 31, 0.5);
+}
+
+/* Crisp accessible accent text colors on light surfaces */
+html.theme-light .studio-shell .text-blue-100,
+html.theme-light .studio-shell .text-blue-200,
+html.theme-light .studio-shell .text-blue-200\/80,
+html.theme-light .studio-shell .text-blue-300,
+html.theme-light .studio-shell .text-blue-300\/80,
+html.theme-light .studio-shell .hover\:text-blue-300:hover,
+html.theme-light .studio-shell .group:hover .group-hover\:text-blue-300 {
+  color: #1d4ed8;
+}
+html.theme-light .studio-shell .text-blue-400,
+html.theme-light .studio-shell .text-blue-400\/80 {
+  color: #0066cc;
+}
+
+html.theme-light .studio-shell .text-cyan-100,
+html.theme-light .studio-shell .text-cyan-200,
+html.theme-light .studio-shell .text-cyan-200\/75,
+html.theme-light .studio-shell .text-cyan-300,
+html.theme-light .studio-shell .text-cyan-300\/80,
+html.theme-light .studio-shell .text-cyan-300\/85,
+html.theme-light .studio-shell .text-cyan-300\/90,
+html.theme-light .studio-shell .text-cyan-400,
+html.theme-light .studio-shell .text-cyan-400\/80,
+html.theme-light .studio-shell .hover\:text-cyan-200:hover,
+html.theme-light .studio-shell .hover\:text-cyan-300:hover,
+html.theme-light .studio-shell .group:hover .group-hover\:text-cyan-300 {
+  color: #0e7490;
+}
+html.theme-light .studio-shell .text-sky-300 {
+  color: #0369a1;
+}
+
+html.theme-light .studio-shell .text-emerald-100,
+html.theme-light .studio-shell .text-emerald-200,
+html.theme-light .studio-shell .text-emerald-200\/60,
+html.theme-light .studio-shell .text-emerald-200\/80,
+html.theme-light .studio-shell .text-emerald-300,
+html.theme-light .studio-shell .text-emerald-400 {
+  color: #047857;
+}
+html.theme-light .studio-shell .text-green-200,
+html.theme-light .studio-shell .text-green-300,
+html.theme-light .studio-shell .text-green-400 {
+  color: #15803d;
+}
+
+html.theme-light .studio-shell .text-amber-100,
+html.theme-light .studio-shell .text-amber-200,
+html.theme-light .studio-shell .text-amber-200\/60,
+html.theme-light .studio-shell .text-amber-200\/70,
+html.theme-light .studio-shell .text-amber-200\/90,
+html.theme-light .studio-shell .text-amber-300,
+html.theme-light .studio-shell .text-amber-300\/60,
+html.theme-light .studio-shell .text-amber-400,
+html.theme-light .studio-shell .text-yellow-300,
+html.theme-light .studio-shell .hover\:text-amber-300:hover {
+  color: #b45309;
+}
+
+html.theme-light .studio-shell .text-purple-100,
+html.theme-light .studio-shell .text-purple-200,
+html.theme-light .studio-shell .text-purple-300,
+html.theme-light .studio-shell .text-purple-400,
+html.theme-light .studio-shell .hover\:text-purple-300:hover {
+  color: #7e22ce;
+}
+html.theme-light .studio-shell .text-violet-100,
+html.theme-light .studio-shell .text-violet-200,
+html.theme-light .studio-shell .text-violet-300,
+html.theme-light .studio-shell .text-violet-300\/60,
+html.theme-light .studio-shell .text-violet-400,
+html.theme-light .studio-shell .hover\:text-violet-200:hover {
+  color: #6d28d9;
+}
+html.theme-light .studio-shell .text-indigo-200,
+html.theme-light .studio-shell .text-indigo-300 {
+  color: #4338ca;
+}
+html.theme-light .studio-shell .text-pink-200,
+html.theme-light .studio-shell .text-pink-300,
+html.theme-light .studio-shell .text-pink-400 {
+  color: #be185d;
+}
+html.theme-light .studio-shell .text-rose-200,
+html.theme-light .studio-shell .text-rose-300,
+html.theme-light .studio-shell .hover\:text-rose-300:hover {
+  color: #be123c;
+}
+html.theme-light .studio-shell .text-red-200,
+html.theme-light .studio-shell .text-red-300,
+html.theme-light .studio-shell .text-red-400,
+html.theme-light .studio-shell .hover\:text-red-300:hover,
+html.theme-light .studio-shell .hover\:text-red-400:hover {
+  color: #b91c1c;
+}
+
+/* Keep white text on solid accent buttons & badges */
+html.theme-light .studio-shell .glass-button-primary,
+html.theme-light .studio-shell .glass-button-primary .text-white,
+html.theme-light .studio-shell .bg-blue-500,
+html.theme-light .studio-shell .bg-blue-500 .text-white,
+html.theme-light .studio-shell .bg-blue-600,
+html.theme-light .studio-shell .bg-blue-600 .text-white,
+html.theme-light .studio-shell .bg-emerald-500,
+html.theme-light .studio-shell .bg-emerald-500 .text-white,
+html.theme-light .studio-shell .bg-emerald-600,
+html.theme-light .studio-shell .bg-emerald-600 .text-white,
+html.theme-light .studio-shell .bg-violet-500,
+html.theme-light .studio-shell .bg-violet-500 .text-white,
+html.theme-light .studio-shell .bg-violet-600,
+html.theme-light .studio-shell .bg-violet-600 .text-white,
+html.theme-light .studio-shell .bg-cyan-600,
+html.theme-light .studio-shell .bg-cyan-600 .text-white,
+html.theme-light .studio-shell .bg-red-500,
+html.theme-light .studio-shell .bg-red-500 .text-white,
+html.theme-light .studio-shell .bg-red-600,
+html.theme-light .studio-shell .bg-red-600 .text-white,
+html.theme-light .studio-shell .bg-amber-600,
+html.theme-light .studio-shell .bg-amber-600 .text-white,
+html.theme-light .studio-shell .bg-green-600,
+html.theme-light .studio-shell .bg-green-600 .text-white,
+html.theme-light .studio-shell .bg-purple-600,
+html.theme-light .studio-shell .bg-purple-600 .text-white,
+html.theme-light .studio-shell .hover\:bg-blue-500:hover,
+html.theme-light .studio-shell .hover\:bg-green-600:hover,
+html.theme-light .studio-shell .hover\:bg-red-600:hover,
+html.theme-light .studio-shell .hover\:bg-violet-600:hover,
+html.theme-light .studio-shell .hover\:bg-emerald-500:hover {
+  color: #ffffff;
+}
+
+/* Borders */
+html.theme-light .studio-shell .border-white\/5,
+html.theme-light .studio-shell .border-white\/\[0\.06\],
+html.theme-light .studio-shell .border-white\/\[0\.07\],
+html.theme-light .studio-shell .border-white\/\[0\.08\],
+html.theme-light .studio-shell .border-white\/10,
+html.theme-light .studio-shell .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.13);
+}
+html.theme-light .studio-shell .border-white\/20,
+html.theme-light .studio-shell .border-white\/25,
+html.theme-light .studio-shell .border-white\/30 {
+  border-color: rgba(15, 23, 42, 0.22);
+}
+html.theme-light .studio-shell .hover\:border-white\/10:hover,
+html.theme-light .studio-shell .hover\:border-white\/15:hover,
+html.theme-light .studio-shell .hover\:border-white\/20:hover,
+html.theme-light .studio-shell .hover\:border-white\/25:hover,
+html.theme-light .studio-shell .hover\:border-white\/30:hover {
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
+/* Subtle light-surface fills */
+html.theme-light .studio-shell .bg-white\/\[0\.01\],
+html.theme-light .studio-shell .bg-white\/\[0\.02\],
+html.theme-light .studio-shell .bg-white\/\[0\.03\],
+html.theme-light .studio-shell .bg-white\/\[0\.04\],
+html.theme-light .studio-shell .bg-white\/\[0\.05\],
+html.theme-light .studio-shell .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.045);
+}
+html.theme-light .studio-shell .bg-white\/\[0\.06\],
+html.theme-light .studio-shell .bg-white\/\[0\.07\],
+html.theme-light .studio-shell .bg-white\/\[0\.08\],
+html.theme-light .studio-shell .bg-white\/\[0\.09\],
+html.theme-light .studio-shell .bg-white\/\[0\.1\],
+html.theme-light .studio-shell .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+html.theme-light .studio-shell .bg-white\/\[0\.12\],
+html.theme-light .studio-shell .bg-white\/\[0\.14\],
+html.theme-light .studio-shell .bg-white\/\[0\.15\],
+html.theme-light .studio-shell .bg-white\/15,
+html.theme-light .studio-shell .bg-white\/20,
+html.theme-light .studio-shell .bg-white\/25 {
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.04\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/5:hover,
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.06\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.07\]:hover {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.08\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.09\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.1\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/10:hover,
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.12\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.14\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/\[0\.15\]:hover,
+html.theme-light .studio-shell .hover\:bg-white\/15:hover,
+html.theme-light .studio-shell .hover\:bg-white\/20:hover,
+html.theme-light .studio-shell .group:hover .group-hover\:bg-white\/\[0\.08\] {
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Recessed inputs, selects, code boxes & dark-950 tints */
+html.theme-light .studio-shell .bg-black\/30,
+html.theme-light .studio-shell .bg-black\/35,
+html.theme-light .studio-shell .bg-black\/40,
+html.theme-light .studio-shell .bg-black\/45,
+html.theme-light .studio-shell .bg-black\/50,
+html.theme-light .studio-shell .bg-black\/55,
+html.theme-light .studio-shell .bg-black\/60,
+html.theme-light .studio-shell .bg-black\/65,
+html.theme-light .studio-shell .bg-black\/70,
+html.theme-light .studio-shell .bg-black\/75,
+html.theme-light .studio-shell .bg-black\/90 {
+  background-color: rgba(15, 23, 42, 0.055);
+}
+
+html.theme-light .studio-shell input.bg-black\/40,
+html.theme-light .studio-shell input.bg-black\/50,
+html.theme-light .studio-shell input.bg-black\/60,
+html.theme-light .studio-shell textarea.bg-black\/40,
+html.theme-light .studio-shell textarea.bg-black\/50,
+html.theme-light .studio-shell textarea.bg-black\/60,
+html.theme-light .studio-shell select.bg-black\/50,
+html.theme-light .studio-shell select.bg-black\/60,
+html.theme-light .studio-shell .bg-zinc-950 {
+  background-color: #ffffff;
+  color: #1d1d1f;
+}
+
+html.theme-light .studio-shell .bg-blue-600 .bg-black\/30 {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+html.theme-light .studio-shell .fixed.inset-0.bg-black\/60,
+html.theme-light .studio-shell .fixed.inset-0.bg-black\/75,
+html.theme-light .studio-shell .fixed.inset-0.bg-black\/80,
+html.theme-light .studio-shell .fixed.inset-0.bg-black\/90 {
+  background-color: rgba(15, 23, 42, 0.42);
+}
+
+html.theme-light .studio-shell .bg-blue-950\/20,
+html.theme-light .studio-shell .bg-blue-950\/25,
+html.theme-light .studio-shell .bg-blue-950\/30 {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+html.theme-light .studio-shell .bg-green-950\/20,
+html.theme-light .studio-shell .bg-green-950\/40,
+html.theme-light .studio-shell .bg-green-950\/60,
+html.theme-light .studio-shell .bg-emerald-950\/15,
+html.theme-light .studio-shell .bg-emerald-950\/20 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+html.theme-light .studio-shell .bg-amber-950\/15,
+html.theme-light .studio-shell .bg-amber-950\/40,
+html.theme-light .studio-shell .bg-amber-950\/60 {
+  background-color: rgba(245, 158, 11, 0.13);
+}
+html.theme-light .studio-shell .bg-red-950\/20,
+html.theme-light .studio-shell .bg-red-950\/40,
+html.theme-light .studio-shell .bg-rose-950\/20 {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+html.theme-light .studio-shell .bg-purple-950\/40,
+html.theme-light .studio-shell .bg-violet-950\/40 {
+  background-color: rgba(139, 92, 246, 0.11);
+}
+html.theme-light .studio-shell .bg-cyan-950\/40 {
+  background-color: rgba(6, 182, 212, 0.11);
+}
+
+html.theme-light .studio-shell .from-blue-950\/40,
+html.theme-light .studio-shell .from-blue-950\/30 {
+  background-image: linear-gradient(135deg, rgba(219, 234, 254, 0.85), rgba(237, 233, 254, 0.65), rgba(255, 255, 255, 0.95));
+}
+html.theme-light .studio-shell .from-amber-950\/40 {
+  background-image: linear-gradient(135deg, rgba(254, 243, 199, 0.85), rgba(254, 226, 226, 0.65), rgba(255, 255, 255, 0.95));
+}
+
+/* Preserve dark cinematic surfaces & bright text inside video/template preview thumbnails */
+html.theme-light .studio-shell .preview-card-overlay,
+html.theme-light .studio-shell .preview-card-overlay .text-white,
+html.theme-light .studio-shell .preview-card-overlay .text-white\/95 {
+  color: #ffffff;
+}
+html.theme-light .studio-shell .preview-card-overlay.bg-zinc-950,
+html.theme-light .studio-shell .preview-card-overlay .bg-zinc-950 {
+  background-color: #09090b;
+}
+html.theme-light .studio-shell .preview-card-overlay .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.52);
+}
+html.theme-light .studio-shell .preview-card-overlay .bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+html.theme-light .studio-shell .preview-card-overlay .bg-black\/65 {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+html.theme-light .studio-shell .preview-card-overlay .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+html.theme-light .studio-shell .preview-card-overlay .text-white\/70 {
+  color: rgba(255, 255, 255, 0.78);
+}
+html.theme-light .studio-shell .preview-card-overlay .text-white\/75 {
+  color: rgba(255, 255, 255, 0.82);
+}
+html.theme-light .studio-shell .preview-card-overlay .text-violet-200 {
+  color: #ddd6fe;
+}
+html.theme-light .studio-shell .preview-card-overlay .text-emerald-100 {
+  color: #d1fae5;
+}
+html.theme-light .studio-shell .preview-card-overlay .text-emerald-300 {
+  color: #6ee7b7;
+}
+html.theme-light .studio-shell .preview-card-overlay .text-blue-300 {
+  color: #93c5fd;
+}
+html.theme-light .studio-shell .preview-card-overlay .text-cyan-100 {
+  color: #cffafe;
+}
+html.theme-light .studio-shell .preview-card-overlay .text-violet-100 {
+  color: #ede9fe;
+}
+html.theme-light .studio-shell .preview-card-overlay .text-amber-300 {
+  color: #fcd34d;
+}

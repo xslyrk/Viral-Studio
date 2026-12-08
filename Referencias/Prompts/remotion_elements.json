@@ -1,0 +1,1318 @@
+[
+  {
+    "id": "el-tiktok-captions",
+    "name": "Subtítulos Palabra por Palabra",
+    "pack": "Subtítulos y Texto Cinético",
+    "description": "Subtítulos estilo TikTok/Reels sincronizados al progreso de la escena con caja de resalte dinámica.",
+    "defaultSfx": "",
+    "defaultProps": {
+      "position": "top",
+      "fontSize": 54,
+      "highlightColor": "#FF6B2C",
+      "textColor": "#FFFFFF",
+      "highlightWords": ""
+    },
+    "propSchema": [
+      {
+        "key": "position",
+        "label": "Posición",
+        "type": "select",
+        "options": [
+          "top",
+          "center",
+          "bottom"
+        ]
+      },
+      {
+        "key": "fontSize",
+        "label": "Tamaño fuente (px)",
+        "type": "number",
+        "min": 28,
+        "max": 86
+      },
+      {
+        "key": "highlightColor",
+        "label": "Color de resalte",
+        "type": "color"
+      },
+      {
+        "key": "highlightWords",
+        "label": "Palabras destacadas (coma)",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "el-highlight-headline",
+    "name": "Titular con Caja de Resalte",
+    "pack": "Subtítulos y Texto Cinético",
+    "description": "Titular display de alto impacto con palabra clave subrayada o resaltada en bloque de color.",
+    "defaultSfx": "uisfx/cinematic/open.mp3",
+    "defaultProps": {
+      "headline": "El detalle que cambia todo",
+      "highlightWord": "cambia todo",
+      "fontSize": 72,
+      "accentColor": "#FBBF24"
+    },
+    "propSchema": [
+      {
+        "key": "headline",
+        "label": "Titular",
+        "type": "textarea"
+      },
+      {
+        "key": "highlightWord",
+        "label": "Palabra a resaltar",
+        "type": "text"
+      },
+      {
+        "key": "fontSize",
+        "label": "Tamaño (px)",
+        "type": "number",
+        "min": 36,
+        "max": 110
+      },
+      {
+        "key": "accentColor",
+        "label": "Color resalte",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-spring-pop-text",
+    "name": "Texto Spring Pop",
+    "pack": "Subtítulos y Texto Cinético",
+    "description": "Bloque central con kicker superior, texto protagonista con resorte y bajada explicativa.",
+    "defaultSfx": "uisfx/studio/focus.mp3",
+    "defaultProps": {
+      "kicker": "MECANISMO REAL",
+      "title": "Actúa desde adentro",
+      "subtitle": "Absorción directa sin capas superficiales."
+    },
+    "propSchema": [
+      {
+        "key": "kicker",
+        "label": "Etiqueta superior",
+        "type": "text"
+      },
+      {
+        "key": "title",
+        "label": "Texto principal",
+        "type": "text"
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtítulo",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "el-top-badge",
+    "name": "Badge / Píldora Superior",
+    "pack": "Subtítulos y Texto Cinético",
+    "description": "Píldora flotante en la zona segura superior con punto indicador de estado o tema.",
+    "defaultSfx": "",
+    "defaultProps": {
+      "label": "DATO CLAVE",
+      "accentColor": "#38BDF8"
+    },
+    "propSchema": [
+      {
+        "key": "label",
+        "label": "Texto de píldora",
+        "type": "text"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color indicador",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-product-showcase",
+    "name": "Foto Flotante de Producto",
+    "pack": "Producto y Comparación",
+    "description": "Muestra la foto real del producto/servicio heredada de su ficha con flotación suave, glow y etiqueta.",
+    "defaultSfx": "uisfx/glass/reward.mp3",
+    "defaultProps": {
+      "imageUrl": "",
+      "productTitle": "Colágeno RENÖVA+",
+      "badge": "FÓRMULA PURA",
+      "caption": "Uso cotidiano simple"
+    },
+    "propSchema": [
+      {
+        "key": "imageUrl",
+        "label": "URL Imagen (heredable)",
+        "type": "image"
+      },
+      {
+        "key": "productTitle",
+        "label": "Nombre visible",
+        "type": "text"
+      },
+      {
+        "key": "badge",
+        "label": "Etiqueta",
+        "type": "text"
+      },
+      {
+        "key": "caption",
+        "label": "Pie descriptivo",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "el-split-comparison",
+    "name": "Split-Screen (Incorrecto vs. Correcto)",
+    "pack": "Producto y Comparación",
+    "description": "División en dos tarjetas contrastantes para mostrar el error común frente al método correcto.",
+    "defaultSfx": "uisfx/studio/swipe.mp3",
+    "defaultProps": {
+      "leftLabel": "✗ LO COMÚN",
+      "leftText": "Soluciones superficiales que no se absorben",
+      "rightLabel": "✓ MÉTODO REAL",
+      "rightText": "Señal activa desde adentro cada día"
+    },
+    "propSchema": [
+      {
+        "key": "leftLabel",
+        "label": "Etiqueta Error",
+        "type": "text"
+      },
+      {
+        "key": "leftText",
+        "label": "Texto Error",
+        "type": "textarea"
+      },
+      {
+        "key": "rightLabel",
+        "label": "Etiqueta Acierto",
+        "type": "text"
+      },
+      {
+        "key": "rightText",
+        "label": "Texto Acierto",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "el-benefits-checklist",
+    "name": "Checklist Animada de Beneficios",
+    "pack": "Producto y Comparación",
+    "description": "Lista secuencial con aparición escalonada (stagger) y checkmarks animados.",
+    "defaultSfx": "uisfx/soft/check.mp3",
+    "defaultProps": {
+      "title": "Beneficios en tu rutina",
+      "itemsText": "Firmeza e hidratación de la piel\nCuidado de cabello y uñas\nSoporte articular diario"
+    },
+    "propSchema": [
+      {
+        "key": "title",
+        "label": "Título de lista",
+        "type": "text"
+      },
+      {
+        "key": "itemsText",
+        "label": "Ítems (uno por línea)",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "el-data-grid",
+    "name": "Grilla Celular de Datos (Grid 1%)",
+    "pack": "Datos y Autoridad",
+    "description": "Matriz de celdas iluminadas progresivamente para visualizar porcentajes, años o pérdidas.",
+    "defaultSfx": "uisfx/mechanical/progress-step.mp3",
+    "defaultProps": {
+      "rows": 5,
+      "cols": 10,
+      "litCount": 32,
+      "caption": "Reserva activa por año",
+      "litColor": "#FBBF24",
+      "alertColor": "#FF5A4E"
+    },
+    "propSchema": [
+      {
+        "key": "rows",
+        "label": "Filas",
+        "type": "number",
+        "min": 2,
+        "max": 10
+      },
+      {
+        "key": "cols",
+        "label": "Columnas",
+        "type": "number",
+        "min": 4,
+        "max": 12
+      },
+      {
+        "key": "litCount",
+        "label": "Celdas activas",
+        "type": "number",
+        "min": 1,
+        "max": 100
+      },
+      {
+        "key": "caption",
+        "label": "Leyenda inferior",
+        "type": "text"
+      },
+      {
+        "key": "litColor",
+        "label": "Color activo",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-animated-bars",
+    "name": "Gráfico de Barras Animado",
+    "pack": "Datos y Autoridad",
+    "description": "Barras comparativas horizontales con crecimiento interpolado suave.",
+    "defaultSfx": "",
+    "defaultProps": {
+      "title": "Comparativa de Absorción",
+      "bar1Label": "Método tradicional",
+      "bar1Value": 22,
+      "bar2Label": "Protocolo optimizado",
+      "bar2Value": 88
+    },
+    "propSchema": [
+      {
+        "key": "title",
+        "label": "Título gráfica",
+        "type": "text"
+      },
+      {
+        "key": "bar1Label",
+        "label": "Barra 1",
+        "type": "text"
+      },
+      {
+        "key": "bar1Value",
+        "label": "Valor 1 (%)",
+        "type": "number",
+        "min": 5,
+        "max": 100
+      },
+      {
+        "key": "bar2Label",
+        "label": "Barra 2",
+        "type": "text"
+      },
+      {
+        "key": "bar2Value",
+        "label": "Valor 2 (%)",
+        "type": "number",
+        "min": 5,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "id": "el-stat-counter",
+    "name": "Contador Numérico Tabular",
+    "pack": "Datos y Autoridad",
+    "description": "Cifra grande animada con números tabulares que cuenta desde 0 hasta el valor objetivo.",
+    "defaultSfx": "uisfx/studio/checkpoint.mp3",
+    "defaultProps": {
+      "prefix": "",
+      "targetValue": 80,
+      "suffix": "%",
+      "label": "Diferencia clave en tu rutina"
+    },
+    "propSchema": [
+      {
+        "key": "prefix",
+        "label": "Prefijo (ej. +, $)",
+        "type": "text"
+      },
+      {
+        "key": "targetValue",
+        "label": "Valor final",
+        "type": "number",
+        "min": 1,
+        "max": 999999
+      },
+      {
+        "key": "suffix",
+        "label": "Sufijo (ej. %, x, días)",
+        "type": "text"
+      },
+      {
+        "key": "label",
+        "label": "Descripción",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "el-question-box",
+    "name": "Cajita de Pregunta / Comentario",
+    "pack": "Interacción y Conversión",
+    "description": "Sticker social estilo Instagram/TikTok ideal para ganchos de interacción y respuestas.",
+    "defaultSfx": "uisfx/soft/mention.mp3",
+    "defaultProps": {
+      "headerText": "Duda frecuente de la comunidad",
+      "questionText": "¿En qué momento del día conviene tomarlo?"
+    },
+    "propSchema": [
+      {
+        "key": "headerText",
+        "label": "Cabecera sticker",
+        "type": "text"
+      },
+      {
+        "key": "questionText",
+        "label": "Pregunta",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "el-cta-store-card",
+    "name": "Tarjeta CTA con Botón y Cursor",
+    "pack": "Interacción y Conversión",
+    "description": "Tarjeta de cierre Meta Ads friendly con botón de acción y cursor vectorial haciendo clic.",
+    "defaultSfx": "uisfx/glass/purchase.mp3",
+    "defaultProps": {
+      "brandLabel": "DORA VÉLIZ • TIENDA OFICIAL",
+      "productTitle": "Colágeno RENÖVA+",
+      "buttonText": "Ver en tienda online",
+      "accentColor": "#FBBF24"
+    },
+    "propSchema": [
+      {
+        "key": "brandLabel",
+        "label": "Subtítulo marca",
+        "type": "text"
+      },
+      {
+        "key": "productTitle",
+        "label": "Título oferta/producto",
+        "type": "text"
+      },
+      {
+        "key": "buttonText",
+        "label": "Texto botón",
+        "type": "text"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color botón",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-segmented-progress",
+    "name": "Barra de Progreso Segmentada",
+    "pack": "Interacción y Conversión",
+    "description": "Indicador superior tipo Stories/Reels dividido por escenas para retener hasta el final.",
+    "defaultSfx": "",
+    "defaultProps": {
+      "accentColor": "#FBBF24",
+      "height": 8
+    },
+    "propSchema": [
+      {
+        "key": "accentColor",
+        "label": "Color progreso",
+        "type": "color"
+      },
+      {
+        "key": "height",
+        "label": "Grosor (px)",
+        "type": "number",
+        "min": 4,
+        "max": 16
+      }
+    ]
+  },
+  {
+    "id": "el-vfx-text-cursor",
+    "name": "VFX Text Cursor (Revelado Cinematográfico)",
+    "pack": "Subtítulos y Texto Cinético",
+    "description": "Escritura carácter por carácter con cursor luminoso, aberración cromática binaria al aparecer y haces de luz direccionales.",
+    "defaultSfx": "uisfx/mechanical/typing.mp3",
+    "defaultProps": {
+      "frameLabel": "FRAME 01 · APERTURA",
+      "quote": "No necesitas más cremas si la señal empieza adentro.",
+      "subtitle": "Mecanismo de absorción real",
+      "accentColor": "#FF3B6F",
+      "chromaticColor": "#00D4FF",
+      "speedCharsPerSec": 18
+    },
+    "propSchema": [
+      {
+        "key": "frameLabel",
+        "label": "Etiqueta superior",
+        "type": "text"
+      },
+      {
+        "key": "quote",
+        "label": "Frase protagonista",
+        "type": "textarea"
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtítulo inferior",
+        "type": "text"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color cursor / rastro",
+        "type": "color"
+      },
+      {
+        "key": "chromaticColor",
+        "label": "Color aberración 2ª",
+        "type": "color"
+      },
+      {
+        "key": "speedCharsPerSec",
+        "label": "Velocidad (chars/seg)",
+        "type": "number",
+        "min": 6,
+        "max": 35
+      }
+    ]
+  },
+  {
+    "id": "el-clip-reveal-mask",
+    "name": "Revelado con Máscara Clip-Path",
+    "pack": "Producto y Comparación",
+    "description": "Cortina de revelado acelerada por hardware (clip-path inset) con blur-before-move y foto o titular.",
+    "defaultSfx": "uisfx/organic/expand.mp3",
+    "defaultProps": {
+      "direction": "bottom",
+      "kicker": "REVELACIÓN CLAVE",
+      "headline": "Biopéptidos que sí cruzan la barrera",
+      "imageUrl": "",
+      "accentColor": "#38BDF8"
+    },
+    "propSchema": [
+      {
+        "key": "direction",
+        "label": "Dirección cortina",
+        "type": "select",
+        "options": [
+          "bottom",
+          "left",
+          "center"
+        ]
+      },
+      {
+        "key": "kicker",
+        "label": "Etiqueta superior",
+        "type": "text"
+      },
+      {
+        "key": "headline",
+        "label": "Titular revelado",
+        "type": "textarea"
+      },
+      {
+        "key": "imageUrl",
+        "label": "Foto opcional",
+        "type": "image"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color acento",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-editorial-rule-callout",
+    "name": "Tarjeta Editorial con Línea Animada",
+    "pack": "Datos y Autoridad",
+    "description": "Tarjeta limpia con trazo progresivo horizontal, número de capítulo tabular y lectura estable (reading hold).",
+    "defaultSfx": "uisfx/organic/open.mp3",
+    "defaultProps": {
+      "chapterNumber": "01",
+      "kicker": "EVIDENCIA CLÍNICA",
+      "headline": "La constancia supera al exceso",
+      "body": "Una dosis diaria sostenida activa tus propias células de colágeno sin picos vacíos.",
+      "accentColor": "#9B5B32"
+    },
+    "propSchema": [
+      {
+        "key": "chapterNumber",
+        "label": "Número capítulo",
+        "type": "text"
+      },
+      {
+        "key": "kicker",
+        "label": "Etiqueta técnica",
+        "type": "text"
+      },
+      {
+        "key": "headline",
+        "label": "Titular",
+        "type": "text"
+      },
+      {
+        "key": "body",
+        "label": "Párrafo de lectura",
+        "type": "textarea"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color línea/acento",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-notification-pill",
+    "name": "Notificación Flotante Estilo iOS",
+    "pack": "Interacción y Conversión",
+    "description": "Banner tipo notificación en vivo de móvil ideal para hooks de alerta, recordatorios o resultados.",
+    "defaultSfx": "uisfx/minimal/notification.mp3",
+    "defaultProps": {
+      "appLabel": "RECORDATORIO",
+      "timeLabel": "ahora",
+      "title": "Tu rutina diaria lista",
+      "message": "1 dosis al día marca la diferencia a las 4 semanas.",
+      "accentColor": "#38BDF8"
+    },
+    "propSchema": [
+      {
+        "key": "appLabel",
+        "label": "Nombre app / etiqueta",
+        "type": "text"
+      },
+      {
+        "key": "timeLabel",
+        "label": "Marca temporal",
+        "type": "text"
+      },
+      {
+        "key": "title",
+        "label": "Título alerta",
+        "type": "text"
+      },
+      {
+        "key": "message",
+        "label": "Mensaje",
+        "type": "textarea"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color acento",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-social-proof-card",
+    "name": "Tarjeta de Reseña / Prueba Social",
+    "pack": "Producto y Comparación",
+    "description": "Bloque de testimonio con estrellas animadas secuencialmente y sello de verificación.",
+    "defaultSfx": "uisfx/minimal/notification.mp3",
+    "defaultProps": {
+      "stars": 5,
+      "authorName": "Camila R.",
+      "verifiedLabel": "Compra verificada",
+      "quote": "Noté mi piel mucho más hidratada y firme desde el primer mes.",
+      "accentColor": "#FBBF24"
+    },
+    "propSchema": [
+      {
+        "key": "stars",
+        "label": "Estrellas (1-5)",
+        "type": "number",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "key": "authorName",
+        "label": "Autor",
+        "type": "text"
+      },
+      {
+        "key": "verifiedLabel",
+        "label": "Etiqueta verificación",
+        "type": "text"
+      },
+      {
+        "key": "quote",
+        "label": "Cita / Testimonio",
+        "type": "textarea"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color estrellas",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-radial-meter",
+    "name": "Medidor Radial de Porcentaje",
+    "pack": "Datos y Autoridad",
+    "description": "Arco circular SVG animado desde 0 hasta el porcentaje objetivo con cifra central tabular.",
+    "defaultSfx": "uisfx/minimal/complete.mp3",
+    "defaultProps": {
+      "percent": 87,
+      "label": "Tasa de absorción",
+      "sublabel": "Comparado frente a fórmulas estándar",
+      "accentColor": "#10B981"
+    },
+    "propSchema": [
+      {
+        "key": "percent",
+        "label": "Porcentaje (0-100)",
+        "type": "number",
+        "min": 1,
+        "max": 100
+      },
+      {
+        "key": "label",
+        "label": "Título indicador",
+        "type": "text"
+      },
+      {
+        "key": "sublabel",
+        "label": "Subtítulo",
+        "type": "text"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color anillo",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-rorfly-ink-title",
+    "name": "Título Editorial con Contorno de Tinta",
+    "pack": "Editorial Ink (ror-fly-880547)",
+    "description": "Titular display grueso redondeado con contorno de tinta #1E1E1E, sombra dura desplazada y subtítulo separado por puntos medios (·).",
+    "sourceSceneSlug": "ror-fly-880547",
+    "palette": [
+      "#FAF6F0",
+      "#FFFFFF",
+      "#1E1E1E",
+      "#D6453A",
+      "#8C857B"
+    ],
+    "defaultSfx": "uisfx/organic/start.mp3",
+    "defaultProps": {
+      "title": "FÓRMULA PURA",
+      "subtitle": "desde adentro · constante · medible",
+      "fontSize": 88,
+      "accentColor": "#D6453A",
+      "inkColor": "#1E1E1E"
+    },
+    "propSchema": [
+      {
+        "key": "title",
+        "label": "Título principal",
+        "type": "text"
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtítulo (separado por ·)",
+        "type": "text"
+      },
+      {
+        "key": "fontSize",
+        "label": "Tamaño (px)",
+        "type": "number",
+        "min": 44,
+        "max": 120
+      },
+      {
+        "key": "accentColor",
+        "label": "Color relleno",
+        "type": "color"
+      },
+      {
+        "key": "inkColor",
+        "label": "Color contorno tinta",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-rorfly-step-card",
+    "name": "Tarjeta Ilustrada de Paso + Barra Medida",
+    "pack": "Editorial Ink (ror-fly-880547)",
+    "description": "Tarjeta con borde tinta negro y sombra sólida desplazada, cifra con contorno y barra de progreso encapsulada.",
+    "sourceSceneSlug": "ror-fly-880547",
+    "palette": [
+      "#FAF6F0",
+      "#FFFFFF",
+      "#1E1E1E",
+      "#D6453A",
+      "#8C857B"
+    ],
+    "defaultSfx": "uisfx/organic/progress-step.mp3",
+    "defaultProps": {
+      "stepLabel": "STEP 2 OF 6",
+      "measureHeadline": "10 G",
+      "concept": "BIOPÉPTIDOS",
+      "detail": "Absorción diaria · 1 medida",
+      "targetAmount": 1,
+      "unit": "dosis",
+      "accentColor": "#D6453A"
+    },
+    "propSchema": [
+      {
+        "key": "stepLabel",
+        "label": "Cabecera paso",
+        "type": "text"
+      },
+      {
+        "key": "measureHeadline",
+        "label": "Cifra protagonista",
+        "type": "text"
+      },
+      {
+        "key": "concept",
+        "label": "Concepto bold",
+        "type": "text"
+      },
+      {
+        "key": "detail",
+        "label": "Detalle inferior",
+        "type": "text"
+      },
+      {
+        "key": "targetAmount",
+        "label": "Valor máximo barra",
+        "type": "number",
+        "min": 1,
+        "max": 500
+      },
+      {
+        "key": "unit",
+        "label": "Unidad",
+        "type": "text"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color acento",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-rorfly-timeline-stepper",
+    "name": "Línea de Tiempo con Nodos y Checkmarks",
+    "pack": "Editorial Ink (ror-fly-880547)",
+    "description": "Secuencia horizontal de pasos numerados conectados que se rellenan con checkmarks animados progresivamente.",
+    "sourceSceneSlug": "ror-fly-880547",
+    "palette": [
+      "#FAF6F0",
+      "#FFFFFF",
+      "#1E1E1E",
+      "#D6453A",
+      "#8C857B"
+    ],
+    "defaultSfx": "uisfx/organic/checkpoint.mp3",
+    "defaultProps": {
+      "stepsText": "PREPARAR,MEDIR,MEZCLAR,ACTIVAR,CONSTANCIA",
+      "accentColor": "#D6453A"
+    },
+    "propSchema": [
+      {
+        "key": "stepsText",
+        "label": "Pasos (separados por coma)",
+        "type": "text"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color progreso",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-rorfly-liquid-vessel",
+    "name": "Contenedor Ilustrado con Llenado Progresivo",
+    "pack": "Editorial Ink (ror-fly-880547)",
+    "description": "Recipiente vectorial bocetado con flujo vertido, onda líquida sinusoidal y cota técnica lateral de nivel.",
+    "sourceSceneSlug": "ror-fly-880547",
+    "palette": [
+      "#FAF6F0",
+      "#FFFFFF",
+      "#1E1E1E",
+      "#D6453A",
+      "#8C857B"
+    ],
+    "defaultSfx": "uisfx/organic/drop.mp3",
+    "defaultProps": {
+      "kicker": "PROCESO EN CAPAS",
+      "label": "Absorción progresiva",
+      "caption": "Cada paso suma sobre el anterior sin cortes bruscos.",
+      "fillPercent": 68,
+      "levelMark": "1 dose",
+      "accentColor": "#D6453A",
+      "baseLiquidColor": "#CFE6EE"
+    },
+    "propSchema": [
+      {
+        "key": "kicker",
+        "label": "Etiqueta superior",
+        "type": "text"
+      },
+      {
+        "key": "label",
+        "label": "Título lateral",
+        "type": "text"
+      },
+      {
+        "key": "caption",
+        "label": "Descripción",
+        "type": "textarea"
+      },
+      {
+        "key": "fillPercent",
+        "label": "Nivel llenado (%)",
+        "type": "number",
+        "min": 15,
+        "max": 90
+      },
+      {
+        "key": "levelMark",
+        "label": "Cota lateral",
+        "type": "text"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color líquido activo",
+        "type": "color"
+      },
+      {
+        "key": "baseLiquidColor",
+        "label": "Color líquido base",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-rorfly-pouring-bottle-vessel",
+    "name": "Botella Vertiendo en Recipiente (Emisor + Vaso)",
+    "pack": "Editorial Ink (ror-fly-880547)",
+    "description": "Botella emisora (intercambiable por la foto de tu producto) que se inclina -55°, vacía su nivel interno y vierte un chorro curvo mientras llena el recipiente medido.",
+    "sourceSceneSlug": "ror-fly-880547",
+    "palette": [
+      "#FAF6F0",
+      "#FFFFFF",
+      "#1E1E1E",
+      "#D6453A",
+      "#8C857B"
+    ],
+    "defaultSfx": "uisfx/organic/connect.mp3",
+    "defaultProps": {
+      "bottleImageUrl": "",
+      "bottleLabel": "COLÁGENO",
+      "bottleSublabel": "30 ml",
+      "kicker": "DOSIS EXACTA",
+      "label": "Absorción paso a paso",
+      "caption": "La botella se inclina, se vacía y llena el recipiente medido.",
+      "unitLabel": "30 ml",
+      "startBottleLevel": 90,
+      "endBottleLevel": 25,
+      "startVesselLevel": 18,
+      "endVesselLevel": 78,
+      "liquidColor": "#D6453A",
+      "baseLiquidColor": "#CFE6EE",
+      "showIceCubes": "si"
+    },
+    "propSchema": [
+      {
+        "key": "bottleImageUrl",
+        "label": "Foto producto / botella (reemplaza boceto)",
+        "type": "image"
+      },
+      {
+        "key": "bottleLabel",
+        "label": "Etiqueta botella boceto",
+        "type": "text"
+      },
+      {
+        "key": "bottleSublabel",
+        "label": "Sub-etiqueta botella",
+        "type": "text"
+      },
+      {
+        "key": "kicker",
+        "label": "Etiqueta superior derecha",
+        "type": "text"
+      },
+      {
+        "key": "label",
+        "label": "Título lateral",
+        "type": "text"
+      },
+      {
+        "key": "caption",
+        "label": "Descripción",
+        "type": "textarea"
+      },
+      {
+        "key": "unitLabel",
+        "label": "Cota de medida en vaso",
+        "type": "text"
+      },
+      {
+        "key": "startBottleLevel",
+        "label": "Nivel inicial botella (%)",
+        "type": "number",
+        "min": 30,
+        "max": 100
+      },
+      {
+        "key": "endBottleLevel",
+        "label": "Nivel final botella (%)",
+        "type": "number",
+        "min": 5,
+        "max": 70
+      },
+      {
+        "key": "startVesselLevel",
+        "label": "Nivel inicial vaso (%)",
+        "type": "number",
+        "min": 5,
+        "max": 60
+      },
+      {
+        "key": "endVesselLevel",
+        "label": "Nivel final vaso (%)",
+        "type": "number",
+        "min": 30,
+        "max": 92
+      },
+      {
+        "key": "liquidColor",
+        "label": "Color chorro / líquido activo",
+        "type": "color"
+      },
+      {
+        "key": "baseLiquidColor",
+        "label": "Color cristal / líquido base",
+        "type": "color"
+      },
+      {
+        "key": "showIceCubes",
+        "label": "Cubos internos en vaso",
+        "type": "select",
+        "options": [
+          "si",
+          "no"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-myth-vs-truth-cards",
+    "name": "Comparativa Mito vs Forma Correcta",
+    "pack": "Datos y Autoridad",
+    "description": "Dos bloques editoriales conectados verticalmente: error común subrayado en rojo vs práctica correcta destacada en verde.",
+    "sourceSceneSlug": "henkvaness-975279",
+    "defaultSfx": "uisfx/studio/warning.mp3",
+    "defaultProps": {
+      "chapterKicker": "MITO VS EVIDENCIA",
+      "wrongLabel": "LO QUE SE HACE MAL",
+      "wrongText": "Tomar suplementos al azar sin verificar su absorción diaria.",
+      "wrongHighlight": "sin verificar su absorción",
+      "wrongOutcome": "Terminas perdiendo dinero sin ver cambios reales.",
+      "rightLabel": "HAZ ESTO EN SU LUGAR",
+      "rightText": "Prioriza péptidos bioactivos combinados con vitamina C diaria.",
+      "rightOutcome": "De esta forma tus células aprovechan la dosis completa.",
+      "wrongColor": "#DC2626",
+      "rightColor": "#16A34A"
+    },
+    "propSchema": [
+      {
+        "key": "chapterKicker",
+        "label": "Etiqueta superior",
+        "type": "text"
+      },
+      {
+        "key": "wrongLabel",
+        "label": "Título bloque error",
+        "type": "text"
+      },
+      {
+        "key": "wrongText",
+        "label": "Texto del error",
+        "type": "textarea"
+      },
+      {
+        "key": "wrongHighlight",
+        "label": "Frase subrayada en rojo",
+        "type": "text"
+      },
+      {
+        "key": "wrongOutcome",
+        "label": "Consecuencia del error",
+        "type": "text"
+      },
+      {
+        "key": "rightLabel",
+        "label": "Título bloque acierto",
+        "type": "text"
+      },
+      {
+        "key": "rightText",
+        "label": "Texto forma correcta",
+        "type": "textarea"
+      },
+      {
+        "key": "rightOutcome",
+        "label": "Resultado / Ganancia visible",
+        "type": "text"
+      },
+      {
+        "key": "wrongColor",
+        "label": "Color marcador error",
+        "type": "color"
+      },
+      {
+        "key": "rightColor",
+        "label": "Color marcador acierto",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-phone-fan-carousel",
+    "name": "Abanico 9:16 con Cifra y 3 Tarjetas",
+    "pack": "Interacción y Conversión",
+    "description": "Cifra animada protagonista arriba + abanico de 3 tarjetas verticales con píldoras flotantes encima y fotos intercambiables.",
+    "sourceSceneSlug": "redpersongpt-284430",
+    "defaultSfx": "uisfx/minimal/swipe.mp3",
+    "defaultProps": {
+      "heroNumber": 63,
+      "heroLabel": "casos y escenarios comprobados",
+      "headline": "Tu fórmula en cada escena.",
+      "card1Tag": "Antes",
+      "card1Title": "Desgaste invisible",
+      "card1Image": "",
+      "card2Tag": "Mecanismo",
+      "card2Title": "Absorción celular",
+      "card2Image": "",
+      "card3Tag": "Resultado",
+      "card3Title": "Firmeza visible",
+      "card3Image": "",
+      "accentColor": "#B95043"
+    },
+    "propSchema": [
+      {
+        "key": "heroNumber",
+        "label": "Cifra animada superior",
+        "type": "number",
+        "min": 1,
+        "max": 9999
+      },
+      {
+        "key": "headline",
+        "label": "Titular principal",
+        "type": "text"
+      },
+      {
+        "key": "heroLabel",
+        "label": "Subtítulo descriptivo",
+        "type": "text"
+      },
+      {
+        "key": "card1Tag",
+        "label": "Píldora tarjeta 1",
+        "type": "text"
+      },
+      {
+        "key": "card1Title",
+        "label": "Título tarjeta 1",
+        "type": "text"
+      },
+      {
+        "key": "card1Image",
+        "label": "Foto tarjeta 1",
+        "type": "image"
+      },
+      {
+        "key": "card2Tag",
+        "label": "Píldora tarjeta 2 (central)",
+        "type": "text"
+      },
+      {
+        "key": "card2Title",
+        "label": "Título tarjeta 2 (central)",
+        "type": "text"
+      },
+      {
+        "key": "card2Image",
+        "label": "Foto tarjeta 2",
+        "type": "image"
+      },
+      {
+        "key": "card3Tag",
+        "label": "Píldora tarjeta 3",
+        "type": "text"
+      },
+      {
+        "key": "card3Title",
+        "label": "Título tarjeta 3",
+        "type": "text"
+      },
+      {
+        "key": "card3Image",
+        "label": "Foto tarjeta 3",
+        "type": "image"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color acento",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-carousel-3d",
+    "name": "Carrusel Curvo 3D con Reflejo",
+    "pack": "Producto y Comparación",
+    "description": "5 tarjetas verticales orbitando en arco 3D con perspectiva real, reflejo inferior en piso y titular contador superior.",
+    "sourceSceneSlug": "twoclipping-000267",
+    "defaultSfx": "uisfx/glass/forward.mp3",
+    "defaultProps": {
+      "counterLabel": "VALIDANDO 5 / 5",
+      "headline": "Evidencia real en cada toma",
+      "item1Label": "Dosis 1",
+      "item2Label": "Hidratación",
+      "item3Label": "Firmeza",
+      "item4Label": "Elasticidad",
+      "item5Label": "Resultados",
+      "cardImageUrl": "",
+      "orbitSpeed": 1,
+      "accentColor": "#10B981"
+    },
+    "propSchema": [
+      {
+        "key": "counterLabel",
+        "label": "Etiqueta contadora superior",
+        "type": "text"
+      },
+      {
+        "key": "headline",
+        "label": "Titular principal",
+        "type": "text"
+      },
+      {
+        "key": "cardImageUrl",
+        "label": "Foto compartida en tarjetas",
+        "type": "image"
+      },
+      {
+        "key": "item1Label",
+        "label": "Etiqueta tarjeta 1",
+        "type": "text"
+      },
+      {
+        "key": "item2Label",
+        "label": "Etiqueta tarjeta 2",
+        "type": "text"
+      },
+      {
+        "key": "item3Label",
+        "label": "Etiqueta tarjeta 3",
+        "type": "text"
+      },
+      {
+        "key": "item4Label",
+        "label": "Etiqueta tarjeta 4",
+        "type": "text"
+      },
+      {
+        "key": "item5Label",
+        "label": "Etiqueta tarjeta 5",
+        "type": "text"
+      },
+      {
+        "key": "orbitSpeed",
+        "label": "Velocidad orbital (0.5 - 2)",
+        "type": "number",
+        "min": 0.5,
+        "max": 3
+      },
+      {
+        "key": "accentColor",
+        "label": "Color acento foco",
+        "type": "color"
+      }
+    ]
+  },
+  {
+    "id": "el-chaos-to-one-lockup",
+    "name": "Caos de Dolores → 1 Solución",
+    "pack": "Interacción y Conversión",
+    "description": "Abre con cifra problema rodeada de objeciones flotando y corta a 1 sola cápsula limpia de solución.",
+    "sourceSceneSlug": "0xfemyn-137833",
+    "defaultSfx": "uisfx/cinematic/collapse.mp3",
+    "defaultProps": {
+      "problemNumber": "12",
+      "problemLabel": "pasos que complican tu rutina",
+      "chaosTags": "Piel opaca, Cero firmeza, Rutina larga, Cremas caras, Poca absorción, Falta constancia",
+      "solutionTitle": "Una sola rutina.",
+      "solutionPill": "1 dosis bioactiva al día",
+      "solutionCta": "LISTO",
+      "problemColor": "#EF4444",
+      "accentColor": "#F97316"
+    },
+    "propSchema": [
+      {
+        "key": "problemNumber",
+        "label": "Cifra problema inicial",
+        "type": "text"
+      },
+      {
+        "key": "problemLabel",
+        "label": "Título del problema",
+        "type": "text"
+      },
+      {
+        "key": "chaosTags",
+        "label": "Píldoras de dolor (separadas por coma)",
+        "type": "textarea"
+      },
+      {
+        "key": "solutionTitle",
+        "label": "Titular solución (Fase 2)",
+        "type": "text"
+      },
+      {
+        "key": "solutionPill",
+        "label": "Texto cápsula única",
+        "type": "text"
+      },
+      {
+        "key": "solutionCta",
+        "label": "Etiqueta botón",
+        "type": "text"
+      },
+      {
+        "key": "problemColor",
+        "label": "Color fase problema",
+        "type": "color"
+      },
+      {
+        "key": "accentColor",
+        "label": "Color fase solución",
+        "type": "color"
+      }
+    ]
+  }
+]

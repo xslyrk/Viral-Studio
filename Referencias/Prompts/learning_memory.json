@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-21T09:38:39.477Z",
+  "lastConsolidatedAt": "2026-11-21T09:38:39.456Z",
+  "episodes": [],
+  "rulesByPhase": {
+    "01_marca": [
+      {
+        "id": "seed-marca-1",
+        "phase": "01_marca",
+        "text": "Antes de redactar o elegir fuentes, alinear la idea con el nicho activo, el dolor principal y el mecanismo único de la marca.",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      }
+    ],
+    "02_guion": [
+      {
+        "id": "seed-guion-1",
+        "phase": "02_guion",
+        "text": "Escribir siempre en español neutro latinoamericano (tuteo estándar: tú, tienes, haces, guarda). Prohibido usar voseo argentino.",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      },
+      {
+        "id": "seed-guion-2",
+        "phase": "02_guion",
+        "text": "Nunca usar categorías genéricas (\"hojas verdes\", \"vitaminas\"); nombrar ejemplos cotidianos concretos + Puente de Ganancia Visible (\"De esta forma...\") antes del CTA.",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      }
+    ],
+    "03_voz": [
+      {
+        "id": "seed-voz-1",
+        "phase": "03_voz",
+        "text": "Aprobar el guion y generar primero la locución real con ElevenLabs + timestamps de Whisper antes de compilar escenas o código Remotion.",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      }
+    ],
+    "04_visual": [
+      {
+        "id": "seed-visual-1",
+        "phase": "04_visual",
+        "text": "Elegir plantillas por rol narrativo e impacto visual, no por color; la paleta clara u oscura se adapta dinámicamente vía Design System.",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      },
+      {
+        "id": "seed-visual-2",
+        "phase": "04_visual",
+        "text": "Respetar legibilidad y tiempo de lectura en cada tarjeta (~2.5 palabras/s sincronizadas con la voz, evitando saturar una escena).",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      }
+    ],
+    "05_sfx_render": [
+      {
+        "id": "seed-sfx-1",
+        "phase": "05_sfx_render",
+        "text": "Usar únicamente SFX reales de Real SFX/uisfx en cortes importantes sin tapar la locución ni duplicar sonidos sintetizados.",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      }
+    ],
+    "06_redes": [
+      {
+        "id": "seed-redes-1",
+        "phase": "06_redes",
+        "text": "Cruzar retención, guardados y compartidos de Instagram con las plantillas visuales usadas para reforzar los pares (Plantilla × Rol) que más retienen.",
+        "source": "seed",
+        "approved": true,
+        "brandId": null,
+        "role": null,
+        "evidenceEpisodeIds": [],
+        "consolidatedAt": null,
+        "createdAt": "2026-11-21T09:28:59.485Z",
+        "updatedAt": "2026-11-21T09:28:59.485Z"
+      }
+    ]
+  }
+}

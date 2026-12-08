@@ -1,0 +1,2406 @@
+{
+  "ror-fly-880547": {
+    "slug": "ror-fly-880547",
+    "palette": [
+      "#FAF6F0",
+      "#FFFFFF",
+      "#1E1E1E",
+      "#D6453A",
+      "#8C857B"
+    ],
+    "context_situation": "1. Situación Visual en Escena (Actor → Acción → Receptor):\n- Construcción causal paso a paso de una fórmula o mezcla: un envase emisor ({{ENVASE_EMISOR}} — botella/gotero/dispensador, reemplazable por la foto del producto del usuario) entra por la esquina superior izquierda, se inclina ~55°, vierte un chorro líquido curvo hacia un recipiente receptor central con hielos ({{RECIPIENTE_RECEPTOR}}), vaciando progresivamente el emisor mientras sube el nivel medido en el vaso, y luego se endereza a su posición vertical de reposo.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{ENVASE_EMISOR}} (replaceableWithProduct: true): Botella o envase protagonista que el usuario puede sustituir por la foto real de su producto conservando la rotación y el vertido animado.\n- {{RECIPIENTE_RECEPTOR}}: Vaso o contenedor medido que recibe cada ingrediente/beneficio por capas.\n- {{PASOS_GUIÓN}}: Cada etapa del guion actualiza el paso numerado (STEP X OF N) en la tarjeta derecha y avanza el nodo correspondiente de la línea de tiempo inferior.\n- {{MÉTRICAS}}: Dosis, mililitros o porcentajes junto a las cotas laterales de medición (- 1 dose / 30 ml).\n\n3. Adaptabilidad por Escena:\n- Ideal para demostrar dosificación, preparación o absorción real de un producto en 1 o varios pasos consecutivos manteniendo la estética editorial de papel crema (#FAF6F0) y contorno de tinta (#1E1E1E).",
+    "typography": "1. Titular Principal / Display: Letras redondeadas tipo cómic técnico / retro editorial (estilo Fredoka / Varela Round / Nunito Black) en color coral #D6453A con contorno de tinta negra 2px (#1E1E1E) y ligera sombra desplazada; usado en título superior y cifras clave ({{CIFRA_PASO}}).\n2. Subtítulos y Cifras Destacadas: Sans geométrica bold en negro tinta (#1E1E1E) para el concepto de la tarjeta (\"{{CONCEPTO}}\") y subtítulo editorial fino centrado debajo del título con separadores de punto medio (·).\n3. Etiquetas Técnicas / Micro-copy: Tipografía compacta mayúscula de bajo peso (#8C857B) para encabezados de paso (\"STEP X OF 6\"), cotas numéricas junto a líneas guía y etiquetas debajo de cada nodo de la línea de tiempo.\n4. Alineación y Contraste: Título centrado arriba; cifras y cuerpo alineados a la izquierda dentro de tarjeta blanca bordeada (#FFFFFF con borde 1.5px #1E1E1E); alto contraste tinta sobre papel cálido (#FAF6F0).",
+    "layout_structure": "Composición asimétrica horizontal sobre lienzo crema: emisor vertical arriba a la izquierda ({{ENVASE_EMISOR}}) que se inclina hacia el recipiente receptor medido en el tercio izquierdo-centro; tarjeta informativa con borde y sombra dura a la derecha; línea de tiempo de nodos numerados en el borde inferior.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara 100% fija en plano general editorial, manteniendo título superior y línea de pasos inferior como marco anclado constante.\n\n2. Coreografía Causal y Física de Actores (Canvas/Remotion):\n- Fase Entrada (0–16%): Botella emisora y vaso receptor entran con amortiguación limpia.\n- Fase Vertido e Interacción (16–72%): El envase emisor se traslada sobre la boca del vaso e inclina -55°, dibujando un chorro Bézier continuo hacia el líquido interior; el nivel del líquido dentro de la botella desciende mientras el nivel dentro del recipiente sube con onda sinusoidal.\n- Fase Asentamiento (72–88%): El chorro se corta limpiamente de arriba hacia abajo, la botella se endereza a 0° en la esquina izquierda y brota la cota lateral (- 30 ml).\n- Tarjeta derecha y nodos inferiores avanzan sincronizados con barra de progreso y checkmarks en #D6453A.",
+    "visual_actors": [
+      {
+        "id": "actor-bottle-emitter",
+        "role": "emitter",
+        "shape": "Botella / envase vertical con etiqueta frontal",
+        "labelPlaceholder": "{{ENVASE_EMISOR}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "bottle",
+        "actionSummary": "Entra vertical arriba-izquierda, se inclina ~55° sobre la boca del vaso mientras se vacía y regresa vertical.",
+        "animationMechanics": "translate + rotate(-55deg → 0deg) + drenado interno sincronizado (90% → 25%)"
+      },
+      {
+        "id": "actor-pour-stream",
+        "role": "connector",
+        "shape": "Chorro líquido curvo Bézier con contorno de tinta",
+        "labelPlaceholder": "{{LIQUIDO_ACTIVO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Conecta la boquilla inclinada de la botella con la superficie ascendente del recipiente durante el vertido.",
+        "animationMechanics": "path_stroke_dashoffset + destello de impacto mientras dura el giro"
+      },
+      {
+        "id": "actor-measured-vessel",
+        "role": "receptor",
+        "shape": "Vaso / recipiente trapezoidal con contorno de tinta, hielos internos y cota lateral",
+        "labelPlaceholder": "{{RECIPIENTE_RECEPTOR}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "cup",
+        "actionSummary": "Recibe el chorro, sube su nivel líquido con onda sinusoidal, mece bloques internos y muestra la cota lateral.",
+        "animationMechanics": "fill_level(15% → 78%) + sin_wave + marker_fade_in"
+      },
+      {
+        "id": "actor-step-card",
+        "role": "text_card",
+        "shape": "Tarjeta blanca redondeada con borde 2.5px #1E1E1E, sombra dura y barra de progreso",
+        "labelPlaceholder": "{{PASO_Y_DOSIS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Muestra STEP X OF N, cifra de medida con contorno coral y barra de progreso que completa al finalizar el paso.",
+        "animationMechanics": "card_entrance + pill_progress_width"
+      },
+      {
+        "id": "actor-timeline-stepper",
+        "role": "stepper",
+        "shape": "Línea horizontal de nodos circulares numerados",
+        "labelPlaceholder": "{{SECUENCIA_PASOS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Activa secuencialmente los nodos con relleno coral #D6453A y checkmark blanco.",
+        "animationMechanics": "staggered_node_activation"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-16%",
+        "primaryActor": "actor-bottle-emitter",
+        "targetActor": "actor-measured-vessel",
+        "verb": "entra y se posiciona",
+        "trajectory": "Entrada izquierda superior + vaso anclado"
+      },
+      {
+        "window": "16%-72%",
+        "primaryActor": "actor-bottle-emitter",
+        "targetActor": "actor-measured-vessel",
+        "verb": "se inclina -55°, se vacía y vierte chorro",
+        "trajectory": "Boquilla → chorro curvo → ascenso líquido en vaso"
+      },
+      {
+        "window": "72%-88%",
+        "primaryActor": "actor-bottle-emitter",
+        "targetActor": "actor-measured-vessel",
+        "verb": "corta flujo, se endereza y revela cota",
+        "trajectory": "Retorno a 0° + aparición de marca técnica lateral"
+      }
+    ],
+    "style_prompt": "<direction>\nEstilo de animación explainer ilustrado tipo boceto técnico editorial, completamente limpio y agnóstico de nicho.\n</direction>\n<palette_hex>\nFondo lienzo: #FAF6F0 | Superficie tarjeta: #FFFFFF | Tinta/Contornos: #1E1E1E | Acento líquido/progreso: #D6453A | Cotas secundarias: #8C857B\n</palette_hex>\n<typography>\nTitulares retro redondeados extra-bold en coral (#D6453A) con contorno negro de 2px (#1E1E1E), subtítulos centrados separados por punto medio (·) y micro-etiquetas técnicas mayúsculas en #8C857B.\n</typography>\n<layout>\n- Escena asimétrica editorial: envase emisor ({{ENVASE_EMISOR}}) arriba a la izquierda que vierte hacia el recipiente medido central ({{RECIPIENTE_RECEPTOR}}) mientras la tarjeta con borde de tinta ({{PASO_Y_DOSIS}}) y la línea de nodos inferiores sincronizan el paso.\n</layout>\n<motion_choreography>\n1. Cámara fija editorial.\n2. Envase emisor se inclina -55°, proyecta chorro curvo hacia el recipiente y se vacía progresivamente mientras el recipiente se llena por capas con onda suave.\n3. Corte del chorro, retorno del envase a vertical, aparición de cota lateral y avance de checkmark en el stepper inferior.\n</motion_choreography>",
+    "source": "pilot_vision",
+    "optimizedAt": "2026-11-17T18:55:00.000Z"
+  },
+  "twoclipping-402193": {
+    "slug": "twoclipping-402193",
+    "palette": [
+      "#EAE8E3",
+      "#141416",
+      "#FFFFFF",
+      "#FF6B35",
+      "#7C3AED"
+    ],
+    "context_situation": "1. Situación Visual en Escena:\n- Un único módulo o tarjeta de interfaz central que muta de forma continua sin cortes, pasando por 6 a 8 micro-estados interactivos guiados por un cursor real.\n\n2. Variables que Conecta del Proyecto:\n- {{ESTADOS_PRODUCTO}}: Cada transición del módulo representa un beneficio, paso del guion o prueba del mensaje central de la marca.\n- {{DATO_GRAFICA}}: Indicadores numéricos o barras de resultado dentro del estado de gráfica.\n\n3. Adaptabilidad por Escena:\n- Funciona perfecto para demos digitales, recorridos de producto o desglose de beneficios en un solo flujo continuo. Se puede combinar con otras escenas en contextos distintos conservando el estilo de tarjetas y físicas de resorte.",
+    "typography": "1. Titular Principal / Display: Una sola familia UI geométrica limpia (Geist / SF Pro Display, peso 600–700, tracking -0.02em) en blanco puro sobre tarjetas oscuras (#141416) o tinta negra sobre botones claros.\n2. Subtítulos y Cifras Destacadas: Números tabulares (`font-variant-numeric: tabular-nums`) para contadores de tiempo, volumen y ejes de gráficas.\n3. Etiquetas Técnicas / Micro-copy: Etiquetas compactas 11–13px con opacidad 60–70% para estados de interfaz, atajos (⌘K) y tooltips.\n4. Alineación y Contraste: Alineación estricta a grilla UI dentro de un único módulo que se transforma; sin glows ni sombras borrosas sobre texto.",
+    "layout_structure": "Lienzo gris cálido minimalista (#EAE8E3) con un único contenedor UI central que se transforma continuamente entre estados (botón, cargador, reproductor, deslizador, pestañas, gráfica y paleta de comandos).",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara dinámica virtual que hace zoom continuo (scale/translate) para que cada estado metamórfico llene exactamente el encuadre sin cortes duros.\n- Loop perfecto: la posición, escala y velocidad de la cámara en el último fotograma coinciden exactamente con el primero.\n\n2. Movimiento de Elementos Internos y Física (SVG/GSAP):\n- Todo calculado mediante función pura de tiempo seek(t) usando respuestas al escalón de resortes amortiguados (closed-form springs) con mínimo overshoot.\n- Un único contenedor cambia ancho, alto, border-radius y color de fondo mientras el texto interno hace cross-blur de entrada y salida sin superponerse.\n- Cursor vectorial real guiando cada interacción: los indicadores de pestañas y toggles estiran su borde delantero con un resorte más rápido que el borde trasero (efecto líquido).",
+    "style_prompt": "<direction>\nMotion UI de nivel Dribbble basado en un único contenedor metamórfico: nunca hay cortes duros, el mismo bloque cambia tamaño, radio y color mientras su contenido hace cross-blur limpio.\n</direction>\n<palette_hex>\nLienzo: #EAE8E3 | Superficie UI oscura: #141416 | Texto/Superficie clara: #FFFFFF | Acento principal: #FF6B35 | Gradiente secundario: #7C3AED\n</palette_hex>\n<typography>\nUna sola familia UI geométrica (Geist / Inter), pesos 500–700, números tabulares en indicadores y micro-etiquetas nítidas sin glows ni sombras sucias.\n</typography>\n<layout>\n- Un único módulo centrado que escala con la cámara para llenar el encuadre en cada fase ({{ESTADO_1}} → {{ESTADO_2}} → {{ESTADO_3}}).\n- Cursor vectorial visible ejecutando clics y arrastres reales sobre controles de la interfaz.\n</layout>\n<motion_choreography>\n1. Todo animado desde función pura de tiempo seek(t) sin transiciones CSS ni timers aleatorios.\n2. Resortes físicos con mínimo overshoot; los indicadores de pestañas/toggles estiran su borde delantero antes que el trasero.\n3. Loop perfecto: el último fotograma coincide exactamente en posición, escala y cursor con el primero.\n</motion_choreography>",
+    "source": "pilot_vision",
+    "optimizedAt": "2026-11-16T19:53:00.000Z"
+  },
+  "anabology-491441": {
+    "slug": "anabology-491441",
+    "palette": [
+      "#E6EAE4",
+      "#18181B",
+      "#111111",
+      "#F59E0B",
+      "#D946EF"
+    ],
+    "context_situation": "1. Situación Visual en Escena:\n- Narrativa tipo manifiesto audiovisual en collage rápido: recortes visuales expresivos acompañan frases rítmicas gigantes que golpean al ritmo del audio.\n\n2. Variables que Conecta del Proyecto:\n- {{POR_QUE_MARCA}}: La tesis provocadora y el propósito de la marca aparecen como titulares recortados protagonistas.\n- {{DOLORES_Y_PRUEBAS}}: Escenas intercaladas de contraste rápido mostrando frustraciones y revelación de la solución.\n\n3. Adaptabilidad por Escena:\n- Ideal para ganchos emocionales o manifiestos de marca. Cada escena puede cambiar de situación visual (primer plano de personaje, tablero de notas, tipografía gigante) manteniendo la textura papelera y los colores de acento.",
+    "typography": "1. Titular Principal / Display: Tipografía editorial brutalista de alto peso (sans condensada ultra-bold / grotesca pesada) en negro #111111 con bloques recortados tipo collage e inclinación ligera.\n2. Subtítulos y Cifras Destacadas: Frases rítmicas de alto tamaño ocupando el tercio despejado del encuadre para lectura inmediata al ritmo del audio.\n3. Etiquetas Técnicas / Micro-copy: Rótulos tipo sticker o recorte de periódico con fondos amarillos (#F59E0B) y magenta (#D946EF) de alto contraste.\n4. Alineación y Contraste: Asimetría intencional entre personaje/gráfico a un lado y bloques de texto masivos en el opuesto sobre textura papelera (#E6EAE4).",
+    "layout_structure": "Composición tipo collage en capas con textura papelera, recortes visuales asimétricos y titulares cinéticos gigantes ocupando zonas despejadas del encuadre.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cortes rápidos sincronizados al beat cada 0.8–1.5 segundos, alternando planos cerrados con texto gigante y escenas multipanel en collage.\n- Micro-sacudidas de cámara sutiles en golpes rítmicos fuertes y desplazamientos tipo transición de papel.\n\n2. Movimiento de Elementos Internos y Física (Canvas/GSAP):\n- Animación tipo stop-motion / papery feel (24fps o escalonado) con rotación leve (2°–4°) en recortes y tarjetas.\n- Texto cinético que entra palabra por palabra o por bloques al beat con cambio brusco de escala y opacidad sin suavizados blandos.",
+    "style_prompt": "<direction>\nEstética collage papelera e internet brutalism de alto impacto rítmico, evitando acabados plásticos genéricos y priorizando textura orgánica y tipografía protagonista.\n</direction>\n<palette_hex>\nBase papel: #E6EAE4 | Bloques oscuros: #18181B | Tinta principal: #111111 | Acento cálido: #F59E0B | Acento vibrante: #D946EF\n</palette_hex>\n<typography>\nTitulares gigantes en negrita extrema con contraste de escala frente a subtítulos flotantes dinámicos integrados en zonas limpias del fondo.\n</typography>\n<layout>\n- Separación clara entre protagonista visual a un lado y bloques tipográficos masivos ({{TITULAR_GANCHO}}, {{FRASE_CLAVE}}) en el tercio opuesto.\n- Capas superpuestas con bordes recortados, grano sutil y tarjetas insertadas tipo recorte editorial.\n</layout>\n<motion_choreography>\n1. Entradas secas por golpe de ritmo cada 0.8–1.5s con micro-desplazamiento papelero y rotación leve (2°–4°).\n2. Alternancia entre planos cerrados con texto gigante y composiciones multipanel con ritmo acelerado.\n</motion_choreography>",
+    "source": "pilot_vision",
+    "optimizedAt": "2026-11-16T19:53:00.000Z"
+  },
+  "moritzkremb-466494": {
+    "slug": "moritzkremb-466494",
+    "palette": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#0F172A",
+      "#3B82F6",
+      "#64748B"
+    ],
+    "context_situation": "1. Situación Visual en Escena:\n- Presentación limpia de propuesta de valor: una promesa central aparece en pantalla seguida de tarjetas flotantes que muestran el \"cómo funciona\" y sus beneficios tangibles.\n\n2. Variables que Conecta del Proyecto:\n- {{MENSAJE_CENTRAL}}: Titular principal en contraste sans + itálica serif respondiendo al Por Qué de la empresa.\n- {{BENEFICIOS_GUION}}: Tarjetas UI modulares alimentadas por las escenas de desarrollo y prueba del guion.\n\n3. Adaptabilidad por Escena:\n- Excelente para lanzamientos, anuncios de conversión y explicaciones de valor. Otras escenas pueden introducir contexto de cliente real o demostración física conservando el lienzo claro y tarjetas limpias.",
+    "typography": "1. Titular Principal / Display: Combinación editorial moderna: sans-serif geométrica semi-bold (#0F172A, tracking -0.03em) mezclada con una palabra clave en serif itálica elegante (estilo Instrument Serif / Playfair Italic) para crear énfasis visual.\n2. Subtítulos y Cifras Destacadas: Texto secundario limpio en gris pizarra (#64748B) con jerarquía de tarjetas UI claras.\n3. Etiquetas Técnicas / Micro-copy: Badges redondeados tipo píldora en azul suave (#3B82F6) dentro de maquetas de producto.\n4. Alineación y Contraste: Titulares centrados en la cabecera seguidos de tarjetas alineadas en retícula limpia sobre fondo luminoso #F8FAFC.",
+    "layout_structure": "Lienzo claro luminoso con titular centrado arriba y tarjetas de interfaz flotantes en perspectiva sutil mostrando métricas, flujos y beneficios clave.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara fluida con zooms suaves hacia la tarjeta o función protagonista mientras el fondo luminoso mantiene aire negativo alrededor.\n- Transición ordenada por capítulos (Gancho → Problema → Maqueta de solución → CTA) sin saturación visual.\n\n2. Movimiento de Elementos Internos y Física (SVG/GSAP):\n- Entrada del titular con GSAP power3.out (desplazamiento vertical corto de 24px + opacidad) y resaltado secuencial de la palabra en itálica.\n- Aparición en cascada (stagger 0.08s) de tarjetas UI elevadas (#FFFFFF) con sombras suaves y enfoque dinámico sobre indicadores activos.",
+    "style_prompt": "<direction>\nVideo de presentación de producto moderno y pulido sobre fondo claro luminoso con tarjetas UI flotantes de alta nitidez y jerarquía tipográfica editorial.\n</direction>\n<palette_hex>\nFondo: #F8FAFC | Tarjetas elevadas: #FFFFFF | Tinta titular: #0F172A | Acento interactivo: #3B82F6 | Texto secundario: #64748B\n</palette_hex>\n<typography>\nTitular protagonista en gris pizarra profundo (#0F172A) combinando sans geométrica semi-bold con una palabra clave en itálica serif para dar ritmo visual.\n</typography>\n<layout>\n- Cabecera con promesa concisa ({{TITULAR_PRINCIPAL}}) seguida de maquetas modulares de producto ({{MODULO_1}}, {{MODULO_2}}) con sombras suaves y bordes finos.\n- Transición por capítulos: Problema → Solución en tarjetas → Cierre con llamado a la acción ({{CTA}}).\n</layout>\n<motion_choreography>\n1. Entrada rápida con GSAP power3.out (desplazamiento Y + opacidad) y resaltado progresivo de la palabra en cursiva.\n2. Stagger elegante de tarjetas UI (0.08s entre elementos) con zoom sutil de enfoque sobre el beneficio activo.\n</motion_choreography>",
+    "source": "pilot_vision",
+    "optimizedAt": "2026-11-16T19:53:00.000Z"
+  },
+  "deedydas-252537": {
+    "slug": "deedydas-252537",
+    "palette": [
+      "#FFFFFF",
+      "#F4F4F5",
+      "#09090B",
+      "#2563EB",
+      "#10B981"
+    ],
+    "context_situation": "1. Situación Visual en Escena:\n- Comparativa visual de alto contraste (\"Antes con fricción vs. Después optimizado\") donde elementos lentos o redundantes desaparecen dejando el mecanismo ganador.\n\n2. Variables que Conecta del Proyecto:\n- {{DOLOR_ACTUAL}}: Bloque o diagrama inicial mostrando el desperdicio o frustración de la audiencia.\n- {{MECANISMO_UNICO}}: Transformación visual hacia la solución de la marca y su Por Qué central.\n\n3. Adaptabilidad por Escena:\n- Perfecta para ganchos disruptivos y argumentos lógicos en menos de 20s. Puedes combinar esta situación comparativa en la escena 2 con otro contexto (ej. testimonio o fórmula) en la escena 3.",
+    "typography": "1. Titular Principal / Display: Sans-serif geométrica ultra-nítida en negro puro (#09090B, peso 800, tracking -0.035em) con frases cortas de 3 a 6 palabras centradas sobre lienzo blanco puro.\n2. Subtítulos y Cifras Destacadas: Contadores numéricos y porcentajes comparativos en peso bold azul (#2563EB) o verde éxito (#10B981).\n3. Etiquetas Técnicas / Micro-copy: Rótulos vectoriales mínimos en gris neutro (#71717A) conectados a nodos SVG.\n4. Alineación y Contraste: Máximo contraste blanco/negro con abundante espacio negativo para lectura instantánea en menos de 1 segundo.",
+    "layout_structure": "Lienzo blanco minimalista con diagramas vectoriales limpios, comparativas visuales antes/después y frases breves de máximo 4–6 palabras por golpe.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cortes directos y quirúrgicos entre escenas cada 1.5–2 segundos con transiciones de escala centrada o barrido limpio.\n- Cámara estable con énfasis en claridad esquemática tipo keynote.\n\n2. Movimiento de Elementos Internos y Física (SVG/GSAP):\n- Aparición veloz de frases con GSAP back.out(1.4) y compresión/eliminación animada de bloques redundantes.\n- Dibujo dinámico de conectores SVG entre nodos y barras de rendimiento que crecen hacia su meta final con easing expo.out.",
+    "style_prompt": "<direction>\nExplainer ultra-limpio y directo de estilo minimalista de alto impacto: cero relleno visual, frases cortas y metáforas geométricas en SVG sobre blanco puro.\n</direction>\n<palette_hex>\nLienzo puro: #FFFFFF | Bloques sutiles: #F4F4F5 | Tipografía principal: #09090B | Acento técnico: #2563EB | Indicador éxito: #10B981\n</palette_hex>\n<typography>\nTitulares cortos de alto contraste (#09090B) centrados, tracking cerrado (-0.03em) y etiquetas numéricas limpias.\n</typography>\n<layout>\n- Frases de impacto centradas ({{GANCHO_CORTO}}) que se transforman en diagramas de nodos o barras comparativas ({{COMPARATIVA}}).\n- Generoso espacio negativo alrededor para garantizar lectura instantánea en menos de 1 segundo por escena.\n</layout>\n<motion_choreography>\n1. Aparición instantánea con GSAP back.out(1.4) y barridos geométricos limpios entre conceptos.\n2. Animación de elementos redundantes colapsando o desvaneciéndose mientras el dato ganador escala al centro.\n</motion_choreography>",
+    "source": "pilot_vision",
+    "optimizedAt": "2026-11-16T19:53:00.000Z"
+  },
+  "melvynx-638493": {
+    "slug": "melvynx-638493",
+    "palette": [
+      "#09090B",
+      "#18181B",
+      "#F4F4F5",
+      "#F97316",
+      "#38BDF8"
+    ],
+    "context_situation": "1. Situación Visual en Escena:\n- Mapa de flujo o sistema conectado en tiempo real: un problema entra por la izquierda, atraviesa nodos de transformación animados y entrega el resultado medible a la derecha.\n\n2. Variables que Conecta del Proyecto:\n- {{PROBLEMA_ENTRADA}} → {{SOLUCION_PROCESO}} → {{RESULTADO_SALIDA}} extraídos directamente del guion.\n- {{ALERTAS_DOLOR}}: Píldoras naranjas resaltando qué ocurre si no se resuelve.\n\n3. Adaptabilidad por Escena:\n- Ideal para explicar mecanismos complejos de forma rápida (15s). Cada escena puede enfocar un nodo distinto o pasar a otro contexto visual manteniendo el tema oscuro y conectores luminosos.",
+    "typography": "1. Titular Principal / Display: UI sans moderna (Inter / Geist, peso 700) en blanco roto (#F4F4F5) para afirmaciones cortas de impacto sobre fondo oscuro.\n2. Subtítulos y Cifras Destacadas: Tipografía monoespaciada (JetBrains Mono / SF Mono) dentro de paneles modulares técnicos y tarjetas de flujo.\n3. Etiquetas Técnicas / Micro-copy: Píldoras de estado destacadas en naranja eléctrico (#F97316) y azul cian (#38BDF8) con texto en negrita.\n4. Alineación y Contraste: Paneles oscuros (#18181B) con bordes finos 1px sobre lienzo #09090B y alto contraste en acentos cálidos.",
+    "layout_structure": "Interfaz oscura de estudio con paneles modulares interconectados mediante flechas SVG curvas y badges de estado flotantes.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara enérgica tipo showreel de 15 segundos: paneos suaves y acercamientos rápidos (zoom-in) siguiendo el flujo de izquierda a derecha entre nodos.\n- Atenuación sutil de módulos inactivos para dirigir la mirada exactamente al bloque protagonista.\n\n2. Movimiento de Elementos Internos y Física (Canvas/SVG/GSAP):\n- Trazado animado en tiempo real de flechas curvas Bezier SVG (stroke-dashoffset) conectando entradas y salidas.\n- Aparición escalonada (stagger rápido) de tarjetas y píldoras de alerta (#F97316) usando curvas GSAP power4.out sin tiempos muertos.",
+    "style_prompt": "<direction>\nMotion graphics dinámico en modo oscuro técnico con paneles conectados por trazos vectoriales luminosos y ritmo vertiginoso de 15 segundos.\n</direction>\n<palette_hex>\nFondo oscuro: #09090B | Paneles: #18181B | Texto: #F4F4F5 | Acento cálido/alerta: #F97316 | Conectores/Tech: #38BDF8\n</palette_hex>\n<typography>\nMezcla de sans display limpia para afirmaciones breves y monoespaciada para bloques técnicos, métricas y badges de estado.\n</typography>\n<layout>\n- Flujo izquierda-a-derecha conectando {{BLOQUE_ENTRADA}} hacia {{BLOQUE_RESULTADO}} mediante curvas Bezier SVG animadas.\n- Tarjetas compactas con bordes sutiles 1px y pastillas de acento naranja (#F97316) para resaltar puntos críticos.\n</layout>\n<motion_choreography>\n1. Timeline GSAP de alta densidad (15s) sin pausas muertas: cada 1.2s entra un nuevo nodo o conector SVG dibujado en tiempo real.\n2. Enfoque de cámara dinámico acercándose al bloque activo mientras el resto atenúa ligeramente su opacidad.\n</motion_choreography>",
+    "source": "pilot_vision",
+    "optimizedAt": "2026-11-16T19:53:00.000Z"
+  },
+  "ajith-io-208546": {
+    "slug": "ajith-io-208546",
+    "palette": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#111827",
+      "#3B82F6",
+      "#6B7280"
+    ],
+    "context_situation": "1. Situación Visual en Escena:\n- Metáfora de \"edición y corrección en vivo\": un documento o lista muestra mitos/errores comunes que un cursor selecciona, tacha y reemplaza con la verdad de la marca.\n\n2. Variables que Conecta del Proyecto:\n- {{MITO_O_ERROR}}: Frases derivadas de los dolores de la audiencia que se tachan en pantalla.\n- {{VERDAD_MARCA}}: Reemplazo con el Mensaje Central y Por Qué de la marca.\n\n3. Adaptabilidad por Escena:\n- Excelente para videos de \"Deja de hacer esto / Haz esto en su lugar\" o desmentir objeciones. Puede combinarse con otras escenas de demostración o CTA manteniendo la estética de documento editorial claro.",
+    "typography": "1. Titular Principal / Display: Tipografía editorial nítida en negro carbón (#111827, peso 700–800) simulando un documento vivo de alta legibilidad.\n2. Subtítulos y Cifras Destacadas: Líneas de texto editables con selección azul translúcida (#3B82F6) y tachado/reemplazo animado.\n3. Etiquetas Técnicas / Micro-copy: Indicadores de cursor, botones de acción y anotaciones en gris medio (#6B7280).\n4. Alineación y Contraste: Alineación izquierda estilo editor de texto limpio dentro de tarjetas blancas elevadas sobre lienzo claro #F9FAFB.",
+    "layout_structure": "Lienzo claro con tarjetas de documento/texto en primer plano, selección de líneas en tiempo real y transiciones tipo showreel de interfaz.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Entrada cinematográfica con plano ligeramente inclinado/en perspectiva 3D CSS que se endereza frontalmente hacia el lector mediante GSAP power3.out.\n- Zoom progresivo sobre la línea de texto que está siendo editada o destacada.\n\n2. Movimiento de Elementos Internos y Física (Canvas/SVG/GSAP):\n- Escritura rápida tipo typewriter limpio, barrido de marcador azul (#3B82F6) sobre frases clave y tachado o sustitución instantánea de texto.\n- Aparición escalonada de tarjetas de cierre y micro-rebotes sutiles al confirmar cambios.",
+    "style_prompt": "<direction>\nShowreel de diseño de movimiento editorial e interactivo: simula un documento o interfaz viva donde las ideas se escriben, subrayan y transforman en tiempo real.\n</direction>\n<palette_hex>\nLienzo claro: #F9FAFB | Tarjeta documento: #FFFFFF | Texto principal: #111827 | Selección/Acento: #3B82F6 | Texto secundario: #6B7280\n</palette_hex>\n<typography>\nTitular editorial claro de alto contraste (#111827) y cuerpo legible con resaltados azules (#3B82F6) sobre frases clave.\n</typography>\n<layout>\n- Tarjeta central de proporción amplia simulando un lienzo de trabajo limpio con líneas de texto interactivas ({{LINEA_1}}, {{LINEA_2}}).\n- Subtítulos y anotaciones flotantes que aparecen al ritmo del cursor o selector de estado.\n</layout>\n<motion_choreography>\n1. Entrada con cámara en ángulo sutil que se alinea al frente mediante GSAP power3.out.\n2. Selección progresiva de frases clave, tachado o reemplazo instantáneo de texto y transición escalonada hacia la escena de cierre.\n</motion_choreography>",
+    "source": "pilot_vision",
+    "optimizedAt": "2026-11-16T19:53:00.000Z"
+  },
+  "heyiammallik-293397": {
+    "slug": "heyiammallik-293397",
+    "palette": [
+      "#050814",
+      "#0F172A",
+      "#F8FAFC",
+      "#38BDF8",
+      "#A855F7"
+    ],
+    "context_situation": "1. Situación Visual en Escena:\n- Escenario inmersivo 3D/WebGL que ilustra el mecanismo interno o magnitud de la propuesta con capas HUD informativas.\n\n2. Variables que Conecta del Proyecto:\n- {{OBJETO_3D}}: Metáfora visual del producto o beneficio.\n- {{POR_QUE_MARCA}}: Frases de propósito y datos clave superpuestos.\n\n3. Adaptabilidad por Escena:\n- Ideal para ganchos visuales de alto impacto; otras escenas pueden cambiar a planos informativos o comparativos con la misma paleta oscura.",
+    "typography": "1. Titular Principal / Display: Display futurista geométrica limpia en blanco frío (#F8FAFC) con peso 700–800.\n2. Subtítulos y Cifras Destacadas: Números tabulares y datos espaciales en cian luminoso (#38BDF8).\n3. Etiquetas Técnicas / Micro-copy: Monoespaciada HUD en overlays translúcidos sobre la escena WebGL.\n4. Alineación y Contraste: Capas HUD ligeras flotando en los tercios exteriores sin tapar la geometría 3D central.",
+    "layout_structure": "Escena espacial 3D/WebGL en primer plano con iluminación volumétrica y capa superior de tarjetas HUD con {{TITULAR}}.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Órbita de cámara suave y continua en Three.js/WebGL con cambios sutiles de profundidad focal.\n\n2. Movimiento de Elementos Internos y Física (Three.js/GLSL):\n- Rotación constante de mallas, partículas o shaders reactivos combinados con entradas GSAP limpias en la capa UI.",
+    "style_prompt": "<direction>\nDirección de arte MOTION (threejs · canvas) completamente libre de nicho. Replica únicamente la estética visual, jerarquía espacial y ritmo de animación observados en la plantilla para adaptarlos a {{PRODUCTO_ACTUAL}}.\n</direction>\n<palette_hex>\nFondo: #050814 | Superficie: #0F172A | Texto principal: #F8FAFC | Acento primario: #38BDF8 | Acento secundario: #A855F7\n</palette_hex>\n<typography>\n1. Titular Principal / Display: Display futurista geométrica limpia en blanco frío (#F8FAFC) con peso 700–800.\n2. Subtítulos y Cifras Destacadas: Números tabulares y datos espaciales en cian luminoso (#38BDF8).\n3. Etiquetas Técnicas / Micro-copy: Monoespaciada HUD en overlays translúcidos sobre la escena WebGL.\n4. Alineación y Contraste: Capas HUD ligeras flotando en los tercios exteriores sin tapar la geometría 3D central.\n</typography>\n<layout>\n- Escena espacial 3D/WebGL en primer plano con iluminación volumétrica y capa superior de tarjetas HUD con {{TITULAR}}.\n- Estructura adaptable al guion del proyecto activo ({{GANCHO}} → {{DESARROLLO}} → {{CTA}}).\n</layout>\n<motion_choreography>\n1. Movimiento de Cámara y Escena:\n- Órbita de cámara suave y continua en Three.js/WebGL con cambios sutiles de profundidad focal.\n\n2. Movimiento de Elementos Internos y Física (Three.js/GLSL):\n- Rotación constante de mallas, partículas o shaders reactivos combinados con entradas GSAP limpias en la capa UI.\n- Referencia técnica base (sanitizada): you are a pro motion designer. analyze my portfolio and make a ~30 second video from it. check what are the recent trending techniques used .\n</motion_choreography>",
+    "source": "deterministic_sanitized",
+    "optimizedAt": "2026-11-17T17:58:36.795Z"
+  },
+  "sudo-kiran-335993": {
+    "slug": "sudo-kiran-335993",
+    "palette": [
+      "#EEF4FF",
+      "#FFFFFF",
+      "#111827",
+      "#22C55E",
+      "#3B82F6"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "payoff",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Entrada → Aprobación → Ilustración en Vivo):\n- Arranca en split de 2 tarjetas numeradas (01 Lectura de documento con líneas resaltadas en amarillo a la izquierda → 02/03 Tarjeta de guion con cursor haciendo clic en píldora verde 'Approved' a la derecha), luego transiciona a un lienzo blanco enmarcado que dibuja trazo a trazo un diagrama causal con entradas externas (sol, nube, gota) convergiendo en el núcleo ({{MECANISMO_CENTRAL}}) con subtítulos flotantes en píldora oscura y onda de voz inferior con cabezal de progreso.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{DOCUMENTO_FUENTE}}: Hoja inicial de evidencia o insumo.\n- {{GUION_O_PASO}}: Tarjeta de validación aprobada por cursor.\n- {{DIAGRAMA_CAUSAL}}: Escena ilustrada paso a paso que visualiza la explicación del guion.\n\n3. Adaptabilidad por Escena:\n- Excelente para escenas de prueba científica, explicación de mecanismos biológicos o demos SaaS sin importar la paleta del Design System.",
+    "typography": "1. Titular Principal / Display: Sans geométrica limpia (Inter/Geist, peso 700) en etiquetas numeradas superiores (`01`, `02`, `03`) y títulos de tarjeta.\n2. Subtítulos y Cifras Destacadas: Cápsula oscura centrada bajo la ilustración con texto claro y palabra clave resaltada.\n3. Etiquetas Técnicas / Micro-copy: Badges redondeados tipo píldora y rótulos esquemáticos finos junto a flechas del diagrama.\n4. Alineación y Contraste: Split simétrico inicial seguido de marco central despejado sobre barra de audio inferior.",
+    "layout_structure": "Dos actos encadenados: (1) Split horizontal 50/50 entre documento fuente y tarjeta interactiva; (2) Escenario central enmarcado con diagrama radial causal + cápsula de subtítulo + pista inferior de onda de audio.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Transición limpia desde vista dividida de tarjetas UI hacia el lienzo protagonista centrado.\n\n2. Coreografía Causal y Física de Actores:\n- Cursor real hace clic con anillo expansivo sobre la píldora de aprobación; el diagrama central revela flechas e íconos secuencialmente (`stroke-dashoffset`) sincronizados con barras reactivas de voz.",
+    "visual_actors": [
+      {
+        "id": "actor-source-doc",
+        "role": "emitter",
+        "shape": "Hoja inclinada de documento con líneas de texto resaltadas",
+        "labelPlaceholder": "{{DOCUMENTO_FUENTE}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Presenta la evidencia inicial mientras se resaltan frases clave.",
+        "animationMechanics": "highlight_sweep + slight_tilt"
+      },
+      {
+        "id": "actor-approval-cursor",
+        "role": "connector",
+        "shape": "Cursor vectorial con onda circular al clic sobre píldora verde",
+        "labelPlaceholder": "{{ACCION_APROBACION}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Confirma el guion y dispara la escena ilustrada.",
+        "animationMechanics": "cursor_move + click_ripple"
+      },
+      {
+        "id": "actor-causal-diagram",
+        "role": "receptor",
+        "shape": "Lienzo blanco enmarcado con íconos satélite y flechas convergentes + waveform inferior",
+        "labelPlaceholder": "{{DIAGRAMA_CAUSAL}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Dibuja trazo a trazo cada elemento y factor externo convergiendo al núcleo.",
+        "animationMechanics": "stroke_reveal + waveform_playhead"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-30%",
+        "primaryActor": "actor-source-doc",
+        "targetActor": "actor-approval-cursor",
+        "verb": "resalta insumo y aprueba con clic",
+        "trajectory": "izquierda → derecha"
+      },
+      {
+        "window": "30%-100%",
+        "primaryActor": "actor-causal-diagram",
+        "targetActor": "actor-causal-diagram",
+        "verb": "dibuja diagrama trazo a trazo con onda de voz activa",
+        "trajectory": "satélites externos → núcleo central"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/sudo-kiran-335993/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/sudo-kiran-335993/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/sudo-kiran-335993/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Explainer visual de 2 actos en UI limpia: ingesta/aprobación rápida con cursor real seguida de diagrama ilustrado trazo a trazo sincronizado con onda de locución.</direction><layout>Split 50/50 de tarjetas de entrada → marco central protagonista con diagrama causal + subtítulo en píldora + waveform inferior.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.022Z"
+  },
+  "daniel-mac8-306214": {
+    "slug": "daniel-mac8-306214",
+    "palette": [
+      "#F4EFE6",
+      "#A6E28E",
+      "#C85A44",
+      "#1F2937",
+      "#6366F1"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "development",
+      "hook"
+    ],
+    "context_situation": "1. Situación Visual Causal (Director Central → Sub-paneles en Paralelo):\n- Comienza en plano general con un actor coordinador en silla de director conectado mediante líneas discontinuas radiales a nodos flotantes; luego la retícula se divide en cuadrícula 2×2 y finalmente en 3×3 paneles paralelos donde clones del actor ejecutan tareas simultáneas sincronizadas con el nodo central y muestran checkmarks de verificación en las esquinas.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{COORDINADOR_CENTRAL}}: Núcleo, método o hábito que gobierna múltiples efectos.\n- {{PANELES_ACCION}}: Sub-escenas o beneficios paralelos en ejecución.\n\n3. Adaptabilidad por Escena:\n- Muy potente para mostrar sistemas multi-beneficio, pasos simultáneos o cómo un solo mecanismo activa resultados distintos en paralelo.",
+    "typography": "1. Titular Principal / Display: Estilo cómic editorial con contorno firme e íconos visuales protagonistas sobre texto mínimo.\n2. Subtítulos y Cifras Destacadas: Medidores visuales (diales/checkmarks) dentro de cada celda.\n3. Etiquetas Técnicas / Micro-copy: Rótulos limpios por celda opcionales.\n4. Alineación y Contraste: Retícula estructurada con líneas guía discontinuas que unen cada panel secundario al centro.",
+    "layout_structure": "Plano radial expansivo que muta a retícula 2×2 y cierra en grilla simétrica 3×3 con celdas enmarcadas en trazo de tinta.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Expansión geométrica de 1 escena radial hacia subdivisiones de pantalla 2×2 y 3×3.\n\n2. Coreografía Causal y Física de Actores:\n- Líneas punteadas conectan dinámicamente el centro con cada sub-actor en movimiento cíclico mientras aparecen checkmarks de completado.",
+    "visual_actors": [
+      {
+        "id": "actor-central-director",
+        "role": "emitter",
+        "shape": "Personaje/ícono coordinador central en silla de director con tablero radial",
+        "labelPlaceholder": "{{COORDINADOR_CENTRAL}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Envía directrices a través de líneas discontinuas hacia las celdas periféricas.",
+        "animationMechanics": "radial_dispatch + bounce_idle"
+      },
+      {
+        "id": "actor-parallel-cells",
+        "role": "receptor",
+        "shape": "Cuadrícula progresiva de 4 a 9 paneles enmarcados con líneas de conexión",
+        "labelPlaceholder": "{{PANELES_ACCION}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Ejecuta acciones simultáneas y muestra checkmarks verdes al completar.",
+        "animationMechanics": "grid_split(1->4->9) + checkmark_pop"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-40%",
+        "primaryActor": "actor-central-director",
+        "targetActor": "actor-parallel-cells",
+        "verb": "proyecta conectores radiales hacia nodos",
+        "trajectory": "centro → periferia"
+      },
+      {
+        "window": "40%-100%",
+        "primaryActor": "actor-parallel-cells",
+        "targetActor": "actor-central-director",
+        "verb": "subdivide pantalla 2x2 y 3x3 ejecutando tareas",
+        "trajectory": "retícula paralela sincronizada"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/daniel-mac8-306214/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/daniel-mac8-306214/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/daniel-mac8-306214/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Storyboard en cómic ilustrado multipanel que parte de un coordinador central con conectores discontinuos y se subdivide en grilla 2x2 y 3x3 ejecutando subtareas en paralelo.</direction><layout>1 escena radial → grilla 2x2 → grilla 3x3 con centro protagonista y checkmarks de estado.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.037Z"
+  },
+  "mandelduck-768972": {
+    "slug": "mandelduck-768972",
+    "palette": [
+      "#1E2B58",
+      "#2E5B9A",
+      "#EAB308",
+      "#1F3B2C",
+      "#F8FAFC"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Exploración Inmersiva 3D + HUD):\n- Cámara en primera persona recorriendo un escenario pictórico 3D texturizado estilo pincelada al óleo mientras una retícula superior registra objetivos descubiertos (ej. 1/12 → 2/12) en un HUD translúcido con contador de tiempo y notificaciones de hallazgo.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{MUNDO_VISUAL}}: Entorno o escenario temático inmersivo.\n- {{CONTADOR_OBJETIVOS}}: HUD superior que marca ítems encontrados o señales ocultas.\n\n3. Adaptabilidad por Escena:\n- Ideal como gancho disruptivo ('¿Ves lo que falla aquí?' / 'Encuentra las señales ocultas') o narración inmersiva con lista superior de hallazgos.",
+    "typography": "1. Titular Principal / Display: Serif/Itálica cálida estilo artístico en tarjeta HUD superior para nombrar el hallazgo.\n2. Subtítulos y Cifras Destacadas: Contadores fraccionarios (`1/12`, `0:06`) tabulares.\n3. Etiquetas Técnicas / Micro-copy: Controles compactos circulares en esquina superior derecha.\n4. Alineación y Contraste: HUD anclado en banda superior dejando 85% del encuadre para el recorrido 3D.",
+    "layout_structure": "Vista en primera persona a pantalla completa con barra HUD superior dividida en progreso izquierdo, tarjeta de hallazgo central y cronómetro derecho.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Paneo orbital y traslación continua en espacio 3D desde cielo estilizado hasta plano medio.\n\n2. Coreografía Causal y Física de Actores:\n- Al enfocar un objetivo aparece un anillo fragmentado de captura y se apila una nueva tarjeta en el HUD superior.",
+    "visual_actors": [
+      {
+        "id": "actor-3d-world",
+        "role": "emitter",
+        "shape": "Entorno 3D texturizado con cielo en espiral y terreno tridimensional",
+        "labelPlaceholder": "{{MUNDO_VISUAL}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Desplaza cámara libre mostrando puntos de interés ocultos.",
+        "animationMechanics": "first_person_camera_pan"
+      },
+      {
+        "id": "actor-hud-tracker",
+        "role": "text_card",
+        "shape": "Barra HUD superior translúcida con contador y tarjetas apilables",
+        "labelPlaceholder": "{{CONTADOR_OBJETIVOS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Incrementa puntaje y lista cada elemento descubierto.",
+        "animationMechanics": "badge_stack_slide_down"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-50%",
+        "primaryActor": "actor-3d-world",
+        "targetActor": "actor-hud-tracker",
+        "verb": "encuentra primer objetivo con anillo de enfoque",
+        "trajectory": "terreno frontal → HUD 1/12"
+      },
+      {
+        "window": "50%-100%",
+        "primaryActor": "actor-3d-world",
+        "targetActor": "actor-hud-tracker",
+        "verb": "panea al segundo plano y apila tarjeta",
+        "trajectory": "horizonte → HUD 2/12"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/mandelduck-768972/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/mandelduck-768972/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/mandelduck-768972/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Escenario 3D inmersivo con estética pictórica y barra HUD superior de descubrimiento progresivo que captura atención inmediata en hooks visuales.</direction><layout>Pantalla completa 3D + HUD superior translúcido (progreso + tarjeta central + reloj).</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.045Z"
+  },
+  "twoclipping-000267": {
+    "slug": "twoclipping-000267",
+    "palette": [
+      "#0B0B0D",
+      "#16161A",
+      "#FFFFFF",
+      "#10B981",
+      "#EF4444"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "proof",
+      "payoff"
+    ],
+    "context_situation": "1. Situación Visual Causal (Muro de Prueba → Ranking Editorial → Carrusel 3D):\n- Inicia sobre un muro multipanel de clips verticales reales con texto titular al centro y contador numérico; corta a un ranking minimalista ultra-nítido de 3 filas (#1, #2, #3 con puntajes alineados a la derecha); y cierra en un carrusel curvo 3D con reflejos en el suelo y titular contador arriba.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{MURAL_CLIPS_O_FOTOS}}: Tarjetas verticales del carrusel/muro reemplazables por fotos de producto o casos reales.\n- {{LISTA_RANKING}}: Top 3 argumentos, dolores o estadísticas con puntaje numérico.\n- {{TITULAR_CONTADOR}}: Encabezado de progreso arriba del carrusel.\n\n3. Adaptabilidad por Escena:\n- Altísima versatilidad para Reels de Retención y Conversión: sirve tanto para hooks comparativos como para demostrar autoridad y prueba social múltiple.",
+    "typography": "1. Titular Principal / Display: Sans UI limpia (Geist/Inter, peso 700, tracking cerrado -0.03em) en blanco puro de alto impacto sin punto final.\n2. Subtítulos y Cifras Destacadas: Números tabulares (`94`, `91`, `88`) alineados estrictamente a la derecha de cada fila.\n3. Etiquetas Técnicas / Micro-copy: Micro-índice numerado `#1`, `#2`, `#3` con acento en el margen izquierdo.\n4. Alineación y Contraste: Muro inmersivo → tabla tipográfica con aire negativo → carrusel curvo 3D simétrico.",
+    "layout_structure": "Secuencia rítmica de 3 planos: muro cuadriculado en movimiento con texto superpuesto → tabla ranking de 3 líneas limpias → carrusel 3D panorámico con reflejo inferior.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cortes directos al beat (`push cuts`), rotación orbital suave en el carrusel 3D sin exagerar rebotes.\n\n2. Coreografía Causal y Física de Actores:\n- Entrada limpia de líneas de ranking en cascada rápida y giro continuo de tarjetas verticales en perspectiva 3D con reflejo en el plano inferior.",
+    "visual_actors": [
+      {
+        "id": "actor-clip-wall",
+        "role": "emitter",
+        "shape": "Muro de tarjetas verticales con overlay tipográfico protagonista",
+        "labelPlaceholder": "{{MURAL_CLIPS_O_FOTOS}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Establece contexto visual rápido en el segundo 0–1 mientras se lee la frase gancho.",
+        "animationMechanics": "grid_pan + text_overlay"
+      },
+      {
+        "id": "actor-ranking-list",
+        "role": "text_card",
+        "shape": "Lista minimalista de 3 filas numeradas (#1-#3) con métricas derechas",
+        "labelPlaceholder": "{{LISTA_RANKING}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Compara puntos o resultados de mayor a menor con máxima legibilidad.",
+        "animationMechanics": "row_stagger_reveal + tabular_counter"
+      },
+      {
+        "id": "actor-3d-carousel",
+        "role": "receptor",
+        "shape": "Carrusel curvo 3D de tarjetas verticales con reflejo inferior y contador superior",
+        "labelPlaceholder": "{{TITULAR_CONTADOR}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Muestra volumen de casos/evidencia girando suavemente con foco en el centro.",
+        "animationMechanics": "preserve_3d_arc_orbit + floor_reflection"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-35%",
+        "primaryActor": "actor-clip-wall",
+        "targetActor": "actor-ranking-list",
+        "verb": "corta del muro de prueba al ranking",
+        "trajectory": "muro grid → lista limpia"
+      },
+      {
+        "window": "35%-100%",
+        "primaryActor": "actor-ranking-list",
+        "targetActor": "actor-3d-carousel",
+        "verb": "despliega evidencia en carrusel 3D curvo",
+        "trajectory": "lista → arco 3D con reflejo"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 33,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/twoclipping-000267/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/twoclipping-000267/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/twoclipping-000267/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Motion editorial high-end minimalista al beat: muro visual de impacto → ranking tipográfico ultra-limpio de 3 filas → carrusel curvo 3D con reflejo en suelo.</direction><layout>Muro full-bleed → tabla #1/#2/#3 centrada → carrusel panorámico 3D.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.055Z"
+  },
+  "0xvalure-331584": {
+    "slug": "0xvalure-331584",
+    "palette": [
+      "#080808",
+      "#181818",
+      "#FFFFFF",
+      "#D4D4D8",
+      "#52525B"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "cta"
+    ],
+    "context_situation": "1. Situación Visual Causal (Ticker Tipográfico → Objeto 3D → Sello Isotipo):\n- Arranca con múltiples filas apiladas de un ticker tipográfico en perspectiva donde la banda central resalta invertida; luego limpia todo hacia un visor técnico minimalista con un cubo/empaque 3D rotando al centro acompañado de telemetría en las esquinas; finaliza con el sello/isotipo geométrico nítido al centro.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{NOMBRE_MARCA_TICKER}}: Palabra clave o nombre repetido en las bandas.\n- {{EMPAQUE_O_ISOTIPO_3D}}: Caja, producto o logotipo central que rota hacia su vista frontal.\n\n3. Adaptabilidad por Escena:\n- Excelente para cierres CTA memorables de marca o hooks visuales limpios de producto sin ruido.",
+    "typography": "1. Titular Principal / Display: Sans grotesca ultra-bold en mayúsculas formando filas rítmicas continuas.\n2. Subtítulos y Cifras Destacadas: Ausentes; foco absoluto en marca y geometría.\n3. Etiquetas Técnicas / Micro-copy: Monoespaciada diminuta (`X/Y/Z` y marcas de encuadre) en las cuatro esquinas.\n4. Alineación y Contraste: Banda horizontal centrada que colapsa en objeto central único con marcos técnicos en esquinas.",
+    "layout_structure": "Ticker múltiple a pantalla completa con banda central resaltada → visor 3D central con retícula y telemetría lateral → isotipo geométrico centrado.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Desplazamiento lateral opuesto en las filas de texto que corta a cámara orbital centrada sobre el objeto.\n\n2. Coreografía Causal y Física de Actores:\n- Desvanecimiento de las filas exteriores mientras la geometría 3D rota hacia su ángulo plano simétrico de cierre.",
+    "visual_actors": [
+      {
+        "id": "actor-marquee-rows",
+        "role": "emitter",
+        "shape": "7 filas horizontales de texto repetido con franja central invertida",
+        "labelPlaceholder": "{{NOMBRE_MARCA_TICKER}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Crea ritmo cinético de apertura antes de despejar el escenario.",
+        "animationMechanics": "alternating_marquee_scroll"
+      },
+      {
+        "id": "actor-3d-cube-logo",
+        "role": "receptor",
+        "shape": "Bloque cúbico 3D con bordes suaves que se transforma en isotipo plano",
+        "labelPlaceholder": "{{EMPAQUE_O_ISOTIPO_3D}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "jar",
+        "actionSummary": "Gira con telemetría en esquinas y aterriza estable como sello de cierre.",
+        "animationMechanics": "3d_rotate_settle + hud_corners"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-45%",
+        "primaryActor": "actor-marquee-rows",
+        "targetActor": "actor-3d-cube-logo",
+        "verb": "desplaza bandas tipográficas y despeja al visor 3D",
+        "trajectory": "horizontal marquee → centro"
+      },
+      {
+        "window": "45%-100%",
+        "primaryActor": "actor-3d-cube-logo",
+        "targetActor": "actor-3d-cube-logo",
+        "verb": "rota y se alinea como isotipo simétrico",
+        "trajectory": "rotación 3D → reposo frontal"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/0xvalure-331584/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/0xvalure-331584/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/0xvalure-331584/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Identidad de marca de alta precisión con ticker tipográfico de impacto y objeto/empaque 3D que rota hasta asentarse como sello geométrico limpio.</direction><layout>Marquee multifila invertido → objeto 3D centrado con marcos HUD → logotipo frontal.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.066Z"
+  },
+  "prasad-pilla-496049": {
+    "slug": "prasad-pilla-496049",
+    "palette": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#111827",
+      "#D9F99D",
+      "#1E3A2F"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "payoff",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Titular Editorial → Pipeline Horizontal → Arquitectura Split):\n- Muestra arriba un titular centrado combinando serif + sans sobre fondo ultra-limpio; debajo, 4 tarjetas horizontales conectadas por flechas (`01` → `02` → `03` → `04`) se iluminan progresivamente conforme avanza el proceso; luego cambia a una vista dividida 2 columnas con un núcleo radial de 6 satélites a la izquierda y una lista de tareas en ejecución a la derecha.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{TITULAR_ESTRATEGICO}}: Tesis o promesa de proceso.\n- {{PASOS_LINEA}}: 4 etapas secuenciales del método o mecanismo.\n- {{NUCLEO_Y_BENEFICIOS}}: Ícono/producto central rodeado de pilares a la izquierda + lista de logros a la derecha.\n\n3. Adaptabilidad por Escena:\n- Ideal para explicar procesos en 4 pasos, demostrar cómo trabaja una fórmula o sistema paso a paso con estética editorial limpia.",
+    "typography": "1. Titular Principal / Display: Contraste de peso y familia (serif elegante con términos en negrita) centrado en la parte superior.\n2. Subtítulos y Cifras Destacadas: Títulos breves en mayúsculas (`PLAN`, `BUILD`, `VERIFY`, `SHIP`) dentro de tarjetas limpias.\n3. Etiquetas Técnicas / Micro-copy: Micro-kicker superior con puntos laterales, numerales `01..04` y etiquetas de estado en nodos.\n4. Alineación y Contraste: Retícula editorial espaciosa con máximo aire negativo y resaltado sutil en las tarjetas activas.",
+    "layout_structure": "Cabecera fija con logo esquina + titular centrado → fila de 4 tarjetas conectadas con flechas → vista split radial izquierdo + listado derecho.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Encuadre fijo de presentación keynote con transición fluida entre el diagrama horizontal y la vista dividida.\n\n2. Coreografía Causal y Física de Actores:\n- Las tarjetas secuenciales encienden su borde y relleno en secuencia izquierda-derecha mientras avanzan las flechas conectoras; luego brotan nodos radiales alrededor del núcleo central.",
+    "visual_actors": [
+      {
+        "id": "actor-pipeline-cards",
+        "role": "stepper",
+        "shape": "4 tarjetas redondeadas alineadas en fila conectadas por flechas horizontales",
+        "labelPlaceholder": "{{PASOS_LINEA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Ilumina secuencialmente cada fase del método de izquierda a derecha.",
+        "animationMechanics": "card_sequence_highlight + arrow_draw"
+      },
+      {
+        "id": "actor-brain-hub",
+        "role": "receptor",
+        "shape": "Ícono cuadrado central rodeado de 6 etiquetas radiales y lista paralela derecha",
+        "labelPlaceholder": "{{NUCLEO_Y_BENEFICIOS}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Conecta la propuesta central con tareas o efectos concretos en ejecución.",
+        "animationMechanics": "radial_orbit_labels + task_row_fade"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-60%",
+        "primaryActor": "actor-pipeline-cards",
+        "targetActor": "actor-pipeline-cards",
+        "verb": "revela y resalta tarjetas 01 a 04 secuencialmente",
+        "trajectory": "izquierda → derecha"
+      },
+      {
+        "window": "60%-100%",
+        "primaryActor": "actor-pipeline-cards",
+        "targetActor": "actor-brain-hub",
+        "verb": "conmuta a mapa radial izquierdo + lista de ejecución",
+        "trajectory": "horizontal → split 2 columnas"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/prasad-pilla-496049/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/prasad-pilla-496049/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/prasad-pilla-496049/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Presentación editorial luminosa tipo keynote: 4 pasos secuenciales con iluminación progresiva seguidos de diagrama radial + lista de resultados en 2 columnas.</direction><layout>Titular superior centrado + 4 tarjetas en fila → split radial izquierdo + filas de progreso derechas.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.075Z"
+  },
+  "gandamu-ml-220530": {
+    "slug": "gandamu-ml-220530",
+    "palette": [
+      "#05050A",
+      "#10B981",
+      "#38BDF8",
+      "#A855F7",
+      "#FACC15"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Esfera Única → Refracción → Fusión de Metaballs):\n- Comienza con una esfera translúcida luminosa en el centro sobre vacío profundo; su superficie cambia de monocromo a espectro prismático con horizonte interno; y luego se divide/fusiona en múltiples esferas líquidas orgánicas (metaballs) flotando con bandas de luz.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- Metáfora visual pura (fusión celular, hidratación, energía, partículas) sobre la que se montan subtítulos o titulares de gancho.\n\n3. Adaptabilidad por Escena:\n- Funciona como fondo visual hipnótico de alta retención para los primeros 3 segundos (Hook) o para ilustrar absorción celular/sinergia.",
+    "typography": "1. Titular Principal / Display: No incluye texto propio en origen; deja todo el lienzo libre para superponer titulares o subtítulos.\n2. Subtítulos y Cifras Destacadas: Montables mediante elementos Remotion encima.\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Foco central orgánico sobre fondo liso oscuro (adaptable por Design System).",
+    "layout_structure": "Plano central único a pantalla completa con burbujas/metaballs 3D translúcidas y reflejos especulares.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Flujo continuo sin cortes donde la cámara observa la multiplicación y unión orgánica de las esferas.\n\n2. Coreografía Causal y Física de Actores:\n- Tensión superficial elástica tipo metaball (fusión/fisión fluida) acompañada de rotación suave de reflejos cromáticos.",
+    "visual_actors": [
+      {
+        "id": "actor-metaball-cluster",
+        "role": "emitter",
+        "shape": "Esferas 3D líquidas translúcidas con bandas prismáticas y fusión orgánica",
+        "labelPlaceholder": "{{METAFORA_LIQUIDA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Pasa de esfera única centrada a conjunto orgánico en fusión continua.",
+        "animationMechanics": "metaball_merge_split + chromatic_refraction"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-50%",
+        "primaryActor": "actor-metaball-cluster",
+        "targetActor": "actor-metaball-cluster",
+        "verb": "cambia refracción cromática en esfera única",
+        "trajectory": "centro estático"
+      },
+      {
+        "window": "50%-100%",
+        "primaryActor": "actor-metaball-cluster",
+        "targetActor": "actor-metaball-cluster",
+        "verb": "se divide y fusiona en múltiples burbujas orgánicas",
+        "trajectory": "centro → flotación libre"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/gandamu-ml-220530/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/gandamu-ml-220530/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/gandamu-ml-220530/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Metáfora visual 3D fluida de esferas/metaballs iridiscentes en fusión orgánica continua; ideal como base visual hipnótica para ganchos de absorción, biología o transformación.</direction><layout>Esfera central única → múltiples metaballs orgánicas en espacio despejado.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.082Z"
+  },
+  "morse-369333": {
+    "slug": "morse-369333",
+    "palette": [
+      "#1D4ED8",
+      "#F59E0B",
+      "#F97316",
+      "#FFFFFF",
+      "#111827"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "payoff",
+      "cta"
+    ],
+    "context_situation": "1. Situación Visual Causal (Módulo Único Metamórfico sin Cortes):\n- Un único contenedor central redondeado muta continuamente de forma, color y contenido al ritmo de clics y arrastres de un cursor real: pasa de calendario interactivo (`June 2026`, día marcado) → a tarjeta compacta de selector cromático mientras el cursor arrastra el slider (`#FFB624`) y el fondo acompaña la transformación → hasta tarjeta de oferta/conversión (`Yearly -20%`, `$19/month`, clic en `Upgrade to Pro`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{ESTADO_1_CALENDARIO}}: Frecuencia, días o progreso en calendario.\n- {{ESTADO_2_SLIDER}}: Ajuste de dosis, nivel o intensidad arrastrado por cursor.\n- {{ESTADO_3_OFERTA_O_RESULTADO}}: Cifra protagonista y botón final de acción.\n\n3. Adaptabilidad por Escena:\n- Ideal para demos de producto, comparativas de constancia temporal o transiciones fluidas hacia el CTA sin cortes duros.",
+    "typography": "1. Titular Principal / Display: Sans UI nítida de alto peso para fechas y cifra protagonista (`$19`).\n2. Subtítulos y Cifras Destacadas: Códigos y cifras tabulares (`#FFB624`, `-20%`) cambiando limpiamente sin solaparse.\n3. Etiquetas Técnicas / Micro-copy: Días de semana (`S M T W T F S`), badges de descuento y toggles segmentados.\n4. Alineación y Contraste: Un solo bloque centrado con sombras suaves y adornos geométricos sutiles en esquinas.",
+    "layout_structure": "Contenedor central único que redimensiona ancho/alto/tema (`calendario vertical` → `pill horizontal slider` → `tarjeta dark de conversión`).",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Encuadre centrado mientras el tamaño de la tarjeta y el color de fondo mutan al unísono.\n\n2. Coreografía Causal y Física de Actores:\n- Morfismo continuo guiado por cursor real (clic en fecha → arrastre físico sobre barra espectro → clic en toggle y botón CTA) con resortes amortiguados.",
+    "visual_actors": [
+      {
+        "id": "actor-morphing-card",
+        "role": "receptor",
+        "shape": "Contenedor UI redondeado centrado con estados intercambiables",
+        "labelPlaceholder": "{{ESTADO_UI_ACTIVO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Redimensiona su geometría y cambia de calendario a slider y tarjeta CTA.",
+        "animationMechanics": "spring_width_height_morph + content_crossblur"
+      },
+      {
+        "id": "actor-interactive-cursor",
+        "role": "emitter",
+        "shape": "Cursor vectorial que selecciona día, arrastra slider y pulsa CTA",
+        "labelPlaceholder": "{{CURSOR_ACCION}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Dispara cada metamorfosis mediante clic o arrastre directo.",
+        "animationMechanics": "pointer_drag + click_press"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-35%",
+        "primaryActor": "actor-interactive-cursor",
+        "targetActor": "actor-morphing-card",
+        "verb": "selecciona fecha en calendario y dispara morph",
+        "trajectory": "cuadro calendario → pill slider"
+      },
+      {
+        "window": "35%-100%",
+        "primaryActor": "actor-interactive-cursor",
+        "targetActor": "actor-morphing-card",
+        "verb": "arrastra selector y transforma a tarjeta CTA",
+        "trajectory": "pill slider → tarjeta oferta/acción"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/morse-369333/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/morse-369333/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/morse-369333/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>UI Motion metamórfica estilo Dribbble: un único módulo centrado que transforma proporción y estado (calendario → slider arrastrado → tarjeta CTA) guiado por cursor real sin cortes.</direction><layout>Bloque único centrado con bordes suaves y aire negativo uniforme.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.091Z"
+  },
+  "verbove-268381": {
+    "slug": "verbove-268381",
+    "palette": [
+      "#F5F5F0",
+      "#1C1917",
+      "#EA580C",
+      "#78716C",
+      "#FFFFFF"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "proof",
+      "payoff"
+    ],
+    "context_situation": "1. Situación Visual Causal (Pulso Minimalista → Globo de Alcance con Puntos Activos):\n- Abre sobre lienzo crema minimalista con un único punto pulsante y frase directa centrada (`You're on the map`); luego hace zoom out revelando un globo terráqueo punteado minimalista poblado de puntos activos y una píldora contadora flotante inferior (`3,331 makers`) mientras el globo continúa girando con nuevos nodos brotando.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{FRASE_ANCLA}}: Declaración breve inicial bajo el pulso.\n- {{CIFRA_COMUNIDAD_O_IMPACTO}}: Píldora oscura flotante al pie del globo (`X,XXX personas/casos`).\n\n3. Adaptabilidad por Escena:\n- Sobresaliente para hooks de pertenencia/alcance global, prueba social en volumen y cierre de autoridad elegante.",
+    "typography": "1. Titular Principal / Display: Sans geométrica limpia centrada en tinta oscura sobre fondo papel.\n2. Subtítulos y Cifras Destacadas: Números tabulares en blanco dentro de cápsula flotante negra con punto indicador.\n3. Etiquetas Técnicas / Micro-copy: Solo la etiqueta adjunta a la cifra.\n4. Alineación y Contraste: Simetría centrada absoluta con enorme espacio negativo alrededor.",
+    "layout_structure": "Punto focal pulsante centrado con 1 línea de texto → globo punteado circular centrado ocupando 75% del cuadro con cápsula inferior.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Zoom out continuo desde el punto individual hasta revelar la escala global.\n\n2. Coreografía Causal y Física de Actores:\n- Ondas concéntricas de pulso en el nodo origen, rotación suave 3D del globo de puntos y aparición progresiva de marcadores resaltados.",
+    "visual_actors": [
+      {
+        "id": "actor-pulse-pin",
+        "role": "emitter",
+        "shape": "Círculo acento con anillos concéntricos y frase breve inferior",
+        "labelPlaceholder": "{{FRASE_ANCLA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Captura la atención en 0.5s antes de expandirse al globo.",
+        "animationMechanics": "pulse_ring_scale"
+      },
+      {
+        "id": "actor-dotted-globe",
+        "role": "receptor",
+        "shape": "Esfera geográfica construida con matriz de puntos y píldora contadora inferior",
+        "labelPlaceholder": "{{CIFRA_COMUNIDAD_O_IMPACTO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Gira suavemente mostrando concentración de puntos activos y volumen total.",
+        "animationMechanics": "3d_dotted_globe_spin + dot_pop"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-40%",
+        "primaryActor": "actor-pulse-pin",
+        "targetActor": "actor-dotted-globe",
+        "verb": "pulsa nodo individual y expande escala hacia el globo",
+        "trajectory": "micro punto central → esfera completa"
+      },
+      {
+        "window": "40%-100%",
+        "primaryActor": "actor-dotted-globe",
+        "targetActor": "actor-dotted-globe",
+        "verb": "rota globo activando múltiples puntos y contador",
+        "trajectory": "rotación orbital continua"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/verbove-268381/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/verbove-268381/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/verbove-268381/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Narrativa minimalista de escala progresiva: arranca en un solo punto pulsante limpio y se abre a un globo punteado interactivo con nodos activos y píldora contadora.</direction><layout>Simetría central estricta con abundante espacio negativo.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.099Z"
+  },
+  "itsolelehmann-762215": {
+    "slug": "itsolelehmann-762215",
+    "palette": [
+      "#D8959B",
+      "#4F2D7F",
+      "#FBF7EE",
+      "#6BA368",
+      "#D9A84E"
+    ],
+    "recommendedRoles": [
+      "development",
+      "payoff"
+    ],
+    "context_situation": "1. Situación Visual Causal (Marco Interior Simétrico Fijo + Paisaje en Paralaje):\n- Interior simétrico ilustrado de vagón (cortinas enmarcando la ventana superior, mesa delantera con taza protagonista al centro y dos lámparas gemelas) que permanece 100% estable mientras el paisaje exterior multicapa (cercas, árboles, edificios, castillo distante y montañas) se desliza continuamente detrás del cristal reflejando avance del tiempo.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{ELEMENTO_MESA}}: Objeto protagonista en primer plano sobre la mesa (taza, frasco, producto) bajo las cortinas.\n- {{PAISAJE_TEMPORAL}}: Fondo en movimiento que simboliza rutinas, días o estaciones pasando.\n\n3. Adaptabilidad por Escena:\n- Útil para narrar constancia en el tiempo ('día tras día', 'a las 4 semanas') combinando calma visual en primer plano con movimiento continuo detrás.",
+    "typography": "1. Titular Principal / Display: Escena puramente ilustrativa que reserva el tercio central de la ventana o el espacio superior para superponer titulares o subtítulos limpios.\n2. Subtítulos y Cifras Destacadas: Integrables encima mediante elementos de subtítulo Remotion.\n3. Etiquetas Técnicas / Micro-copy: Ninguna en origen.\n4. Alineación y Contraste: Simetría central absoluta estilo diorama teatral.",
+    "layout_structure": "Marco simétrico fijo (cortinas arriba/lados + mesa abajo) con ventana panorámica central actuando como viewport en paralaje.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara fija centrada dentro del compartimento sin sacudidas.\n\n2. Coreografía Causal y Física de Actores:\n- Desplazamiento horizontal en múltiples capas de paralaje (postes/árboles cercanos rápidos → llanura media → castillo y montañas lentos).",
+    "visual_actors": [
+      {
+        "id": "actor-foreground-table",
+        "role": "receptor",
+        "shape": "Marco interior simétrico con mesa, dos lámparas y objeto central",
+        "labelPlaceholder": "{{ELEMENTO_MESA}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "cup",
+        "actionSummary": "Mantiene anclado el punto de enfoque estable mientras cambia el exterior.",
+        "animationMechanics": "static_anchor_frame"
+      },
+      {
+        "id": "actor-parallax-scenery",
+        "role": "emitter",
+        "shape": "Capas horizontales de paisaje tras el cristal deslizándose a distintas velocidades",
+        "labelPlaceholder": "{{PAISAJE_TEMPORAL}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Comunica avance del tiempo y continuidad mediante paralaje suave.",
+        "animationMechanics": "multi_layer_parallax_scroll"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-100%",
+        "primaryActor": "actor-parallax-scenery",
+        "targetActor": "actor-foreground-table",
+        "verb": "desliza paisaje multicapa detrás del objeto anclado",
+        "trajectory": "derecha → izquierda continuo"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/itsolelehmann-762215/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/itsolelehmann-762215/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/itsolelehmann-762215/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Diorama ilustrado simétrico estilo cine editorial: primer plano fijo con objeto protagonista sobre mesa y paisaje en paralaje continuo tras ventana para narrar constancia o paso del tiempo.</direction><layout>Simetría central en capas (marco interior estático + viewport exterior móvil).</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T10:10:10.111Z"
+  },
+  "ajith-io-562538": {
+    "slug": "ajith-io-562538",
+    "palette": [
+      "#060608",
+      "#18140E",
+      "#FFFFFF",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "proof"
+    ],
+    "context_situation": "1. Situación Visual Causal (Vórtice de Partículas + Tarjetas Orbitando → Titular Protagonista):\n- Arranca con un estallido/órbita radial de decenas de tarjetas miniatura iluminadas y destellos en el espacio oscuro alrededor de un titular corto ultra-bold centrado (`ANY PDF.`); la nube de tarjetas se multiplica en espiral de profundidad mientras el titular se expande a dos líneas de alto impacto (`AN ORIGINAL SCENE / FOR EVERY IDEA.`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{TITULAR_IMPACTO}}: Promesa o cifra gancho en 2–6 palabras en blanco nítido al centro.\n- {{NUBE_TARJETAS}}: Mosaico orbital de tarjetas/evidencias multiplicándose detrás del texto.\n\n3. Adaptabilidad por Escena:\n- Excelente para hooks de alto volumen ('de 1 fuente a cientos de resultados') o aperturas épicas de autoridad.",
+    "typography": "1. Titular Principal / Display: Sans geométrica extra-bold en mayúsculas centrada (`ANY PDF.`), blanco puro con sombra sutil para separar de las tarjetas luminosas detrás.\n2. Subtítulos y Cifras Destacadas: Segunda línea complementaria del titular mismo.\n3. Etiquetas Técnicas / Micro-copy: Ninguna sobre el fondo para no competir con la densidad de partículas.\n4. Alineación y Contraste: Simetría central absoluta con alto contraste del texto protagonista.",
+    "layout_structure": "Espacio 3D profundo en perspectiva cenital/orbital con nube creciente de tarjetas iluminadas y titular centrado en primer plano.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Zoom y giro orbital continuo sobre el cúmulo 3D de tarjetas sin cortes.\n\n2. Coreografía Causal y Física de Actores:\n- Multiplicación progresiva de nodos/tarjetas y líneas de energía radiales mientras el texto principal cambia con corte firme.",
+    "visual_actors": [
+      {
+        "id": "actor-galaxy-cards",
+        "role": "emitter",
+        "shape": "Nube espiral 3D de decenas de tarjetas iluminadas, orbes y trazos radiales",
+        "labelPlaceholder": "{{NUBE_TARJETAS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Orbitea y se densifica en profundidad comunicando escala masiva.",
+        "animationMechanics": "spiral_particle_orbit + radial_burst"
+      },
+      {
+        "id": "actor-hero-statement",
+        "role": "text_card",
+        "shape": "Titular display en mayúsculas ultra-bold anclado al centro del encuadre",
+        "labelPlaceholder": "{{TITULAR_IMPACTO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Ancla la lectura inmediata sobre el vórtice.",
+        "animationMechanics": "kinetic_scale_snap"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-45%",
+        "primaryActor": "actor-galaxy-cards",
+        "targetActor": "actor-hero-statement",
+        "verb": "orbita primer anillo disperso bajo frase gancho",
+        "trajectory": "centro → órbita media"
+      },
+      {
+        "window": "45%-100%",
+        "primaryActor": "actor-galaxy-cards",
+        "targetActor": "actor-hero-statement",
+        "verb": "multiplica tarjetas en disco masivo tras titular completo",
+        "trajectory": "órbita media → cúmulo denso"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/ajith-io-562538/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/ajith-io-562538/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/ajith-io-562538/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Showreel 3D de alta densidad y ritmo épico: vórtice espacial de tarjetas iluminadas multiplicándose tras un titular corto ultra-bold centrado.</direction><layout>Centro tipográfico absoluto sobre disco orbital 3D en crecimiento.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.599Z"
+  },
+  "ishaaqahamed-107563": {
+    "slug": "ishaaqahamed-107563",
+    "palette": [
+      "#FF2E8B",
+      "#1E40FF",
+      "#0A0A0D",
+      "#FACC15",
+      "#FFFFFF"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "proof",
+      "conflict"
+    ],
+    "context_situation": "1. Situación Visual Causal (Color-Blocking Cinético con Marquees → Gráfica Técnica de Curva):\n- Alterna golpes visuales a pantalla completa con palabras gigantes inclinadas (`easing.` → `loops.`) enmarcadas arriba y abajo por dos cintas marquee horizontales continuas + barra superior con nombre y timecode (`00:06:08`) + progreso inferior; en el clímax corta a fondo oscuro explicando el mecanismo con una gráfica SVG interactiva (`It thinks in curves.`) donde una curva Bézier con manejadores compara en vivo un bloque `eased` vs `linear` junto a la fórmula abajo.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{PALABRA_GOLPE}}: Término de 1–2 palabras gigantes por golpe rítmico.\n- {{CINTA_CONCEPTOS}}: Texto continuo de los marquees superior e inferior.\n- {{CURVA_COMPARATIVA}}: Gráfica visual que compara método estándar (`linear`) vs optimizado (`eased`).\n\n3. Adaptabilidad por Escena:\n- Brutal para Reels de alto ritmo (hook 1–3s en color-blocking + escena prueba mostrando curva comparativa).",
+    "typography": "1. Titular Principal / Display: Sans geométrica gigantesca pesada de una sola palabra con ligera inclinación o peso máximo centrado.\n2. Subtítulos y Cifras Destacadas: Monoespaciada técnica inferior (`cubic-bezier(...)`) y rótulos limpios `eased` / `linear` bajo ejes.\n3. Etiquetas Técnicas / Micro-copy: Barra de tiempo superior (`00:07:29`) + cintas marquee continuas.\n4. Alineación y Contraste: Máximo contraste entre bloques sólidos saturados y negro gráfico técnico.",
+    "layout_structure": "Marco persistente (cabezal timecode + marquees superior/inferior + barra de progreso) alternando tipografía gigante centrada y gráfica comparativa de curva.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cortes secos de alto contraste entre colores sólidos sincronizados al segundo; cámara fija en la gráfica.\n\n2. Coreografía Causal y Física de Actores:\n- Palabras gigantes entran con escalado elástico; en la escena de curva el trazo crece revelando tangentes y dos cuadrados muestran la diferencia de velocidad vertical.",
+    "visual_actors": [
+      {
+        "id": "actor-marquee-frame",
+        "role": "stepper",
+        "shape": "Doble cinta marquee horizontal arriba/abajo + timecode y barra de progreso",
+        "labelPlaceholder": "{{CINTA_CONCEPTOS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Mantiene continuidad rítmica y encuadre editorial durante todos los cortes.",
+        "animationMechanics": "continuous_marquee + progress_bar"
+      },
+      {
+        "id": "actor-bezier-benchmark",
+        "role": "receptor",
+        "shape": "Gráfica de curva con manejadores comparando dos carriles verticales (eased vs linear)",
+        "labelPlaceholder": "{{CURVA_COMPARATIVA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Demuestra visualmente por qué el método optimizado supera al estándar.",
+        "animationMechanics": "svg_curve_draw + dual_track_race"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-65%",
+        "primaryActor": "actor-marquee-frame",
+        "targetActor": "actor-marquee-frame",
+        "verb": "lanza palabras gigantes por corte cromático al beat",
+        "trajectory": "pantalla completa rítmica"
+      },
+      {
+        "window": "65%-100%",
+        "primaryActor": "actor-bezier-benchmark",
+        "targetActor": "actor-bezier-benchmark",
+        "verb": "dibuja curva comparativa y ejecuta carrera dual",
+        "trajectory": "eje X/Y → comparativa vertical"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/ishaaqahamed-107563/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/ishaaqahamed-107563/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/ishaaqahamed-107563/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Showreel gráfico de alto contraste: golpes tipográficos gigantes enmarcados por doble marquee continuo que desembocan en gráfica comparativa animada (estándar vs optimizado).</direction><layout>Marco con timecode y marquees → palabra protagonista → gráfica comparativa dual.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.615Z"
+  },
+  "0xchuckstock-879327": {
+    "slug": "0xchuckstock-879327",
+    "palette": [
+      "#030712",
+      "#1E293B",
+      "#F8FAFC",
+      "#38BDF8",
+      "#F97316"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "conflict"
+    ],
+    "context_situation": "1. Situación Visual Causal (Persecución Espacial 3D + Destello de Impacto):\n- Cámara dinámica en tercera persona siguiendo naves maniobrando frente a una estructura masiva protegida por un domo reticulado azul (`0%`), acercándose en vuelo rasante con fuego láser y explosión luminosa al impacto (`50%`) y cerrando sobre cubierta bajo luz estelar intensa (`100%`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- Escena 3D de acción pura adaptable como metáfora de 'romper barreras' o 'superar obstáculos' montando subtítulos o gancho arriba.\n\n3. Adaptabilidad por Escena:\n- Exclusivamente recomendada para ganchos visuales cinematográficos o metáforas de conflicto/ataque.",
+    "typography": "1. Titular Principal / Display: Sin texto integrado en el render original; permite superponer titular de 3–5 palabras arriba.\n2. Subtítulos y Cifras Destacadas: Mediante capa de subtítulos Remotion.\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Espacio profundo oscuro en tercio superior adecuado para texto claro.",
+    "layout_structure": "Plano cinematográfico en 3D con sujeto en primer tercio y megastructura/horizonte detrás.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Seguimiento dinámico en 3D con alabeo suave y cambios rápidos de profundidad.\n\n2. Coreografía Causal y Física de Actores:\n- Vuelo coordinado hacia el objetivo, destello bloom de impacto y cruce rasante.",
+    "visual_actors": [
+      {
+        "id": "actor-starship-squad",
+        "role": "emitter",
+        "shape": "Naves espaciales maniobrando en vuelo rasante hacia estructura objetivo",
+        "labelPlaceholder": "{{ACCION_RUPTURA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Avanza esquivando defensas hasta impactar punto clave.",
+        "animationMechanics": "3d_chase_cam + bloom_flash"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-50%",
+        "primaryActor": "actor-starship-squad",
+        "targetActor": "actor-starship-squad",
+        "verb": "atraviesa barrera reticulada y dispara al objetivo",
+        "trajectory": "exterior → casco central"
+      },
+      {
+        "window": "50%-100%",
+        "primaryActor": "actor-starship-squad",
+        "targetActor": "actor-starship-squad",
+        "verb": "detona impacto luminoso y sobrevuela cubierta",
+        "trajectory": "centro → horizonte"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/0xchuckstock-879327/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/0xchuckstock-879327/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/0xchuckstock-879327/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Secuencia 3D cinematográfica de acción espacial con cámara en seguimiento, barrera reticulada y destellos volumétricos ideal para ganchos de impacto o conflicto.</direction><layout>Sujeto en movimiento en tercio inferior/central dejando cielo estrellado arriba para titular.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.624Z"
+  },
+  "lukasersil-726495": {
+    "slug": "lukasersil-726495",
+    "palette": [
+      "#F4F1EA",
+      "#111216",
+      "#FACC15",
+      "#EF4444",
+      "#1D4ED8"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "development",
+      "proof"
+    ],
+    "context_situation": "1. Situación Visual Causal (Progresión Bauhaus: Plano 2D → Volumen 3D → Fluido con Texto Cristal):\n- Encuadrado por marcas de cámara editorial (`SHOWREEL '26`, timecode y etiqueta inferior de capítulo `03 - PLANE` → `04 - VOLUME` → `05 - FLUID`), comienza sobre papel cálido con 3 formas geométricas planas primarias mutando; luego corta a estudio oscuro con las mismas formas convertidas en sólidos 3D brillantes sobre piso reflejante; y culmina en turbulencia fluida multicolor tras tipografía gigante translúcida de cristal (`FLUID`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{TRIO_CONCEPTOS}}: 3 elementos/pilares representados en plano 2D antes de cobrar volumen.\n- {{TITULAR_CRISTAL}}: Palabra clave gigante con efecto vidrio sobre el fluido.\n\n3. Adaptabilidad por Escena:\n- Excelente para marcas con sensibilidad de diseño/arte o para explicar evolución 'de teoría simple a resultado real en movimiento'.",
+    "typography": "1. Titular Principal / Display: Display ultra-ancha translúcida con borde de cristal refractivo (`FLUID`).\n2. Subtítulos y Cifras Destacadas: Rótulos minimalistas centrados bajo cada figura (`01`, `02`, `03`).\n3. Etiquetas Técnicas / Micro-copy: Monoespaciada en las 4 esquinas (timecode, nombre capítulo, especificaciones ópticas).\n4. Alineación y Contraste: Simetría modular de 3 columnas que escala a objeto único central.",
+    "layout_structure": "Marco visor técnico fijo en esquinas con transición de tríptico 2D centrado → tríptico 3D con reflejo → texto cristal sobre simulación fluida.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cortes limpios sincronizados al cambio de capítulo pasando de estética editorial plana a volumen 3D lit y dinámica de fluidos.\n\n2. Coreografía Causal y Física de Actores:\n- Morfismo geométrico entre polígonos planos, rotación/flotación 3D con especularidad y vórtices curl continuos.",
+    "visual_actors": [
+      {
+        "id": "actor-geometric-trio",
+        "role": "emitter",
+        "shape": "Trío de formas geométricas primarias que pasan de 2D plano a sólidos 3D reflejantes",
+        "labelPlaceholder": "{{TRIO_CONCEPTOS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Evoluciona de esquema plano a objetos tridimensionales con volumen.",
+        "animationMechanics": "2d_morph_to_3d_lit"
+      },
+      {
+        "id": "actor-fluid-glass-title",
+        "role": "receptor",
+        "shape": "Simulación fluida multicolor detrás de tipografía gigante translúcida",
+        "labelPlaceholder": "{{TITULAR_CRISTAL}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Enmarca la palabra protagonista con contraste orgánico.",
+        "animationMechanics": "curl_fluid_shader + glass_refraction"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-35%",
+        "primaryActor": "actor-geometric-trio",
+        "targetActor": "actor-geometric-trio",
+        "verb": "transforma geometrías 2D etiquetadas en papel",
+        "trajectory": "tríptico horizontal plano"
+      },
+      {
+        "window": "35%-70%",
+        "primaryActor": "actor-geometric-trio",
+        "targetActor": "actor-geometric-trio",
+        "verb": "eleva tríptico a sólidos 3D reflejantes",
+        "trajectory": "plano → estudio 3D"
+      },
+      {
+        "window": "70%-100%",
+        "primaryActor": "actor-fluid-glass-title",
+        "targetActor": "actor-fluid-glass-title",
+        "verb": "desata turbulencia fluida bajo titular cristal",
+        "trajectory": "expansión central"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/lukasersil-726495/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/lukasersil-726495/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/lukasersil-726495/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Estética Bauhaus / Showreel editorial con visor técnico en esquinas: transición progresiva de formas geométricas 2D → sólidos 3D con reflejo → fluido orgánico con titular cristal.</direction><layout>Visor perimetral fijo + tríptico simétrico → texto display centrado.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.632Z"
+  },
+  "linearuncle-971663": {
+    "slug": "linearuncle-971663",
+    "palette": [
+      "#0E1318",
+      "#18212B",
+      "#F8FAFC",
+      "#38BDF8",
+      "#FACC15"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Gráfica Cartesiana + Tabla de Convergencia):\n- Disposición pedagógica estilo Manim en 2 columnas sobre pizarra limpia: título capítulo arriba a la izquierda; plano cartesiano a la izquierda trazando curva + recta tangente móvil con punto destacado; a la derecha fórmula destacada + tabla progresiva de 4 filas mostrando cómo una magnitud converge hacia el resultado final, con barra de subtítulo fija abajo.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{TITULO_LECCION}}: Enunciado educativo arriba.\n- {{CURVA_Y_TANGENTE}}: Gráfica de comportamiento o eficacia izquierda.\n- {{TABLA_DATOS}}: Desglose numérico comparativo a la derecha.\n\n3. Adaptabilidad por Escena:\n- Ideal para escenas de evidencia científica, dosis vs absorción o demostraciones cuantitativas claras.",
+    "typography": "1. Titular Principal / Display: Sans clara de peso medio-alto en acento cálido arriba a la izquierda.\n2. Subtítulos y Cifras Destacadas: Tabla alineada con cifras tabulares y flecha/llave de conclusión resaltada.\n3. Etiquetas Técnicas / Micro-copy: Rótulos de ejes (`s`, `t`) y fórmulas coloreadas por variable.\n4. Alineación y Contraste: División izquierda gráfica / derecha datos sobre fondo uniforme para lectura sin fatiga.",
+    "layout_structure": "Cabecera superior izquierda → split 55% gráfica cartesiana izquierda / 45% tabla numérica derecha → banda inferior reservada a subtítulo.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara 100% fija tipo pizarra didáctica.\n\n2. Coreografía Causal y Física de Actores:\n- Trazado progresivo de curva y recta tangente acompañado de aparición fila por fila en la tabla y resaltado de la conclusión.",
+    "visual_actors": [
+      {
+        "id": "actor-cartesian-plot",
+        "role": "emitter",
+        "shape": "Ejes cartesianos con curva azul, punto clave y recta tangente amarilla",
+        "labelPlaceholder": "{{CURVA_Y_TANGENTE}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Ilustra visualmente la tendencia o relación matemática.",
+        "animationMechanics": "manim_path_draw + tangent_slide"
+      },
+      {
+        "id": "actor-convergence-table",
+        "role": "text_card",
+        "shape": "Bloque derecho con indicadores coloreados y tabla de 4 filas + llave final",
+        "labelPlaceholder": "{{TABLA_DATOS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Aterriza el gráfico en valores concretos fila por fila.",
+        "animationMechanics": "row_by_row_reveal + bracket_highlight"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-100%",
+        "primaryActor": "actor-cartesian-plot",
+        "targetActor": "actor-convergence-table",
+        "verb": "sincroniza punto en curva con fila resaltada en tabla derecha",
+        "trajectory": "izquierda gráfica ↔ derecha tabla"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 11,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/linearuncle-971663/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/linearuncle-971663/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/linearuncle-971663/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Pizarra didáctica estilo Manim: split horizontal limpio entre gráfica cartesiana con punto focal a la izquierda y tabla numérica de datos a la derecha, más franja inferior de subtítulo.</direction><layout>Título superior + split 55/45 (gráfica izquierda | tabla derecha) + subtítulo abajo.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.641Z"
+  },
+  "ann-nnng-852885": {
+    "slug": "ann-nnng-852885",
+    "palette": [
+      "#F4F6FB",
+      "#FFFFFF",
+      "#111827",
+      "#2563EB",
+      "#9F1239"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "payoff",
+      "cta"
+    ],
+    "context_situation": "1. Situación Visual Causal (3 Tarjetas Paralelas → Muro Difuminado + Titular → Constelación Orbital de Marca):\n- Inicia con un prompt pill azul arriba a la derecha disparando respuestas simultáneas en 3 tarjetas blancas en fila; luego el fondo se expande a una grilla luminosa de tarjetas suavemente desenfocada mientras cruza un titular editorial enmascarado (`Now for your...`); y cierra con una constelación circular de micro-tarjetas de beneficios/métricas (`5,000+`, `SOC 2`, badges) orbitando alrededor del nombre/URL central.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{TRES_COMPARATIVAS}}: Tarjetas lado a lado mostrando opciones o beneficios.\n- {{TITULAR_TRANSICION}}: Frase puente sobre el muro de tarjetas.\n- {{CONSTELACION_PRUEBAS}}: Anillo de sellos, cifras y atributos alrededor de la marca central.\n\n3. Adaptabilidad por Escena:\n- Impecable para explicar múltiples usos de un producto/servicio y cerrar con prueba social/autoridad limpia en tono editorial claro.",
+    "typography": "1. Titular Principal / Display: Sans moderna geométrica semi-bold con acento bicolor en el nombre/producto final.\n2. Subtítulos y Cifras Destacadas: Cifras bold dentro de los azulejos del anillo (`5,000+`).\n3. Etiquetas Técnicas / Micro-copy: Monoespaciada en esquinas (`01 - WORKFLOW`, timecode) + URL centrada bajo el cierre.\n4. Alineación y Contraste: Retícula de tarjetas blancas elevadas con sombras suaves sobre fondo gris azulado muy claro.",
+    "layout_structure": "Fila de 3 tarjetas + barra inferior → muro 5×3 desenfocado + titular centrado → anillo circular de micro-tarjetas alrededor del título central.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Transición limpia desde vista 3-up hacia zoom continuo al muro de tarjetas y apertura orbital de cierre.\n\n2. Coreografía Causal y Física de Actores:\n- Indicadores de escritura en vivo dentro de las 3 tarjetas, revelado enmascarado de titular y rotación suave del anillo de badges.",
+    "visual_actors": [
+      {
+        "id": "actor-three-cards",
+        "role": "emitter",
+        "shape": "Tres tarjetas UI blancas alineadas en paralelo con píldora superior de acción",
+        "labelPlaceholder": "{{TRES_COMPARATIVAS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Compara 3 resultados o escenarios simultáneos tras disparar la acción.",
+        "animationMechanics": "parallel_stream_reveal"
+      },
+      {
+        "id": "actor-badge-orbit",
+        "role": "receptor",
+        "shape": "Anillo circular de 12+ mini-tarjetas de prueba alrededor del logotipo central",
+        "labelPlaceholder": "{{CONSTELACION_PRUEBAS}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Rodea el nombre de marca/producto con beneficios y cifras clave.",
+        "animationMechanics": "orbital_scale_ring + center_lock"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-40%",
+        "primaryActor": "actor-three-cards",
+        "targetActor": "actor-three-cards",
+        "verb": "muestra prompt pill y genera 3 tarjetas en paralelo",
+        "trajectory": "píldora arriba → 3 tarjetas centro"
+      },
+      {
+        "window": "40%-70%",
+        "primaryActor": "actor-three-cards",
+        "targetActor": "actor-badge-orbit",
+        "verb": "desenfoca grilla múltiple tras titular enmascarado",
+        "trajectory": "muro 5x3 + titular"
+      },
+      {
+        "window": "70%-100%",
+        "primaryActor": "actor-badge-orbit",
+        "targetActor": "actor-badge-orbit",
+        "verb": "despliega anillo orbital de sellos alrededor de marca",
+        "trajectory": "órbita alrededor del centro"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/ann-nnng-852885/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/ann-nnng-852885/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/ann-nnng-852885/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Motion editorial limpio de producto: 3 tarjetas comparativas simultáneas → muro luminoso con titular enmascarado → constelación circular de sellos y cifras alrededor de la marca.</direction><layout>3-up centrado → grilla 5x3 blurred → anillo orbital con nombre al centro.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.649Z"
+  },
+  "zacxbt-944604": {
+    "slug": "zacxbt-944604",
+    "palette": [
+      "#16132E",
+      "#2A2452",
+      "#E2B857",
+      "#67E8F9",
+      "#F8FAFC"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Personaje Pixel-Art Lanza Arco → Activa Edificios + Contador):\n- Escena nocturna en pixel-art 128×96 escalado nítido (`nearest-neighbor`): personaje protagonista a la izquierda sostiene báculo luminoso y lanza una estela parabólica de partículas hacia siluetas de edificios a la derecha; al impactar cada edificio se enciende progresivamente y sube el marcador inferior derecho (`3/4` → `4/4`) hasta revelar mensaje completo abajo (`HOLD FULL FOR THE MOON`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- Metáfora gamificada de acción → activación progresiva (`3/4` → `4/4`).\n\n3. Adaptabilidad por Escena:\n- Útil para hooks nostálgicos tipo videojuego retro o metáforas de 'activar el último paso que faltaba'.",
+    "typography": "1. Titular Principal / Display: Tipografía pixel-art bitmap en banda inferior (`NIGHT 1`, `4/4`, instrucción corta).\n2. Subtítulos y Cifras Destacadas: Cifra flotante pixelada al impacto (`3x4`).\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Banda HUD inferior fija bajo escenario nocturno despejado.",
+    "layout_structure": "Escena horizontal pixel-art con emisor a la izquierda, 4 objetivos a la derecha, cielo estrellado arriba y barra HUD inferior.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara fija estilo plataforma 2D retro con bordes pixelados duros (`imageSmoothingEnabled = false`).\n\n2. Coreografía Causal y Física de Actores:\n- Trayectoria parabólica de partículas luminosas desde el emisor izquierdo hacia el bloque destino iluminando ventanas y actualizando marcador.",
+    "visual_actors": [
+      {
+        "id": "actor-pixel-caster",
+        "role": "emitter",
+        "shape": "Personaje pixel-art con báculo a la izquierda emitiendo arco de chispas",
+        "labelPlaceholder": "{{AGENTE_EMISOR}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Dispara proyectil curvo hacia los bloques de la derecha.",
+        "animationMechanics": "parabolic_particle_arc"
+      },
+      {
+        "id": "actor-pixel-targets",
+        "role": "receptor",
+        "shape": "4 estructuras iluminables + marcador inferior de progreso",
+        "labelPlaceholder": "{{OBJETIVOS_PIXEL}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Enciende objetivo e incrementa contador 3/4 → 4/4.",
+        "animationMechanics": "light_up + hud_increment"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-60%",
+        "primaryActor": "actor-pixel-caster",
+        "targetActor": "actor-pixel-targets",
+        "verb": "lanza arco parabólico hacia bloque restante",
+        "trajectory": "izquierda → edificio derecho"
+      },
+      {
+        "window": "60%-100%",
+        "primaryActor": "actor-pixel-targets",
+        "targetActor": "actor-pixel-targets",
+        "verb": "completa 4/4 e ilumina cielo con mensaje",
+        "trajectory": "HUD inferior completo"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/zacxbt-944604/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/zacxbt-944604/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/zacxbt-944604/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Escena retro pixel-art nítida (sin suavizado): emisor izquierdo dispara arco luminoso que activa objetivos a la derecha y completa marcador inferior.</direction><layout>Escenario 2D nocturno (emisor izq. | objetivos der.) + franja inferior bitmap.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.658Z"
+  },
+  "bthreeagency-827092": {
+    "slug": "bthreeagency-827092",
+    "palette": [
+      "#0B1120",
+      "#1E293B",
+      "#F8FAFC",
+      "#FBBF24",
+      "#60A5FA"
+    ],
+    "recommendedRoles": [
+      "payoff",
+      "cta",
+      "proof"
+    ],
+    "context_situation": "1. Situación Visual Causal (Mockup Móvil con Insignia 3D Girando + Partículas Doradas):\n- Presenta un marco móvil vertical centrado con escena de desbloqueo/certificación premium: en la mitad superior, una insignia hexagonal metálica 3D ({{SELLO_O_PRODUCTO}}) flota sobre un pedestal inclinándose suavemente hacia el cursor mientras destellan partículas doradas; debajo aparece el título de logro + subtítulo y una grilla de 3 insignias secundarias (`Territory`) con barra de progreso.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{SELLO_O_PRODUCTO}}: Insignia 3D, sello de garantía o envase sobre pedestal interactivo.\n- {{TITULO_LOGRO}}: Resultado clave alcanzado o beneficio garantizado.\n- {{SUB_INSIGNIAS}}: 3 hitos complementarios en tarjetas inferiores.\n\n3. Adaptabilidad por Escena:\n- Excelente para escenas de garantía, prueba de calidad, resultados alcanzados en 4 semanas o CTA con recompensa visual.",
+    "typography": "1. Titular Principal / Display: Sans limpia semi-bold centrada (`Early Explorer`) en blanco sobre gradiente oscuro profundo.\n2. Subtítulos y Cifras Destacadas: Subtítulo breve gris claro bajo el logro y porcentajes bajo cada sello secundario.\n3. Etiquetas Técnicas / Micro-copy: Encabezados de sección (`Badges`, `Territory`) discretos dentro de la UI.\n4. Alineación y Contraste: Mockup móvil vertical centrado sobre lienzo neutro claro, o adaptado al fondo del Design System.",
+    "layout_structure": "Marco móvil vertical centrado dividido en: escenario superior con pedestal + insignia 3D + partículas → título logro centrado → fila de 3 tarjetas de progreso abajo.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Zoom suave de acercamiento (`100%`) hacia la insignia protagonista cuando se desbloquea.\n\n2. Coreografía Causal y Física de Actores:\n- Inclinación 3D amortiguada (sin rebote excesivo) respondiendo al cursor + ascenso de partículas doradas en órbita.",
+    "visual_actors": [
+      {
+        "id": "actor-3d-badge-podium",
+        "role": "receptor",
+        "shape": "Insignia hexagonal 3D con borde dorado flotando sobre pedestal oscuro y partículas",
+        "labelPlaceholder": "{{SELLO_O_PRODUCTO}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "jar",
+        "actionSummary": "Se inclina suavemente con iluminación especular y dispara destellos dorados.",
+        "animationMechanics": "3d_tilt_physics + gold_particles + zoom_focus"
+      },
+      {
+        "id": "actor-milestones-row",
+        "role": "text_card",
+        "shape": "Grilla inferior de 3 mini-tarjetas de progreso dentro del teléfono",
+        "labelPlaceholder": "{{SUB_INSIGNIAS}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Muestra metas previas completadas y siguiente nivel.",
+        "animationMechanics": "card_grid_stagger"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-60%",
+        "primaryActor": "actor-3d-badge-podium",
+        "targetActor": "actor-3d-badge-podium",
+        "verb": "inclina insignia 3D hacia cursor con destellos",
+        "trajectory": "vista completa móvil"
+      },
+      {
+        "window": "60%-100%",
+        "primaryActor": "actor-3d-badge-podium",
+        "targetActor": "actor-3d-badge-podium",
+        "verb": "hace zoom de foco sobre insignia desbloqueada",
+        "trajectory": "móvil completo → primer plano insignia"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/bthreeagency-827092/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/bthreeagency-827092/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/bthreeagency-827092/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Pantalla de desbloqueo/garantía en mockup móvil vertical con insignia 3D inclinándose suavemente al cursor, partículas doradas y zoom final de enfoque.</direction><layout>Teléfono 9:16 centrado (escenario insignia 3D arriba + texto logro + 3 sub-insignias abajo).</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.667Z"
+  },
+  "alex-prompter-997524": {
+    "slug": "alex-prompter-997524",
+    "palette": [
+      "#EFF6FF",
+      "#93C5FD",
+      "#1E293B",
+      "#3B82F6",
+      "#FACC15"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "payoff",
+      "cta"
+    ],
+    "context_situation": "1. Situación Visual Causal (Ícono Pivotante → Titular Centrado → Promesa/CTA):\n- Composición ultra-minimalista con máximo aire negativo: un ícono cuadrado redondeado entra con ligera rotación (`0%`), se endereza sobre el centro mientras brota un titular directo en una línea (`Meet AI Superpowers.`) (`50%`) y finaliza revelando una promesa breve en color de acento debajo (`One AI superpower, every week.`) (`100%`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{ICONO_MARCA}}: Símbolo o foto miniatura del producto en la parte superior central.\n- {{TITULAR_CORTO}}: Frase de apertura o cierre en 3–5 palabras.\n- {{PROMESA_SUBTITULO}}: Línea única de respaldo o llamado final.\n\n3. Adaptabilidad por Escena:\n- Ideal para cierres limpios (CTA) o transiciones rápidas de capítulo sin saturación visual.",
+    "typography": "1. Titular Principal / Display: Sans geométrica nítida ultra-legible en peso 700–800 centrada en 1 línea.\n2. Subtítulos y Cifras Destacadas: Subtítulo medio en color primario centrado inmediatamente debajo.\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Bloque único centrado vertical y horizontalmente con más de 70% de aire despejado.",
+    "layout_structure": "Apilamiento vertical centrado: badge/ícono cuadrado superior → titular principal → subtítulo de acento.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara estática limpia.\n\n2. Coreografía Causal y Física de Actores:\n- Rotación suave de asentamiento del ícono (tilt → 0°) seguida de aparición secuencial de titular y subtítulo.",
+    "visual_actors": [
+      {
+        "id": "actor-brand-tile",
+        "role": "emitter",
+        "shape": "Ícono cuadrado redondeado con símbolo central entrando con giro suave",
+        "labelPlaceholder": "{{ICONO_MARCA}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Se posiciona y endereza como ancla visual superior.",
+        "animationMechanics": "rotate_settle + scale_pop"
+      },
+      {
+        "id": "actor-center-lockup",
+        "role": "text_card",
+        "shape": "Titular de una línea + subtítulo de promesa centrado debajo",
+        "labelPlaceholder": "{{TITULAR_CORTO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Entrega el mensaje o CTA en lectura de menos de 1 segundo.",
+        "animationMechanics": "stagger_slide_up"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-45%",
+        "primaryActor": "actor-brand-tile",
+        "targetActor": "actor-center-lockup",
+        "verb": "endereza ícono inclinado y revela titular principal",
+        "trajectory": "ligero tilt → centro recto"
+      },
+      {
+        "window": "45%-100%",
+        "primaryActor": "actor-center-lockup",
+        "targetActor": "actor-center-lockup",
+        "verb": "despliega promesa secundaria en color acento",
+        "trajectory": "centro → lectura completa"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 15,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/alex-prompter-997524/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/alex-prompter-997524/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/alex-prompter-997524/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Lockup minimalista de alto respiro visual: ícono pivotea hasta centrarse, brota titular de 3–5 palabras y cierra con línea acento debajo.</direction><layout>Columna única centrada con 70%+ de espacio negativo.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.676Z"
+  },
+  "ajith-io-615243": {
+    "slug": "ajith-io-615243",
+    "palette": [
+      "#0B0A1F",
+      "#EF4444",
+      "#FACC15",
+      "#22C55E",
+      "#3B82F6"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "proof",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Cintas Paralelas de Escenas → Hélice ADN 3D → Túnel Espiral):\n- Comienza con 6 cintas de película horizontales en bandas cromáticas deslizándose en direcciones alternadas con mini-cuadros ilustrados dentro (`0%`); las tiras se elevan en el espacio 3D formando una doble hélice ondulada de tarjetas enmarcadas (`50%`); y culmina sumergiendo la cámara en un túnel espiral infinito de tarjetas convergiendo al centro luminoso (`100%`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{TARJETAS_ESCENAS}}: Cuadros de evidencia, estudios o pasos visuales dispuestos primero en cintas y luego en hélice/túnel 3D.\n\n3. Adaptabilidad por Escena:\n- Potente transición o gancho de alto dinamismo cuando quieres proyectar abundancia de pruebas, estudios o casos en 2–3 segundos.",
+    "typography": "1. Titular Principal / Display: Escenas visuales puras; permite montar titular centrado o subtítulos palabra por palabra encima.\n2. Subtítulos y Cifras Destacadas: Integrables mediante elemento de subtítulos Remotion.\n3. Etiquetas Técnicas / Micro-copy: Perforaciones cinematográficas perimetrales alrededor de cada tarjeta.\n4. Alineación y Contraste: De bandas paralelas horizontales hacia punto de fuga central simétrico.",
+    "layout_structure": "6 cintas filmstrip apiladas en pantalla completa → doble hélice diagonal 3D → túnel espiral concéntrico hacia el centro.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- De desplazamiento horizontal multicapa hacia giro helicoidal 3D y dolly-in continuo al túnel.\n\n2. Coreografía Causal y Física de Actores:\n- Tarjetas fluyen en cintas opuestas, se retuercen en onda sinusoidal 3D y se alinean en anillos en perspectiva.",
+    "visual_actors": [
+      {
+        "id": "actor-filmstrip-helix",
+        "role": "emitter",
+        "shape": "6 cintas de cuadros perforados que se tuercen en hélice 3D y túnel concéntrico",
+        "labelPlaceholder": "{{TARJETAS_ESCENAS}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Transforma múltiples cuadros de prueba en un túnel inmersivo.",
+        "animationMechanics": "filmstrip_marquee + dna_helix_wave + spiral_tunnel_zoom"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-40%",
+        "primaryActor": "actor-filmstrip-helix",
+        "targetActor": "actor-filmstrip-helix",
+        "verb": "desliza 6 cintas paralelas con cuadros",
+        "trajectory": "bandas horizontales alternas"
+      },
+      {
+        "window": "40%-75%",
+        "primaryActor": "actor-filmstrip-helix",
+        "targetActor": "actor-filmstrip-helix",
+        "verb": "arquea cintas en doble hélice 3D",
+        "trajectory": "diagonal 3D ondulante"
+      },
+      {
+        "window": "75%-100%",
+        "primaryActor": "actor-filmstrip-helix",
+        "targetActor": "actor-filmstrip-helix",
+        "verb": "forma túnel espiral hacia punto de fuga",
+        "trajectory": "periferia → centro profundo"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/ajith-io-615243/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/ajith-io-615243/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/ajith-io-615243/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Secuencia showreel de alto ritmo: 6 cintas cinematográficas paralelas que se transforman en hélice 3D de tarjetas y desembocan en túnel espiral de profundidad.</direction><layout>Bandas paralelas → hélice 3D → túnel con punto de fuga central.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:00:58.685Z"
+  },
+  "emollick-019567": {
+    "slug": "emollick-019567",
+    "palette": [
+      "#0B0D0F",
+      "#1B2418",
+      "#F8FAFC",
+      "#FACC15",
+      "#22C55E"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Barra Call Stack Superior + Transición de Mundos por Lente/Gota):\n- Enmarcada arriba por una barra persistente tipo 'CALL STACK' (`INTRO > CORP > TERM > 8-BIT > nature doc > noir` + `DEPTH 4 → 5`) y abajo por subtítulo narrativo centrado en itálica, cada capítulo transforma radicalmente el estilo visual conectándose mediante un puente físico (por ej. macro de hoja con gota de agua funcionando como lupa refractiva que contiene adentro la siguiente escena en blanco y negro).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{BREADCRUMB_FASES}}: Barra superior de capítulos activos con profundidad.\n- {{ESCENA_PUENTE}}: Elemento lente (gota/ventana) que abre hacia la siguiente escena.\n\n3. Adaptabilidad por Escena:\n- Ideal para hooks disruptivos o transiciones sorprendentes entre capítulos contrastantes ('mira lo que ocurre dentro').",
+    "typography": "1. Titular Principal / Display: Subtítulo cinematográfico centrado abajo en serif itálica blanca (`Each fern frond...`).\n2. Subtítulos y Cifras Destacadas: Monoespaciada en bloques tipo píldora en la barra superior (`CALL STACK`).\n3. Etiquetas Técnicas / Micro-copy: Indicador `DEPTH N` alineado arriba a la derecha.\n4. Alineación y Contraste: Banda superior oscura + viewport central panorámico + banda inferior negra de lectura.",
+    "layout_structure": "Marco fijo con barra de pila superior (breadcrumb capítulos) + viewport central inmersivo + subtítulo cinematográfico inferior.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Zoom continuo hacia adentro del objeto-lupa (gota) hasta cruzar al nuevo mundo visual (`match cut`).\n\n2. Coreografía Causal y Física de Actores:\n- Actualización secuencial del nodo activo en la barra superior y refracción interna dentro de la gota puente.",
+    "visual_actors": [
+      {
+        "id": "actor-callstack-bar",
+        "role": "stepper",
+        "shape": "Barra superior horizontal de capítulos encadenados y contador DEPTH",
+        "labelPlaceholder": "{{BREADCRUMB_FASES}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Marca el avance jerárquico de la narración.",
+        "animationMechanics": "breadcrumb_append + active_pill"
+      },
+      {
+        "id": "actor-portal-lens",
+        "role": "connector",
+        "shape": "Gota refractiva o marco puente conteniendo la siguiente escena adentro",
+        "labelPlaceholder": "{{ESCENA_PUENTE}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Amplía visualmente la siguiente escena antes de cortar a pantalla completa.",
+        "animationMechanics": "zoom_through_portal"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-55%",
+        "primaryActor": "actor-portal-lens",
+        "targetActor": "actor-portal-lens",
+        "verb": "enfoca detalle macro y forma gota refractiva",
+        "trajectory": "primer plano → lupa central"
+      },
+      {
+        "window": "55%-100%",
+        "primaryActor": "actor-portal-lens",
+        "targetActor": "actor-callstack-bar",
+        "verb": "cruza por la lente hacia nuevo estilo visual y suma profundidad",
+        "trajectory": "lupa → escena noir"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/emollick-019567/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/emollick-019567/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/emollick-019567/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Narrativa recursiva cinematográfica con barra superior Call Stack, transiciones portal mediante gota/lupa refractiva entre estilos visuales opuestos y subtítulos serif inferiores.</direction><layout>Barra superior breadcrumb + viewport central inmersivo + subtítulo abajo.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.691Z"
+  },
+  "0xfemyn-137833": {
+    "slug": "0xfemyn-137833",
+    "palette": [
+      "#111111",
+      "#EA580C",
+      "#FFFFFF",
+      "#F97316",
+      "#27272A"
+    ],
+    "recommendedRoles": [
+      "conflict",
+      "payoff",
+      "cta"
+    ],
+    "context_situation": "1. Situación Visual Causal (Caos Cuantitativo → Simplificación en 1 Elemento → Sello Central):\n- Abre en oscuro con una cifra enorme en acento (`4,952`) + título problema (`API KEYS TO MANAGE` / `Another dashboard.`) rodeada de una nube caótica de etiquetas de error flotando; corta bruscamente a fondo naranja sólido mostrando la solución simplificada (`One key.` + barra única limpia y contador arriba reducido a `1`); y cierra en negro minimalista con el isotipo cuadrado iluminado en anillo radial y frase `Everything your agent needs.`.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{CIFRA_PROBLEMA}}: Número grande de fricción/desperdicio rodeado de micro-objeciones.\n- {{SOLUCION_UNICA}}: Frase directa + píldora única que reemplaza todo el caos.\n- {{CIERRE_MARCA}}: Promesa final centrada sobre ícono luminoso.\n\n3. Adaptabilidad por Escena:\n- Estructura ganadora 10/10 para videos de Conversión y Dolor → Solución en Reels.",
+    "typography": "1. Titular Principal / Display: Cifra tabular colosal (`4,952`) y titular bold limpio centrado (`One key.`).\n2. Subtítulos y Cifras Destacadas: Frase de remate bicolor (`Everything your agent` + acento `needs.`).\n3. Etiquetas Técnicas / Micro-copy: Monoespaciada dentro de las píldoras flotantes de error y contador superior (`1`).\n4. Alineación y Contraste: Máxima claridad central separando caos periférico de unidad central.",
+    "layout_structure": "Nube periférica alrededor de cifra central → píldora única centrada sobre color sólido → isotipo luminoso bajo titular final.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cortes directos de alto impacto entre la densidad del problema, la limpieza del giro y el reposo del cierre.\n\n2. Coreografía Causal y Física de Actores:\n- Etiquetas flotantes en órbita lenta se barren al pasar a la barra única (`One key.`) y el logo central irradia anillo suave.",
+    "visual_actors": [
+      {
+        "id": "actor-chaos-pills",
+        "role": "emitter",
+        "shape": "Nube flotante de 15+ etiquetas oscuras de dolor/error rodeando cifra gigante",
+        "labelPlaceholder": "{{CIFRA_PROBLEMA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Visualiza saturación y complejidad del método tradicional.",
+        "animationMechanics": "floating_cloud_scatter + counter_pop"
+      },
+      {
+        "id": "actor-single-solution-bar",
+        "role": "receptor",
+        "shape": "Barra limpia única centrada bajo titular 'One...' y logotipo final en anillo",
+        "labelPlaceholder": "{{SOLUCION_UNICA}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Colapsa toda la fricción en una sola acción clara.",
+        "animationMechanics": "clean_wipe + logo_glow_ring"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-38%",
+        "primaryActor": "actor-chaos-pills",
+        "targetActor": "actor-chaos-pills",
+        "verb": "flota nube de fricciones en torno a cifra problema",
+        "trajectory": "periferia caótica"
+      },
+      {
+        "window": "38%-72%",
+        "primaryActor": "actor-single-solution-bar",
+        "targetActor": "actor-single-solution-bar",
+        "verb": "reduce métrica a 1 en barra única sobre fondo sólido",
+        "trajectory": "corte contraste centro"
+      },
+      {
+        "window": "72%-100%",
+        "primaryActor": "actor-single-solution-bar",
+        "targetActor": "actor-single-solution-bar",
+        "verb": "asienta promesa final con ícono luminoso",
+        "trajectory": "cierre centrado"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/0xfemyn-137833/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/0xfemyn-137833/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/0xfemyn-137833/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Arco narrativo directo Dolor → Simplificación → Cierre: nube de etiquetas de error alrededor de cifra gigante que colapsa en 1 barra limpia sobre fondo acento y cierra con ícono central.</direction><layout>Caos periférico → unidad centrada → lockup final.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.706Z"
+  },
+  "lexnlin-241739": {
+    "slug": "lexnlin-241739",
+    "palette": [
+      "#1E293B",
+      "#475569",
+      "#F59E0B",
+      "#38BDF8",
+      "#10B981"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Vuelo Libre sobre Arquitectura 3D Monumental):\n- Recorrido aéreo continuo en cámara 3D sin HUD ni texto: parte en vista cenital sobre un complejo circular de pilares escalonados alrededor de un monolito central (`0%`), desciende revelando un bosque vertical de torres altas sobre un acantilado con cascada ante montañas iluminadas (`50%`) y atraviesa por entre las columnas arquitectónicas (`100%`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- Escenario arquitectónico monumental sin texto que funciona como fondo visual épico para ganchos narrativos o metáforas de escala.\n\n3. Adaptabilidad por Escena:\n- Recomendada como fondo inmersivo de apertura (`hook`) acompañado de subtítulos claros encima.",
+    "typography": "1. Titular Principal / Display: Ausente en el render base; deja cielo y tercio superior o centro listos para titular superpuesto.\n2. Subtítulos y Cifras Destacadas: Superponibles vía Remotion.\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Luz cálida solar con sombras largas arquitectónicas.",
+    "layout_structure": "Plano general aéreo a pantalla completa descendiendo hacia horizonte montañoso y cañón vertical de pilares.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Trayectoria continua en 3D (cenital → picado medio → travelling entre pilares).\n\n2. Coreografía Causal y Física de Actores:\n- Movimiento puramente cinematográfico de cámara sin cortes ni texto.",
+    "visual_actors": [
+      {
+        "id": "actor-monumental-flythrough",
+        "role": "emitter",
+        "shape": "Complejo 3D de columnas monumentales en acantilado con cascada y montañas",
+        "labelPlaceholder": "{{ENTORNO_EPICO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Recorre arquitectura surrealista en escala monumental.",
+        "animationMechanics": "continuous_aerial_dolly"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-100%",
+        "primaryActor": "actor-monumental-flythrough",
+        "targetActor": "actor-monumental-flythrough",
+        "verb": "desciende desde vista orbital hasta cruzar pilares",
+        "trajectory": "cenital → nivel interior"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/lexnlin-241739/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/lexnlin-241739/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/lexnlin-241739/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Vuelo cinematográfico 3D continuo sobre arquitectura monumental surrealista (pilares, acantilado con cascada y montañas) ideal como fondo visual inmersivo de apertura.</direction><layout>Aéreo full-bleed sin UI superpuesta.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.715Z"
+  },
+  "alexalbert-274839": {
+    "slug": "alexalbert-274839",
+    "palette": [
+      "#1C1C1C",
+      "#525252",
+      "#E5E5E5",
+      "#A3A3A3",
+      "#0A0A0A"
+    ],
+    "recommendedRoles": [
+      "development",
+      "conflict"
+    ],
+    "context_situation": "1. Situación Visual Causal (Escena Histórica Monocromo con Grano Fílmico):\n- Plano simétrico en perspectiva central de una calle histórica en blanco y negro con grano de archivo y rayas verticales sutiles; la cámara avanza lentamente por las vías centrales hacia la torre del reloj mientras carruajes y transeúntes se desplazan en primer plano.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- Fondo documental vintage útil para contar 'cómo se hacía antes' o contexto histórico del problema.\n\n3. Adaptabilidad por Escena:\n- Adecuada para narrativa documental, contraste 'pasado vs presente' o storytelling de época.",
+    "typography": "1. Titular Principal / Display: Sin texto integrado en origen; admite subtítulos o fechas superpuestas.\n2. Subtítulos y Cifras Destacadas: Superponibles en banda inferior.\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Punto de fuga central estricto sobre ejes paralelos de rieles.",
+    "layout_structure": "Perspectiva central simétrica en blanco y negro con edificios flanqueando ambos lados y torre al centro.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Tracking lento hacia adelante sobre el eje central + grano y parpadeo sutil de película antigua.\n\n2. Coreografía Causal y Física de Actores:\n- Desplazamiento pausado de vehículos y siluetas laterales.",
+    "visual_actors": [
+      {
+        "id": "actor-vintage-street",
+        "role": "emitter",
+        "shape": "Avenida urbana histórica 3D en escala de grises con grano fílmico",
+        "labelPlaceholder": "{{CONTEXTO_PASADO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Avanza suavemente evocando escena documental antigua.",
+        "animationMechanics": "slow_axial_dolly + film_grain"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-100%",
+        "primaryActor": "actor-vintage-street",
+        "targetActor": "actor-vintage-street",
+        "verb": "avanza lentamente por perspectiva central B/N",
+        "trajectory": "eje frontal → torre lejana"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/alexalbert-274839/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/alexalbert-274839/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/alexalbert-274839/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Escena documental 3D monocromo con grano fílmico y perspectiva simétrica central avanzando lentamente; útil para narrativas de historia o contraste 'antes'.</direction><layout>Punto de fuga simétrico con edificios laterales.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.723Z"
+  },
+  "kloss-xyz-067876": {
+    "slug": "kloss-xyz-067876",
+    "palette": [
+      "#0B0A08",
+      "#171410",
+      "#F8FAFC",
+      "#F59E0B",
+      "#9A6B42"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "development"
+    ],
+    "context_situation": "1. Situación Visual Causal (Documental Editorial Split con Línea Temporal de Hitos):\n- Marco técnico oscuro con capítulo arriba a la izquierda (`05 / ELIZA` → `06 / THE WINTERS`), barra de rango temporal arriba a la derecha y línea cronológica completa abajo (`1956 · 1974 · 1990 · 2000`); a la izquierda aparece un titular condensado alto con subtítulo de año y sentencia corta en dos líneas (`PATTERN MATCHING. NO UNDERSTANDING.`); a la derecha un panel terminal ejecuta diálogo/simulación en vivo; y al pie corre el subtítulo narrativo.\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{TITULO_CAPITULO}}: Nombre del hito, principio o descubrimiento a la izquierda.\n- {{PANEL_DEMO_DERECHA}}: Terminal, gráfica o simulación de prueba en el panel derecho.\n- {{SUBTITULO_NARRADO}}: Frase explicativa centrada abajo.\n\n3. Adaptabilidad por Escena:\n- Excelente para videos de Autoridad, ciencia o historia de un mecanismo donde quieres unir título editorial a la izquierda + prueba interactiva a la derecha.",
+    "typography": "1. Titular Principal / Display: Sans condensada alta de aspecto documental en blanco/ámbar cálido (`ELIZA`).\n2. Subtítulos y Cifras Destacadas: Monoespaciada tipo terminal en el recuadro derecho (`> MEN ARE...` / `IN WHAT WAY?`) con alternancia de color entre entrada y respuesta.\n3. Etiquetas Técnicas / Micro-copy: Capítulo superior (`05 / ...`), metadatos pequeños bajo título y marcas de años abajo.\n4. Alineación y Contraste: Asimetría ordenada izquierda (título) / derecha (panel prueba) con abundante aire oscuro.",
+    "layout_structure": "Header capítulo + timeline micro arriba → split 35% título condensado izq. / 65% panel prueba der. → línea temporal y subtítulo abajo.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara fija editorial con cortes entre hitos históricos moviendo el cursor de la línea temporal.\n\n2. Coreografía Causal y Física de Actores:\n- Escritura progresiva línea por línea con cursor bloque dentro del panel derecho y actualización del año activo en el timeline.",
+    "visual_actors": [
+      {
+        "id": "actor-chapter-title",
+        "role": "text_card",
+        "shape": "Columna izquierda con título condensado gigante, año y tesis de 2 líneas",
+        "labelPlaceholder": "{{TITULO_CAPITULO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Ancla el contexto histórico o técnico de la escena.",
+        "animationMechanics": "fade_slide + timeline_marker"
+      },
+      {
+        "id": "actor-terminal-panel",
+        "role": "receptor",
+        "shape": "Recuadro terminal derecho con diálogo o gráfica evolutiva línea por línea",
+        "labelPlaceholder": "{{PANEL_DEMO_DERECHA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Demuestra el comportamiento o prueba paso a paso.",
+        "animationMechanics": "typewriter_dialogue + step_highlight"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-65%",
+        "primaryActor": "actor-chapter-title",
+        "targetActor": "actor-terminal-panel",
+        "verb": "fija hito a la izquierda mientras tipea diálogo en panel derecho",
+        "trajectory": "split izquierda ↔ derecha"
+      },
+      {
+        "window": "65%-100%",
+        "primaryActor": "actor-chapter-title",
+        "targetActor": "actor-terminal-panel",
+        "verb": "avanza al siguiente capítulo de la línea temporal",
+        "trajectory": "timeline superior/inferior"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/kloss-xyz-067876/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/kloss-xyz-067876/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/kloss-xyz-067876/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Documental editorial en clave oscura con capítulo y timeline superior/inferior: titular condensado a la izquierda + panel terminal/demostración tipeada a la derecha.</direction><layout>Header capítulo + split 35/65 (título izq. | panel prueba der.) + subtítulo abajo.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.734Z"
+  },
+  "prasenx-693512": {
+    "slug": "prasenx-693512",
+    "palette": [
+      "#0B0A0D",
+      "#F4F4F5",
+      "#EF4444",
+      "#7C3AED",
+      "#EC4899"
+    ],
+    "recommendedRoles": [
+      "hook",
+      "conflict"
+    ],
+    "context_situation": "1. Situación Visual Causal (Golpe Tipográfico Glow → Texto Hueco sobre Fluido → Marquee Curvo con Blur):\n- Secuencia de cortes al beat ultrarrápidos: abre con palabra protagonista sólida brillante centrada (`MOTION`) sobre negro (`0%`); salta a tipografía gigante de contorno fino (`DESIGN`) sobre textura líquida vibrante (`50%`); y dispara un plano angulado en perspectiva de múltiples filas tipográficas cruzando en motion blur con la línea central resaltada en color acento (`EASING · KEYFRAMES`) (`100%`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{PALABRA_GANCHO_1}}: Término sólido inicial.\n- {{PALABRA_OUTLINE}}: Término en contorno sobre fondo orgánico.\n- {{BANDA_VELOCIDAD}}: Términos clave cruzando en perspectiva.\n\n3. Adaptabilidad por Escena:\n- Ideal para hooks enérgicos de 1–2s o cortes rítmicos de alto impacto visual.",
+    "typography": "1. Titular Principal / Display: Sans condensada alta alternando relleno blanco luminoso (`MOTION`), contorno hueco (`DESIGN`) y filas en perspectiva oblicua.\n2. Subtítulos y Cifras Destacadas: Fila protagonista resaltada en rojo vibrante entre filas en contorno gris.\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Foco central absoluto en cada golpe rítmico.",
+    "layout_structure": "3 cortes a pantalla completa: palabra centrada → contorno sobre textura fluida → grilla tipográfica inclinada en perspectiva.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cortes exactos al beat con rotación/inclinación de plano y desenfoque direccional real (`motion blur`).\n\n2. Coreografía Causal y Física de Actores:\n- Golpes de escala por corte y desplazamiento veloz en bandas opuestas.",
+    "visual_actors": [
+      {
+        "id": "actor-kinetic-cuts",
+        "role": "emitter",
+        "shape": "Titulares gigantes alternando sólido glow, contorno sobre shader y filas 3D blur",
+        "labelPlaceholder": "{{PALABRA_GANCHO_1}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Imprime ritmo explosivo palabra por palabra al beat.",
+        "animationMechanics": "beat_cut + shader_mask + directional_blur"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-33%",
+        "primaryActor": "actor-kinetic-cuts",
+        "targetActor": "actor-kinetic-cuts",
+        "verb": "golpea palabra sólida centrada",
+        "trajectory": "centro estático"
+      },
+      {
+        "window": "33%-66%",
+        "primaryActor": "actor-kinetic-cuts",
+        "targetActor": "actor-kinetic-cuts",
+        "verb": "corta a texto outline sobre textura líquida",
+        "trajectory": "centro sobre shader"
+      },
+      {
+        "window": "66%-100%",
+        "primaryActor": "actor-kinetic-cuts",
+        "targetActor": "actor-kinetic-cuts",
+        "verb": "barre bandas inclinadas con motion blur",
+        "trajectory": "perspectiva diagonal veloz"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/prasenx-693512/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/prasenx-693512/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/prasenx-693512/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Showreel tipográfico al beat con cortes secos: palabra sólida luminosa → tipografía contorno sobre fluido → marquee oblicuo con motion blur y fila acento.</direction><layout>Centro 100% tipográfico a pantalla completa.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.744Z"
+  },
+  "redpersongpt-284430": {
+    "slug": "redpersongpt-284430",
+    "palette": [
+      "#FAF6F2",
+      "#111111",
+      "#B95043",
+      "#E5E7EB",
+      "#2563EB"
+    ],
+    "recommendedRoles": [
+      "proof",
+      "payoff",
+      "cta"
+    ],
+    "context_situation": "1. Situación Visual Causal (Contador Hero + Abanico 3D de Móviles + Arco de Íconos):\n- Formato vertical 9:16 nativo sobre lienzo crema cálido: arriba cuenta progresivamente la cifra protagonista (`60 → 63`) con subtítulo (`app templates` + fila de categorías); debajo gira un trío/abanico de iPhones reales mostrando flujos distintos mientras frente a ellos orbita un arco curvo de íconos de redes (`Instagram`, `TikTok`, `LinkedIn`, `YouTube`); y cierra en titular limpio bicolor (`One app. Every screen.`) sobre un abanico de 5 pantallas etiquetadas con píldoras (`Post`, `Comments`, `DM`, `Story`, `Reels`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{CIFRA_IMPACTO}}: Contador superior animado.\n- {{PANTALLAS_PRODUCTO}}: Teléfonos centrales reemplazables por capturas o fichas de producto/casos.\n- {{TITULAR_CIERRE_CORTO}}: Frase de cierre en 4 palabras con contraste de color.\n\n3. Adaptabilidad por Escena:\n- Diseñada nativamente en 9:16 para Reels; sobresaliente para mostrar múltiples casos de uso, pruebas sociales en pantallas o cierre de oferta.",
+    "typography": "1. Titular Principal / Display: Cifra gigantesca (`63`) y titular final corto bicolor (`One app.` negro + `Every screen.` acento terracota) en sans bold limpia.\n2. Subtítulos y Cifras Destacadas: Línea secundaria listando categorías separadas por punto medio.\n3. Etiquetas Técnicas / Micro-copy: Píldoras blancas limpias con punto de color flotando sobre cada teléfono (`• Post`, `• Comments`).\n4. Alineación y Contraste: Jerarquía vertical 9:16 perfecta: bloque titular en tercio superior, abanico de dispositivos en los 2 tercios inferiores.",
+    "layout_structure": "9:16 nativo: titular/contador en tercio superior + abanico de 3 a 5 móviles centrados + arco inferior de íconos.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Encuadre vertical limpio que abre el abanico de 3 a 5 teléfonos al entrar en la escena final.\n\n2. Coreografía Causal y Física de Actores:\n- Contador progresivo arriba, deslizamiento en arco de íconos frontales y despliegue simétrico en abanico de las pantallas con sus etiquetas pill.",
+    "visual_actors": [
+      {
+        "id": "actor-hero-counter-lockup",
+        "role": "text_card",
+        "shape": "Bloque tipográfico superior en 9:16 con cifra animada y titular bicolor final",
+        "labelPlaceholder": "{{CIFRA_IMPACTO}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Comunica cantidad y cierre en una mirada vertical.",
+        "animationMechanics": "count_up + color_emphasis_lockup"
+      },
+      {
+        "id": "actor-phone-fan-carousel",
+        "role": "receptor",
+        "shape": "Abanico curvo de 3 a 5 smartphones reales con píldoras flotantes encima y arco de íconos",
+        "labelPlaceholder": "{{PANTALLAS_PRODUCTO}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "card",
+        "actionSummary": "Despliega múltiples escenarios reales simultáneamente.",
+        "animationMechanics": "fan_spread_out + icon_arc_orbit"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-65%",
+        "primaryActor": "actor-hero-counter-lockup",
+        "targetActor": "actor-phone-fan-carousel",
+        "verb": "incrementa cifra arriba mientras gira trío de teléfonos y arco de íconos",
+        "trajectory": "tercio superior + centro curvo"
+      },
+      {
+        "window": "65%-100%",
+        "primaryActor": "actor-phone-fan-carousel",
+        "targetActor": "actor-hero-counter-lockup",
+        "verb": "abre abanico de 5 pantallas etiquetadas bajo titular bicolor",
+        "trajectory": "abanico simétrico 9:16"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/redpersongpt-284430/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/redpersongpt-284430/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/redpersongpt-284430/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Anuncio vertical 9:16 pulido: contador numérico gigante arriba sobre abanico curvo de smartphones y arco de íconos flotantes, rematando en abanico de 5 pantallas etiquetadas.</direction><layout>Vertical 9:16 (tercio superior cifra/titular | dos tercios inferiores abanico de móviles).</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.754Z"
+  },
+  "michaelzsguo-782312": {
+    "slug": "michaelzsguo-782312",
+    "palette": [
+      "#241A10",
+      "#785C3A",
+      "#E9D199",
+      "#FDE68A",
+      "#120D08"
+    ],
+    "recommendedRoles": [
+      "development",
+      "hook"
+    ],
+    "context_situation": "1. Situación Visual Causal (Siluetas Iluminadas sobre Arena Granulada + Barrido Horizontal):\n- Escena orgánica estilo animación en arena retroiluminada: rayos de luz radiales emergen de un foco solar en el horizonte detrás de siluetas oscuras en grano fino que avanzan de izquierda a derecha con título de época arriba a la izquierda (`1840s Westward`), y realiza transiciones limpiando todo el lienzo mediante un barrido horizontal de arena dorada (`100%`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- Escena narrativa orgánica / artesanal para ilustrar viajes, constancia o etapas históricas.\n\n3. Adaptabilidad por Escena:\n- Útil para marcas naturales/orgánicas o intros calmadas de storytelling.",
+    "typography": "1. Titular Principal / Display: Serif artesanal en tinta oscura arriba a la izquierda (`1840s`) con subtítulo en cursiva.\n2. Subtítulos y Cifras Destacadas: Integrables por capa Remotion.\n3. Etiquetas Técnicas / Micro-copy: Ninguna.\n4. Alineación y Contraste: Silueta oscura contra mesa de luz granulada cálida.",
+    "layout_structure": "Paisaje retroiluminado con horizonte en tercio inferior, foco solar radial y etiqueta de época en esquina superior izquierda.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara fija sobre mesa de luz animada.\n\n2. Coreografía Causal y Física de Actores:\n- Desplazamiento pausado de siluetas y partículas granuladas con barrido horizontal limpio al cerrar capítulo.",
+    "visual_actors": [
+      {
+        "id": "actor-sand-silhouette",
+        "role": "emitter",
+        "shape": "Siluetas granuladas sobre mesa de luz cálida con transición de barrido horizontal",
+        "labelPlaceholder": "{{HISTORIA_ARENA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "none",
+        "actionSummary": "Narra etapa y disuelve mediante barrido orgánico de arena.",
+        "animationMechanics": "grain_silhouette_walk + horizontal_sand_wipe"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-80%",
+        "primaryActor": "actor-sand-silhouette",
+        "targetActor": "actor-sand-silhouette",
+        "verb": "desplaza siluetas con título de época",
+        "trajectory": "izquierda → derecha"
+      },
+      {
+        "window": "80%-100%",
+        "primaryActor": "actor-sand-silhouette",
+        "targetActor": "actor-sand-silhouette",
+        "verb": "limpia escena con barrido de arena",
+        "trajectory": "barrido horizontal"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/michaelzsguo-782312/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/michaelzsguo-782312/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/michaelzsguo-782312/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Animación artesanal en arena retroiluminada con siluetas granuladas, rayos solares radiales y transición por barrido horizontal de arena.</direction><layout>Etiqueta esquina sup-izq + silueta en tercio inferior sobre luz cálida.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.763Z"
+  },
+  "henkvaness-975279": {
+    "slug": "henkvaness-975279",
+    "palette": [
+      "#EDE8DC",
+      "#FFFFFF",
+      "#181715",
+      "#DC2626",
+      "#16A34A"
+    ],
+    "recommendedRoles": [
+      "conflict",
+      "proof",
+      "payoff"
+    ],
+    "context_situation": "1. Situación Visual Causal (Comparativa Editorial 2 Columnas: Error Resaltado en Rojo vs Forma Correcta en Verde):\n- Sobre papel editorial cálido con encabezado de sección (`01 / 08 · Tema`), construye primero la columna izquierda: caja oscura etiquetada `• WHAT PEOPLE TYPED` donde se subraya en marcador rojo la parte defectuosa + caja clara inferior con la consecuencia/respuesta vacía (`REPLY`); luego traza un conector horizontal hacia la columna derecha (`• TYPE THIS INSTEAD`) revelando la alternativa correcta en caja oscura y abajo la estructura precisa en caja con borde punteado (`SHAPE OF THE ANSWER`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{MITO_O_ERROR_IZQUIERDA}}: Lo que la audiencia hace mal hoy con frase clave subrayada en rojo.\n- {{CONSECUENCIA_IZQUIERDA}}: Resultado pobre del hábito actual.\n- {{FORMA_CORRECTA_DERECHA}}: Qué hacer exactamente en su lugar y el resultado concreto.\n\n3. Adaptabilidad por Escena:\n- Oro puro para reels educativos, mitos vs verdad o 'deja de hacer X / haz Y' con máxima claridad editorial.",
+    "typography": "1. Titular Principal / Display: Serif editorial elegante arriba (`01 / 08 · Título`) y dentro de las cajas de respuesta.\n2. Subtítulos y Cifras Destacadas: Monoespaciada limpia dentro de las cajas negras de entrada (`prompt`/hábito) con resaltador de texto sólido rojo.\n3. Etiquetas Técnicas / Micro-copy: Micro-etiquetas superiores con punto de color (`• ROJO error` a la izquierda / `• VERDE acierto` a la derecha).\n4. Alineación y Contraste: Retícula paralela de 2×2 tarjetas sobre papel cálido `#EDE8DC`.",
+    "layout_structure": "Cabecera de capítulo arriba a la izquierda → columna izquierda (error + consecuencia) conectada hacia columna derecha (corrección + resultado).",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Cámara 100% fija enfocada en la lectura comparativa.\n\n2. Coreografía Causal y Física de Actores:\n- Aparece primero el bloque izquierdo con barrido del marcador rojo sobre el error, luego cruza una línea conectora hacia la tarjeta derecha tipeada palabra a palabra y brota la tarjeta inferior punteada.",
+    "visual_actors": [
+      {
+        "id": "actor-wrong-column",
+        "role": "emitter",
+        "shape": "Columna izquierda: caja oscura con resaltado rojo + tarjeta de resultado pobre",
+        "labelPlaceholder": "{{MITO_O_ERROR_IZQUIERDA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Expone el error frecuente y su resultado débil.",
+        "animationMechanics": "marker_highlight_sweep + card_reveal"
+      },
+      {
+        "id": "actor-right-column",
+        "role": "receptor",
+        "shape": "Columna derecha conectada por línea horizontal: acción correcta + resultado punteado",
+        "labelPlaceholder": "{{FORMA_CORRECTA_DERECHA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Presenta la corrección exacta frente al error izquierdo.",
+        "animationMechanics": "connector_line_draw + typewriter_text"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-45%",
+        "primaryActor": "actor-wrong-column",
+        "targetActor": "actor-wrong-column",
+        "verb": "muestra error común y subraya fallo con marcador rojo",
+        "trajectory": "columna izquierda"
+      },
+      {
+        "window": "45%-100%",
+        "primaryActor": "actor-wrong-column",
+        "targetActor": "actor-right-column",
+        "verb": "conecta hacia columna derecha revelando acción correcta y respuesta",
+        "trajectory": "izquierda → derecha"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 36,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/henkvaness-975279/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/henkvaness-975279/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/henkvaness-975279/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Comparativa editorial en papel cálido: columna izquierda muestra lo que hace mal la gente con subrayado rojo y su resultado débil, y conecta hacia la columna derecha con la solución exacta.</direction><layout>2 columnas paralelas (2 cajas izq. → línea conectora → 2 cajas der.).</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.774Z"
+  },
+  "brainextends-606193": {
+    "slug": "brainextends-606193",
+    "palette": [
+      "#061B10",
+      "#0C0F0E",
+      "#FFFFFF",
+      "#22C55E",
+      "#A78BFA"
+    ],
+    "recommendedRoles": [
+      "payoff",
+      "cta",
+      "proof"
+    ],
+    "context_situation": "1. Situación Visual Causal (Buscador → Ficha de Producto + Botón Play → Ampliación Visual Hero):\n- Dentro de una ventana oscura elegante flotando sobre aura radial de color (`0%`), muestra barra de búsqueda y resultado clicable; luego expande la ficha protagonista con portada/foto cuadrada a la izquierda + título, subtítulo y botón píldora acento a la derecha sobre un reproductor pill persistente abajo (`50%`); y cierra expandiendo la imagen protagonista al centro del encuadre (`100%`).\n\n2. Variables y Actores Reemplazables del Proyecto:\n- {{FOTO_PRODUCTO}}: Imagen protagonista cuadrada que arranca como miniatura, pasa a tarjeta lateral y se amplía al centro.\n- {{TITULO_Y_CTA}}: Nombre del producto/recurso + botón píldora de acción.\n- {{BARRA_INFERIOR}}: Indicador de progreso persistente abajo.\n\n3. Adaptabilidad por Escena:\n- Excelente para escenas de Producto Showcase, demostración de aplicación o cierre CTA en videos de Conversión.",
+    "typography": "1. Titular Principal / Display: Sans UI limpia blanca semi-bold dentro de ficha (`Glass Tides` → nombre producto).\n2. Subtítulos y Cifras Destacadas: Subtítulo en acento y micro-línea descriptiva bajo el título.\n3. Etiquetas Técnicas / Micro-copy: Botón píldora con ícono (`Play` / CTA) y micro-barra reproductor abajo.\n4. Alineación y Contraste: Contenedor oscuro redondeado sobre fondo degradado luminoso.",
+    "layout_structure": "Ventana oscura centrada con barra inferior persistente: búsqueda → split imagen izq. / texto+botón der. → zoom imagen protagonista centrada.",
+    "motion_style": "1. Movimiento de Cámara y Escena:\n- Transición fluida dentro del mismo contenedor sin cortes de ventana.\n\n2. Coreografía Causal y Física de Actores:\n- Expansión suave desde barra de resultado hacia tarjeta dividida 50/50 y zoom centrado final sobre la imagen mientras avanza la barra verde inferior.",
+    "visual_actors": [
+      {
+        "id": "actor-search-to-card",
+        "role": "emitter",
+        "shape": "Barra de búsqueda y fila de resultado que expanden a ficha split 50/50",
+        "labelPlaceholder": "{{TITULO_Y_CTA}}",
+        "replaceableWithProduct": false,
+        "defaultAssetKind": "card",
+        "actionSummary": "Lleva al usuario desde la búsqueda hasta el botón de acción.",
+        "animationMechanics": "card_expand + pill_cta_pop"
+      },
+      {
+        "id": "actor-hero-artwork",
+        "role": "receptor",
+        "shape": "Portada/foto cuadrada de producto que escala desde miniatura al centro",
+        "labelPlaceholder": "{{FOTO_PRODUCTO}}",
+        "replaceableWithProduct": true,
+        "defaultAssetKind": "jar",
+        "actionSummary": "Protagoniza el cierre ampliándose con alta presencia visual.",
+        "animationMechanics": "thumbnail_to_hero_zoom"
+      }
+    ],
+    "causal_beats": [
+      {
+        "window": "0%-45%",
+        "primaryActor": "actor-search-to-card",
+        "targetActor": "actor-hero-artwork",
+        "verb": "encuentra resultado y despliega ficha con foto a la izquierda y CTA a la derecha",
+        "trajectory": "fila lista → split 50/50"
+      },
+      {
+        "window": "45%-100%",
+        "primaryActor": "actor-hero-artwork",
+        "targetActor": "actor-hero-artwork",
+        "verb": "amplía imagen de producto al centro sobre barra de progreso",
+        "trajectory": "izquierda → centro protagonista"
+      }
+    ],
+    "frameCoverage": {
+      "count": 3,
+      "labels": [
+        "t0 (0%)",
+        "t1 (50%)",
+        "t2 (100%)"
+      ],
+      "totalSourceFrames": 35,
+      "coverageType": "animated_keyframes",
+      "keyframePaths": [
+        "Referencias/Prompts/keyframes/brainextends-606193/frame_0_0pct.png",
+        "Referencias/Prompts/keyframes/brainextends-606193/frame_1_50pct.png",
+        "Referencias/Prompts/keyframes/brainextends-606193/frame_2_100pct.png"
+      ]
+    },
+    "style_prompt": "<direction>Showcase limpio estilo reproductor/app UI: búsqueda → ficha split con foto cuadrada + botón CTA → zoom centrado de producto sobre barra inferior continua.</direction><layout>Ventana oscura redondeada con barra de progreso persistente en el pie.</layout>",
+    "source": "antigravity_vision_frames",
+    "optimizedAt": "2026-11-21T22:26:54.783Z"
+  }
+}
